@@ -31,7 +31,7 @@ window.TESTI = {
   sito: {
     nome: "inséma",
     descrizione: "inséma: per una Como che cresce, senza lasciare indietro nessuno. Verso le elezioni comunali di maggio 2027.",
-    email: "insema.como@gmail.com",
+    email: "info@insemacomo.it",
     instagram: "https://www.instagram.com/insema_como/",
     instagramNome: "@insema_como",
 
@@ -106,7 +106,7 @@ window.TESTI = {
     obiettivo: 100,
 
     // >>> AGGIORNATE QUESTO NUMERO A MANO ogni volta che entra qualcuno <<<
-    attuali: 4,
+    attuali: 6,
 
     scadenza: "2026-12-31",          // formato anno-mese-giorno
     scadenzaTesto: "entro il 31 dicembre",
@@ -249,6 +249,8 @@ window.TESTI = {
       lista: [
         { nome: "Alessandro Cecconi", foto: "", frase: "" },
         { nome: "Camilla Pizzi", foto: "", frase: "" },
+        { nome: "Chiara Guggiari", foto: "", frase: "" },
+        { nome: "Claudia Bertolini", foto: "", frase: "" },
         { nome: "Ilaria Grignoli", foto: "", frase: "" },
         { nome: "Michele Mandaglio", foto: "", frase: "" },
       ],

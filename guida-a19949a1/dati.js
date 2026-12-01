@@ -45,7 +45,7 @@
 
 window.GUIDA = {
   aggiornata: "23 novembre 2026",
-  email: "insema.como@gmail.com",
+  email: "info@insemacomo.it",
 
   /* ------------------------------------------------------------------ */
   /* LE TRE PAGINE (barra in alto e pagina d'ingresso index.html)       */
@@ -84,7 +84,7 @@ window.GUIDA = {
     righe: [
       "Questa guida serve a chi va per strada con inséma: volantinaggi, banchetti, incontri nei quartieri. Dove sei, chi ci abita, cosa dire, a chi rivolgerti.",
       "È **riservata**: non girarla fuori dal gruppo delle attiviste e degli attivisti.",
-      "Manca qualcosa o hai trovato un errore? Scrivi a [insema.como@gmail.com](mailto:insema.como@gmail.com) o nel gruppo WhatsApp.",
+      "Manca qualcosa o hai trovato un errore? Scrivi a [info@insemacomo.it](mailto:info@insemacomo.it) o nel gruppo WhatsApp.",
     ],
   },
 

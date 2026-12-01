@@ -172,7 +172,7 @@ body.guida { font-size: 18px; }
   .zblock { break-inside: avoid; border-top-width: 2px; margin-top: 12px; padding-top: 10px; }
   .kpi, .ref, .g-dl div { border: 1px solid #ccc; }
   .ref .btn { display: none; }
-  .ref-none::after { content: " (scrivi a insema.como@gmail.com)"; }
+  .ref-none::after { content: " (scrivi a info@insemacomo.it)"; }
   .guida a { text-decoration: none; }
 }
 /* base OpenStreetMap più tenue, per far risaltare le zone */

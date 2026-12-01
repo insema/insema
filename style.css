@@ -535,3 +535,10 @@ noscript { display: block; padding: 40px; text-align: center; }
 
 /* il nome resta minuscolo anche nei titoli in maiuscolo */
 .nome { text-transform: none !important; }
+
+/* Gimbo Ultra (Halbfett) per i grandi titoli di Programma e Manifesto */
+@font-face { font-family: "Gimbo Ultra"; src: url("fonts/gimbo-ultra.woff2") format("woff2"); font-display: swap; }
+.gimbo { font-family: "Gimbo Ultra", var(--f-title); font-weight: 400; letter-spacing: 0; }
+.gimbo.outline, .gimbo.white-out { -webkit-text-stroke: 0; }
+.gimbo.outline { color: var(--plum); }
+.gimbo.white-out { color: var(--navy); }

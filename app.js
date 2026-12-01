@@ -370,7 +370,7 @@
     <section class="page-hero s-cream">
       <div class="wrap">
         <p class="kicker">${M.hero.sopratitolo}</p>
-        <h1 class="h-mega outline">${M.hero.titolo}</h1>
+        <h1 class="h-mega outline gimbo">${M.hero.titolo}</h1>
         <p class="lead">${md(M.hero.testo)}</p>
       </div>
     </section>
@@ -419,7 +419,7 @@
     <section class="page-hero s-blush prog-hero prog-presto">
       <div class="wrap center">
         <p class="kicker kicker-navy">${X.sopratitolo}</p>
-        <h1 class="h-mega white-out">${X.titolo}</h1>
+        <h1 class="h-mega white-out gimbo">${X.titolo}</h1>
         <p class="lead narrow">${md(X.testo)}</p>
         <p>${btn(X.bottone)}</p>
       </div>
@@ -433,7 +433,7 @@
     <section class="page-hero s-blush prog-hero">
       <div class="wrap center">
         <p class="kicker kicker-navy">${P.hero.sopratitolo}</p>
-        <h1 class="h-mega white-out">${P.hero.titolo}</h1>
+        <h1 class="h-mega white-out gimbo">${P.hero.titolo}</h1>
         <p class="hero-sub h-navy">${P.hero.sottotitolo}</p>
         <p class="lead narrow">${md(P.hero.testo)}</p>
       </div>

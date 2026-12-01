@@ -818,7 +818,7 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
       privacy: "Ho almeno 18 anni, ho letto l'[informativa privacy](privacy.html) e acconsento esplicitamente al trattamento dei miei dati, compresi quelli che rivelano il mio interesse per un movimento politico, per essere ricontattat* da inséma.",
       // Testo dell'opzione «Privacy» nel Google Form: deve essere IDENTICO a quello del Form.
       // Quando cambiate il testo nel Form, copiatelo anche qui.
-      privacyForm: "Acconsento al trattamento dei miei dati personali per essere ricontattato/a da inséma.",
+      privacyForm: "Ho almeno 18 anni, ho letto l'informativa privacy (insemacomo.it/privacy.html) e acconsento esplicitamente al trattamento dei miei dati, compresi quelli che rivelano il mio interesse per un movimento politico, per essere ricontattat* da inséma.",
       bottone: "Invia",
       invio: "Invio in corso…",
       grazie: "Ci sei! Entro 48 ore ti scriviamo su WhatsApp. Benvenuto/a in inséma. ✦",

@@ -67,7 +67,7 @@
       <div>
         <img src="img/logo/logo-esteso-perla.svg" alt="${S.nome}" class="footer-logo">
         <p class="footer-motto">${F.motto}</p>
-        <p class="footer-contacts"><a href="mailto:${S.email}">${S.email}</a><br><a href="${S.instagram}" target="_blank" rel="noopener">Instagram ${S.instagramNome}</a></p>
+        <p class="footer-contacts"><a href="mailto:${S.email}">${S.email}</a><br><a href="${S.instagram}" target="_blank" rel="noopener">Instagram ${S.instagramNome}</a><br><a href="privacy.html">Privacy</a></p>
       </div>
       <nav class="footer-nav"><a href="index.html">Home</a>${S.menu.map((m) => `<a href="${m.link}">${m.testo}</a>`).join("")}<a href="${S.bottoneMenu.link}">${S.bottoneMenu.testo}</a></nav>
       <div class="dizionario">
@@ -626,6 +626,22 @@
     </section>`;
   };
 
+  /* ---------------- PRIVACY ---------------- */
+  pages.privacy = () => {
+    const X = T.privacy;
+    return `
+    <section class="page-hero s-cream">
+      <div class="wrap narrow">
+        <h1 class="h-hero">${X.titolo}</h1>
+        <p class="note">${X.aggiornata}</p>
+        <p class="lead">${md(X.intro)}</p>
+      </div>
+    </section>
+    <section class="sec s-paper">
+      <div class="wrap narrow privacy">${X.sezioni.map((x) => `<h2 class="h3 h-navy">${x.titolo}</h2><div class="prose">${paras(x.testo)}</div>`).join("")}</div>
+    </section>`;
+  };
+
   /* ---------------- AIUTACI ---------------- */
   pages.aiutaci = () => {
     const A = T.aiutaci, F = A.modulo;
@@ -682,7 +698,7 @@
           <fieldset><legend>${F.ponte.domanda}</legend>
             <div class="radios radios-row">${F.ponte.opzioni.map((o) => `<label class="radio"><input type="radio" name="ponte" value="${o}" required><span>${o}</span></label>`).join("")}</div>
           </fieldset>
-          <label class="check"><input type="checkbox" name="privacy" required> <span>${F.privacy}</span></label>
+          <label class="check"><input type="checkbox" name="privacy" required> <span>${md(F.privacy)}</span></label>
           <button type="submit" class="btn">${F.bottone}</button>
           <p class="form-msg" role="status" hidden></p>
           <div class="after" hidden>${share()}</div>
@@ -774,7 +790,7 @@
         gruppi.forEach((g) => p.append(c.gruppi, F.gruppiForm.find((o) => o.startsWith(g + ":")) || g));
         d.getAll("quando").forEach((q) => p.append(c.quando, q));
         p.append(c.messaggio, d.get("messaggio") || ""); p.append(c.ponte, d.get("ponte"));
-        p.append(c.privacy, F.privacy);
+        p.append(c.privacy, F.privacyForm || F.privacy);
         const url = `https://docs.google.com/forms/d/e/${G.id}/formResponse`;
         // sendBeacon spedisce i dati senza aspettare la risposta di Google
         // (che non arriva mai in modo leggibile e lasciava il bottone bloccato)

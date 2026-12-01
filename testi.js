@@ -720,6 +720,29 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
   },
 
   /* ------------------------------------------------------------------ */
+  /* PRIVACY (pagina privacy.html, linkata dal modulo e dal footer)     */
+  /* ------------------------------------------------------------------ */
+  privacy: {
+    titoloPagina: "Privacy · inséma",
+    titolo: "Informativa privacy",
+    aggiornata: "Aggiornata il 1° dicembre 2026",
+    intro: "Qui spieghiamo in modo semplice come trattiamo i dati di chi compila il modulo «Diventa uno dei 100» e di chi visita questo sito, come chiede il Regolamento europeo sulla protezione dei dati (GDPR, articoli 13 e 9).",
+    sezioni: [
+      { titolo: "Chi è la titolare", testo: "La titolare del trattamento è **Ilaria Grignoli**, per il comitato promotore di inséma, movimento civico di Como. Per qualsiasi domanda sui tuoi dati scrivi a [info@insemacomo.it](mailto:info@insemacomo.it)." },
+      { titolo: "Quali dati raccogliamo", testo: "Quelli che scrivi nel modulo: nome e cognome, telefono, email (facoltativa), quartiere o paese, come vuoi esserci, chi ti ha parlato di inséma, i gruppi che ti interessano, quando possiamo sentirti, quello che ci racconti e se vuoi comparire nel ponte dei 100." },
+      { titolo: "Un dato delicato", testo: "Compilare il modulo dice che ti interessa un movimento politico. Per la legge è un dato «particolare», perché rivela un'opinione politica (art. 9 GDPR). Per questo lo trattiamo solo con il tuo **consenso esplicito**, che dai spuntando la casella del modulo." },
+      { titolo: "Perché li usiamo", testo: "Per ricontattarti (su WhatsApp, al telefono o per email), conoscerci, invitarti agli incontri, organizzare i gruppi di lavoro e tenerti aggiornat* sulle attività di inséma.\n\nSe scegli «Sì» alla domanda sul ponte dei 100, pubblichiamo sul sito solo il tuo nome e l'iniziale del cognome.\n\nNon vendiamo né cediamo i tuoi dati, non li usiamo per pubblicità e non facciamo profilazione." },
+      { titolo: "Su quale base", testo: "Il tuo consenso (art. 6.1.a e art. 9.2.a GDPR). Il consenso per il ponte dei 100 è separato: puoi entrare in inséma senza comparire sul sito." },
+      { titolo: "Chi li vede", testo: "Solo le persone che coordinano inséma (i promotori e chi coordina i gruppi di lavoro), e solo per quello che serve a ricontattarti e organizzare le attività. Non li condividono fuori dal movimento." },
+      { titolo: "Dove sono conservati", testo: "Le risposte del modulo arrivano a Google Moduli e Fogli Google (Google Ireland Limited), che li conserva per nostro conto. Google può trasferire dati negli Stati Uniti con le garanzie previste dal GDPR (Data Privacy Framework UE-USA e clausole contrattuali tipo). Quando ti scriviamo su WhatsApp vale anche l'informativa di WhatsApp." },
+      { titolo: "Per quanto tempo", testo: "Fino al 31 dicembre 2027, poi li cancelliamo. Prima, se ce lo chiedi o se ritiri il consenso." },
+      { titolo: "Devi per forza darceli?", testo: "No. Ma senza nome, telefono e quartiere non possiamo ricontattarti. L'email e le altre risposte sono facoltative. Il modulo è riservato a chi ha almeno 18 anni." },
+      { titolo: "I tuoi diritti", testo: "Puoi chiederci in ogni momento di vedere i tuoi dati, correggerli, cancellarli, limitarne l'uso, riceverli in un formato leggibile o opporti al loro uso. Puoi ritirare il consenso quando vuoi: vale da quel momento in poi. Basta scrivere a [info@insemacomo.it](mailto:info@insemacomo.it).\n\nSe pensi che non abbiamo rispettato le regole, puoi fare reclamo al [Garante per la protezione dei dati personali](https://www.garanteprivacy.it)." },
+      { titolo: "Il sito e i cookie", testo: "Questo sito non usa cookie, né strumenti di statistica o di pubblicità. Alcune funzioni (come la missione delle 15 persone) salvano piccole informazioni solo nel tuo browser: non ci vengono mai inviate e puoi cancellarle quando vuoi dalle impostazioni del browser.\n\nI caratteri tipografici sono ospitati sul sito stesso. Il sito è pubblicato con GitHub Pages (GitHub Inc.), che per motivi di sicurezza registra l'indirizzo IP di chi visita. I link verso Instagram e WhatsApp portano a servizi con regole proprie." },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
   /* AIUTACI                                                            */
   /* ------------------------------------------------------------------ */
   aiutaci: {
@@ -791,7 +814,11 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
         domanda: "Vuoi comparire nel ponte dei 100 sul sito? *",
         opzioni: ["Sì", "No, preferisco di no"],
       },
-      privacy: "Acconsento al trattamento dei miei dati personali per essere ricontattato/a da inséma.",
+      // Testo della casella del consenso sul sito
+      privacy: "Ho almeno 18 anni, ho letto l'[informativa privacy](privacy.html) e acconsento esplicitamente al trattamento dei miei dati, compresi quelli che rivelano il mio interesse per un movimento politico, per essere ricontattat* da inséma.",
+      // Testo dell'opzione «Privacy» nel Google Form: deve essere IDENTICO a quello del Form.
+      // Quando cambiate il testo nel Form, copiatelo anche qui.
+      privacyForm: "Acconsento al trattamento dei miei dati personali per essere ricontattato/a da inséma.",
       bottone: "Invia",
       invio: "Invio in corso…",
       grazie: "Ci sei! Entro 48 ore ti scriviamo su WhatsApp. Benvenuto/a in inséma. ✦",

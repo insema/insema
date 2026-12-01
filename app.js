@@ -121,7 +121,7 @@
     </div>`;
   };
   const wall = () => {
-    const named = T.chiSiamo.persone.lista.filter((p) => p.ponte !== false).map((p) => p.nome).concat(FO.muro.nomi);
+    const named = T.chiSiamo.persone.lista.map((p) => p.nome).concat(FO.muro.nomi);
     const n = Math.min(FO.attuali, FO.obiettivo);
     const filled = shuffle(named.slice(0, n));
     while (filled.length < n) filled.push("");

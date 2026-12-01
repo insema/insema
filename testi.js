@@ -251,7 +251,7 @@ window.TESTI = {
         { nome: "Camilla Pizzi", foto: "", frase: "" },
         { nome: "Ilaria Grignoli", foto: "", frase: "" },
         { nome: "Michele Mandaglio", foto: "", frase: "" },
-        { nome: "Stefania Macrì", foto: "", frase: "" },
+        { nome: "Stefania Macrì", foto: "", frase: "", ponte: false },  // ponte: false = non compare nel ponte dei 100
       ],
       tu: { nome: "Tu?", frase: "Il posto più importante è ancora libero.", link: "aiutaci.html" },
     },

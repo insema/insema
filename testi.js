@@ -147,8 +147,7 @@ window.TESTI = {
       // del cognome (come promette l'informativa privacy) e alzate «attuali».
       // (i promotori di «Chi siamo» sono già contati)
       nomi: [
-        "Luca M.",
-        "Martino O.",
+        // "Giulia R.",
       ],
     },
 
@@ -254,6 +253,8 @@ window.TESTI = {
         { nome: "Chiara Guggiari", foto: "", frase: "" },
         { nome: "Claudia Bertolini", foto: "", frase: "" },
         { nome: "Ilaria Grignoli", foto: "", frase: "" },
+        { nome: "Luca Morici", foto: "", frase: "" },
+        { nome: "Martino Oricchio", foto: "", frase: "" },
         { nome: "Michele Mandaglio", foto: "", frase: "" },
       ],
       tu: { nome: "Tu?", frase: "Il tuo posto da protagonista.", link: "aiutaci.html" },

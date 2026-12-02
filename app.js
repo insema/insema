@@ -133,10 +133,11 @@
     }
     return `<div class="wall" aria-label="${FO.attuali} ${FO.contatore} ${FO.obiettivo}">${html}</div>`;
   };
-  const deal = () => `<div class="deal">
-      <div><h3>${FO.chiediamo.titolo}</h3><ol>${FO.chiediamo.punti.map((p) => `<li><span>${md(p)}</span></li>`).join("")}</ol></div>
-      <div><h3>${FO.ottieni.titolo}</h3><ol>${FO.ottieni.punti.map((p) => `<li><span>${md(p)}</span></li>`).join("")}</ol></div>
-    </div>`;
+  const deal = () => {
+    const box = (b) => b && b.punti && b.punti.length ? `<div>${b.titolo ? `<h3>${b.titolo}</h3>` : ""}<ol>${b.punti.map((p) => `<li><span>${md(p)}</span></li>`).join("")}</ol></div>` : "";
+    const boxes = [box(FO.chiediamo), box(FO.ottieni)].filter(Boolean);
+    return `<div class="deal${boxes.length === 1 ? " deal-one" : ""}">${boxes.join("")}</div>`;
+  };
   const shareUrl = () => location.href.split("#")[0].replace(/[^/]*$/, "");
   const share = () => `<div class="share">
       <h3>${FO.condividi.titolo}</h3><p>${md(FO.condividi.testo)}</p>
@@ -390,13 +391,6 @@
           <img src="img/ill/media-perla.webp" alt="">
         </div>
         <div class="stile">${M.stile.punti.map((p) => `<div><h3>${p.titolo}</h3><p>${md(p.testo)}</p></div>`).join("")}</div>
-      </div>
-    </section>
-
-    <section class="sec s-navy no-sec">
-      <div class="wrap">
-        <h2 class="h2 h2-cream">${M.no.titolo}</h2>
-        <ul class="no-list">${M.no.lista.map((x) => `<li>${x}</li>`).join("")}</ul>
       </div>
     </section>
 

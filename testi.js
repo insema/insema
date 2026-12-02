@@ -106,15 +106,15 @@ window.TESTI = {
     obiettivo: 100,
 
     // >>> AGGIORNATE QUESTO NUMERO A MANO ogni volta che entra qualcuno <<<
-    attuali: 6,
+    attuali: 8,
 
     scadenza: "2026-12-31",          // formato anno-mese-giorno
     scadenzaTesto: "entro il 31 dicembre",
 
     sopratitolo: "Per una Como che cresce, senza lasciare indietro nessuno",
-    titolo: "Diventa uno dei 100 fondatori di inséma.",
+    titolo: "Diventa uno dei 100 pionieri di inséma.",
     domanda: "",
-    testo: "Non vogliamo decidere il futuro di Como, vogliamo costruirlo assieme. Agiamo, convinciamo chi ci sta attorno, riappropriamoci della nostra città.",
+    testo: "Non vogliamo decidere il futuro di Como, vogliamo costruirlo insieme. Agiamo, convinciamo chi ci sta attorno e riappropriamoci della nostra città.",
     bottone: { testo: "Sì, ci sto", link: "aiutaci.html#modulo" },
     bottone2: { testo: "Prima voglio capire", link: "manifesto.html" }, // era programma.html
 
@@ -124,29 +124,31 @@ window.TESTI = {
 
     // Proposta: decidetela insieme e modificatela qui
     chiediamo: {
-      titolo: "Cosa ti chiediamo",
+      titolo: "Cosa puoi fare",
       punti: [
-        "Condividi il nostro [manifesto](manifesto.html).",
-        "Vieni all'assemblea dei fondatori di dicembre.",
-        "Porta con te almeno un'altra persona.",
-      ],
-    },
-    ottieni: {
-      titolo: "Cosa ottieni",
-      punti: [
-        "Decidi con noi il programma e la lista.",
-        "Puoi candidarti, o dare una mano dove preferisci.",
+        "Diffondi il nostro [manifesto](manifesto.html).",
+        "Partecipa all'assemblea dei fondatori di dicembre portando con te almeno un'altra persona.",
+        "Metti a punto con noi il programma e la lista.",
+        "Mettiti in gioco, candidandoti o dando una mano dove preferisci.",
         "Il tuo nome nel ponte dei 100, se vuoi.",
       ],
+    },
+    // Secondo riquadro: se il titolo è vuoto non compare
+    // e resta un solo elenco «Cosa puoi fare».
+    ottieni: {
+      titolo: "",
+      punti: [],
     },
 
     muro: {
       titolo: "Il ponte dei 100",
       nota: "Ogni cerchio è una persona. Quelli vuoti aspettano qualcuno.",
-      // Chi entra e accetta di comparire: aggiungete qui nome e iniziale.
-      // (i 5 promotori di «Chi siamo» sono già contati)
+      // Chi entra e accetta di comparire: aggiungete qui nome e iniziale
+      // del cognome (come promette l'informativa privacy) e alzate «attuali».
+      // (i promotori di «Chi siamo» sono già contati)
       nomi: [
-        // "Giulia R.",
+        "Luca M.",
+        "Martino O.",
       ],
     },
 
@@ -164,7 +166,7 @@ window.TESTI = {
   /* HOME                                                               */
   /* ------------------------------------------------------------------ */
   home: {
-    titoloPagina: "inséma · Per una Como che cresce",
+    titoloPagina: "inséma · Per una Como che cresce senza lasciare indietro nessuno",
 
     hero: {
       sopratitolo: "Como · elezioni comunali di maggio 2027",
@@ -179,7 +181,7 @@ window.TESTI = {
     piano: {
       sopratitolo: "Il nostro piano",
       titolo: "100 → 1.000 → 15.000",
-      testo: "100 pionieri, 1.000 esploratori, 15.000 voti. E una missione per te: trova 15 persone attorno a te e convincile.",
+      testo: "100 pionieri, 1.000 esploratori, 15.000 voti. E una missione per te: trova 15 persone residenti a Como e coinvolgile.",
       link: { testo: "Scopri il piano →", link: "piano.html" },
     },
 
@@ -187,10 +189,10 @@ window.TESTI = {
       dialetto: { frase: "Alura…", traduzione: "allora…" },
       titolo: "Come sta Como?",
       numeri: [
-        { valore: "3.320 €", testo: "al metro quadro per comprare casa: Como è seconda in Lombardia, dopo Milano.", fonte: "Immobiliare.it, settembre 2026" },
+        { valore: "3.320 €", testo: "al metro quadro per comprare casa: Como è la seconda città più cara in Lombardia, dopo Milano.", fonte: "Immobiliare.it, settembre 2026" },
         { valore: "−35%", testo: "il reddito di chi lavora nel turismo rispetto alla media.", fonte: "Istat, Conto satellite del turismo 2023" },
-        { valore: "39 milioni", testo: "di avanzo libero nel bilancio del Comune. Soldi che ci sono, ma restano fermi.", fonte: "Comune di Como, rendiconto 2025" },
-        { valore: "44 anni", testo: "che l'area Ticosa aspetta di tornare alla città.", fonte: "" },
+        { valore: "39 milioni", testo: "di avanzo libero nel bilancio del Comune. Soldi che ci sono, ma non vengono investiti per la città.", fonte: "Comune di Como, rendiconto 2025" },
+        { valore: "44 anni", testo: "e l'area Ticosa aspetta ancora di tornare a vivere.", fonte: "" },
       ],
       link: null, // era «Da qui parte il nostro programma →»: torna quando il programma è pubblicato
     },
@@ -212,18 +214,18 @@ window.TESTI = {
     perche: {
       titolo: "Perché possiamo farcela",
       punti: [
-        "Portiamo avanti temi che poche forze politiche in città portano avanti.",
-        "Le nostre proposte non sono radicali: sono di buon senso.",
-        "Vinceremo solo se saremo più brave e più bravi degli altri. E possiamo esserlo.",
+        "Portiamo avanti temi che poche forze politiche in città affrontano davvero.",
+        "Le nostre proposte non sono radicali, sono soluzioni di buon senso.",
+        "Vinceremo perché siamo capaci di far meglio degli altri.",
       ],
     },
 
     chiusura: {
-      titolo: "Siamo folli.<br>Non stupidi.",
+      titolo: "Siamo audaci.<br>Non stupidi.",
       testo: "Per vincere ci servi tu. Nessun obbligo: ogni aiuto conta.",
       azioni: [
         { titolo: "Diventa uno dei 100", testo: "Fonda inséma con noi, entro il 31 dicembre.", link: "aiutaci.html#modulo", bottone: "Ci sto" },
-        { titolo: "Raccontaci la tua Como", testo: "Un problema nel tuo quartiere, un'idea, una storia di affitti impossibili.", link: "aiutaci.html#modulo", bottone: "Scrivici" },
+        { titolo: "Raccontaci la tua Como", testo: "Un problema nel tuo quartiere, un'idea, una storia di resistenza quotidiana.", link: "aiutaci.html#modulo", bottone: "Scrivici" },
         { titolo: "Passaparola", testo: "Seguici e condividi i nostri contenuti con chi conosci.", link: "https://www.instagram.com/insema_como/", bottone: "@insema_como" },
       ],
     },
@@ -237,7 +239,7 @@ window.TESTI = {
 
     hero: {
       titolo: "Ci sono delle persone vere.",
-      titolo2: "Ma la persona più importante sei tu.",
+      titolo2: "C'è una comunità reale dietro e tu puoi esserne protagonista.",
       bottone: { testo: "Unisciti a noi", link: "aiutaci.html" },
     },
 
@@ -254,28 +256,28 @@ window.TESTI = {
         { nome: "Ilaria Grignoli", foto: "", frase: "" },
         { nome: "Michele Mandaglio", foto: "", frase: "" },
       ],
-      tu: { nome: "Tu?", frase: "Il posto più importante è ancora libero.", link: "aiutaci.html" },
+      tu: { nome: "Tu?", frase: "Il tuo posto da protagonista.", link: "aiutaci.html" },
     },
 
     storia: {
       titolo: "La nostra storia",
       testo: `inséma è nata il 16 ottobre 2026, con un post su Instagram. Volevamo parlare di Como in un modo diverso: partendo dai numeri e andando per strada, al mercato e nei quartieri a chiedere alle persone come vivono la città.
 
-Tornando a Como dopo anni passati altrove, l'abbiamo trovata cambiata. Una città dove sembrava che la politica si fosse arresa, e con lei tanti cittadini, rassegnati a un destino votato sempre più al turismo.
+Tornando a Como dopo anni passati altrove, l'abbiamo trovata cambiata. Una città dove sembrava che la politica si fosse arresa, e con lei tanti cittadini, spettatori di un destino votato sempre più al turismo.
 
 Noi non ci rassegniamo. Un mese dopo il primo post ci siamo trovati per la prima riunione, e da lì non ci siamo più fermati.`,
     },
 
     nome: {
       titolo: "Perché «inséma»?",
-      testo: "In dialetto comasco vuol dire ==insieme==. E dice molto del tono che abbiamo scelto: positivo, fresco, accogliente, perfino giocoso. Perché le città non si governano *contro* qualcuno, ma **per** qualcuno.",
+      testo: "In dialetto comasco vuol dire ==insieme==. E dice molto del tono che abbiamo scelto: positivo, fresco, accogliente, perfino giocoso. Perché le città si governano per chi le abita. Non *contro* qualcuno.",
     },
 
     obiettivi: {
       titolo: "Cosa vogliamo",
       breve: {
         titolo: "Subito",
-        testo: "Vincere le elezioni comunali di maggio 2027. È il modo per poter cambiare la città. E pensiamo di poterlo fare.",
+        testo: "Vincere le elezioni comunali di maggio 2027. È il modo per poter cambiare la città. E crediamo di poterlo fare.",
       },
       lungo: {
         titolo: "Per sempre",
@@ -307,15 +309,15 @@ Noi non ci rassegniamo. Un mese dopo il primo post ci siamo trovati per la prima
       },
       {
         titolo: "Ascolto",
-        testo: "Prima di parlare, ascoltiamo. Andiamo per strada, al mercato e nei quartieri, perché il programma lo scrivono anche le persone che incontriamo. Il fallimento sarebbe parlare da soli.",
+        testo: "Prima di parlare, ascoltiamo. Andiamo per strada, al mercato e nei quartieri, perché il programma lo scrivono anche le persone che incontriamo. Il fallimento sarebbe ascoltare solo noi stessi.",
       },
       {
         titolo: "Sostenibilità",
-        testo: "Crescere sì, ma senza consumare il lago, il territorio e il futuro di chi viene dopo. Energia pulita, spazi recuperati, conti in ordine.",
+        testo: "Crescere sì, ma senza consumare il lago, il territorio e il futuro di chi verrà dopo di noi. Energia pulita, spazi recuperati, conti in ordine.",
       },
       {
         titolo: "Concretezza",
-        testo: "Niente slogan vuoti: proposte di buon senso, con costi, tempi e coperture. Senza una base solida, proposte e critiche restano parole.",
+        testo: "Niente slogan vuoti: proposte di buon senso, con costi, tempi e coperture. Senza una base solida, proposte e critiche restano solo belle parole.",
       },
     ],
 
@@ -324,20 +326,15 @@ Noi non ci rassegniamo. Un mese dopo il primo post ci siamo trovati per la prima
       testo: "La politica a Como ha bisogno anche di un modo diverso di comunicare.",
       punti: [
         { titolo: "Diverso", testo: "Non facciamo leva sulla rabbia o sull'indignazione, ma sul bisogno delle persone di stare meglio." },
-        { titolo: "Accogliente", testo: "Vogliamo che le persone si sentano capite e libere di dire la loro." },
-        { titolo: "Convincente", testo: "Vogliamo dimostrare che stare meglio a Como è possibile." },
+        { titolo: "Accogliente", testo: "Vogliamo che le persone si sentano davvero comprese e libere di esprimersi." },
+        { titolo: "Coinvolgente", testo: "Non cerchiamo spettatori ma partecipanti." },
         { titolo: "Trasversale", testo: "Parliamo a tutte e a tutti, non solo a chi la pensa già come noi." },
       ],
     },
 
-    no: {
-      titolo: "Cosa non faremo",
-      lista: ["Comunicazione aggressiva", "Rabbia", "Indignazione", "Populismo", "Perdere il focus"],
-    },
-
     chiusura: {
-      titolo: "Le città non si governano contro qualcuno.",
-      titolo2: "Si governano per qualcuno.",
+      titolo: "Una Como per chi la vive",
+      titolo2: "con chi la vive",
     },
   },
 
@@ -605,9 +602,9 @@ Per noi ogni proposta deve dire quanto costa, da dove arrivano i soldi e quando 
 
     hero: {
       sopratitolo: "Il nostro piano · Missione Como 2027",
-      titolo: "Un piccolo passo per un uomo.",
-      titolo2: "Un grande passo per una città.",
-      testo: "**100 pionieri, 1.000 esploratori, 15.000 voti**: ecco come si arriva sulla luna partendo da Como.",
+      titolo: "Basta una persona per iniziare.",
+      titolo2: "Serve una comunità per cambiare una città.",
+      testo: "**100 pionieri, 1.000 esploratori, 15.000 voti**: ecco come si arriva alla città partendo dalla comunità.",
       bottone: { testo: "Accetta la missione", link: "#missione" },
       bottone2: { testo: "Come funziona", link: "#percorso" },
     },
@@ -615,10 +612,10 @@ Per noi ogni proposta deve dire quanto costa, da dove arrivano i soldi e quando 
     // Il «biglietto» della missione, subito sotto l'apertura
     invito: {
       etichetta: "La tua missione",
-      titolo: "Trova le 15 persone attorno a te.",
-      testo: "Quindici persone che conosci e che oggi non voterebbero inséma. Il tuo compito è convincerle, una alla volta, da qui a maggio 2027.",
+      titolo: "Coinvolgere 15 persone residenti a Como.",
+      testo: "Quindici persone che conosci e che oggi non voterebbero inséma. Il tuo compito è coinvolgerle, una alla volta, da qui a maggio 2027.",
       dettagli: [
-        ["Esploratore", "tu"],
+        ["Pioniere", "tu"],
         ["Obiettivo", "15 persone"],
         ["Scadenza", "maggio 2027"],
       ],
@@ -628,7 +625,7 @@ Per noi ogni proposta deve dire quanto costa, da dove arrivano i soldi e quando 
 
     percorso: {
       dialetto: { frase: "Andèm!", traduzione: "andiamo!" },
-      titolo: "Tre tappe per arrivare sulla luna",
+      titolo: "Tre tappe per arrivare sulla Luna (e alla città!)",
       tappe: [
         {
           fase: "Il lancio",
@@ -642,7 +639,7 @@ Per noi ogni proposta deve dire quanto costa, da dove arrivano i soldi e quando 
           numero: "1.000",
           nome: "Esploratori",
           quando: "Entro marzo 2027",
-          testo: "Ognuno ha una missione sola: convincere **15 persone** attorno a sé che oggi non voterebbero inséma.",
+          testo: "Ognuno ha una missione sola: coinvolgere **15 persone** attorno a sé che oggi non voterebbero inséma.",
         },
         {
           fase: "L'allunaggio",
@@ -671,7 +668,7 @@ Per noi ogni proposta deve dire quanto costa, da dove arrivano i soldi e quando 
 
 Nel 2022 al primo turno ha votato **meno di un comasco su due**. Al ballottaggio il sindaco è stato eletto con **circa 13.000 voti**.
 
-La maggioranza della città non sceglie nessuno. È lì che possiamo fare la differenza: non dobbiamo strappare voti agli altri, dobbiamo convincere chi oggi è rimasto a casa.`,
+La maggioranza della città non sceglie nessuno. È lì che possiamo fare la differenza: non dobbiamo strappare voti agli altri, dobbiamo convincere chi sino ad oggi non è andato al seggio.`,
       numeri: [
         { valore: "45%", testo: "l'affluenza al primo turno del 2022: più della metà dei comaschi non ha votato.", fonte: "Elezioni comunali di Como, giugno 2022" },
         { valore: "~13.000", testo: "i voti con cui è stato eletto il sindaco al ballottaggio.", fonte: "Stima sui risultati del ballottaggio 2022" },
@@ -681,10 +678,10 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
     missione: {
       sopratitolo: "La missione, se vuoi esplorare con noi",
       titolo: "Trova le tue 15 persone. Poi convincile.",
-      testo: "Non i tuoi amici che sono già d'accordo: quelli valgono, ma non spostano niente. Pensa a chi non vota più, a chi vota sempre uguale, a chi dice «tanto sono tutti uguali».",
-      istruzioni: "**Pensa a 15 nomi adesso.** Poi tocca una persona ogni volta che ne convinci una. La lista resta solo sul tuo telefono.",
-      contatore: "convinte su 15",
-      completata: "Missione compiuta. Un piccolo passo per te, un grande passo per Como. ✦",
+      testo: "Non i tuoi amici che sono già d'accordo: con loro è facile, ma restiamo nella nostra bolla. Rivolgiti a chi vota con rassegnazione e dice «tanto sono tutti uguali».",
+      istruzioni: "**Pensa a 15 nomi adesso.** Poi tocca una persona ogni volta che ne coinvolgi una. La lista resta solo sul tuo telefono.",
+      contatore: "coinvolte su 15",
+      completata: "Missione compiuta. Un passo importante per noi e un grande passo per Como. ✦",
       azzera: "Ricomincia",
       chi: {
         titolo: "A chi pensare",
@@ -704,17 +701,17 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
         passi: [
           { titolo: "Ascolta", testo: "Prima di parlare, chiedi: cosa non va a Como, per te?" },
           { titolo: "Parla di cose vere", testo: "Casa, bus, lavoro, soldi del Comune. Parti dai numeri, non dagli slogan." /* era: «Usa il [programma](programma.html), non gli slogan.» */ },
-          { titolo: "Portala dal vivo", testo: "A un evento, a un incontro di quartiere, a un caffè con noi. Di persona si convince." },
+          { titolo: "Coinvolgila", testo: "Invitala a un evento, a un incontro di quartiere, a un caffè con noi." },
         ],
-        regola: "Una regola: mai litigare. Le città non si governano contro qualcuno, ma per qualcuno.",
+        regola: "Una regola: mai litigare. Le città non si governano contro ma per le persone, senza lasciarne indietro nessuna.",
       },
-      condividi: "Sono un esploratore di inséma: la mia missione è convincere 15 persone a cambiare Como. Tu sei una di queste 😉 ",
+      condividi: "Sono un pioniere di inséma: la mia missione è coinvolgere 15 persone a cambiare Como. Tu sei una di queste. ",
       bottoneCondividi: "Manda il piano su WhatsApp",
     },
 
     chiusura: {
       titolo: "Ogni missione parte da un pioniere.",
-      testo: "Il razzo parte con 100 persone a bordo. C'è ancora posto.",
+      testo: "La nostra missione parte con 100 persone a bordo e c'è ancora un posto per te.",
       bottone: { testo: "Diventa uno dei 100", link: "aiutaci.html#modulo" },
     },
   },
@@ -749,14 +746,14 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
     titoloPagina: "Aiutaci · inséma",
 
     hero: {
-      sopratitolo: "Siamo folli. Non stupidi.",
+      sopratitolo: "Siamo audaci, non stupidi.",
       titolo: "Cerchiamo 100 fondatori. Ci servi tu.",
       testo: "Sappiamo che da soli non ce la facciamo. Nessun obbligo: partecipare è totalmente volontario e ogni aiuto conta. Anche solo venire alle riunioni è preziosissimo.",
     },
 
     gruppi: {
       titolo: "Scegli dove dare una mano",
-      testo: "Sette gruppi, uno per ogni pezzo della campagna. Tocca quelli che ti interessano: li aggiungiamo al modulo qui sotto.",
+      testo: "Tre gruppi, sette aree di lavoro. Tocca quelle che ti interessano: le aggiungiamo al modulo qui sotto.",
       lista: [
         { nome: "Strada", testo: "Volantinaggio, attacchinaggio, banchetti in piazza." },
         { nome: "Eventi", testo: "Organizzare gli incontri dal vivo." },
@@ -811,7 +808,7 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
         opzioni: ["Mattina", "Pausa pranzo", "Pomeriggio", "Sera", "Weekend"],
       },
       ponte: {
-        domanda: "Vuoi comparire nel ponte dei 100 sul sito? *",
+        domanda: "Vuoi che il tuo nome compaia sul sito? *",
         opzioni: ["Sì", "No, preferisco di no"],
       },
       // Testo della casella del consenso sul sito

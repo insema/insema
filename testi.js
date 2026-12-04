@@ -751,6 +751,49 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
   },
 
   /* ------------------------------------------------------------------ */
+  /* FOTO (pagina foto.html) · le foto e gli eventi arrivano da /admin  */
+  /* ------------------------------------------------------------------ */
+  foto: {
+    titoloPagina: "Foto · inséma",
+    hero: {
+      sopratitolo: "Cosa facciamo",
+      titolo: "Como, inséma.",
+      testo: "Riunioni, banchetti, incontri nei quartieri: la nostra strada verso maggio 2027, una tappa alla volta.",
+    },
+    eventi: {
+      titolo: "Prossimi eventi",
+      vuoto: "Nuovi appuntamenti in arrivo. Seguici su Instagram per non perderli.",
+      bottone: "Iscriviti",
+      info: "Scopri di più",
+    },
+    timeline: {
+      titolo: "Cosa abbiamo fatto",
+      vuoto: "Le prime foto arrivano presto.",
+      fotoDi: "Foto di",
+    },
+    chiusura: {
+      titolo: "La prossima foto può essere con te.",
+      bottone: { testo: "Diventa uno dei 100", link: "aiutaci.html#modulo" },
+    },
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* STAMPA (pagina stampa.html) · articoli e comunicati da /admin      */
+  /* ------------------------------------------------------------------ */
+  stampa: {
+    titoloPagina: "Stampa · inséma",
+    hero: {
+      sopratitolo: "Area stampa",
+      titolo: "Dicono di noi.",
+      testo: "Articoli, comunicati e materiali per chi racconta inséma.",
+    },
+    articoli: { titolo: "Dicono di noi", leggi: "Leggi l'articolo →", vuoto: "Ancora nessun articolo." },
+    comunicati: { titolo: "I nostri comunicati", apri: "Apri →", vuoto: "Ancora nessun comunicato." },
+    contatto: { titolo: "Contatti per la stampa", testo: "Per interviste, informazioni e materiali scrivici." },
+    kit: { titolo: "Kit stampa", testo: "Logo, presentazioni e foto da usare liberamente, citando inséma." },
+  },
+
+  /* ------------------------------------------------------------------ */
   /* PRIVACY (pagina privacy.html, linkata dal modulo e dal footer)     */
   /* ------------------------------------------------------------------ */
   privacy: {

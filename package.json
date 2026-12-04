@@ -1,0 +1,10 @@
+{
+  "name": "insema-sito",
+  "private": true,
+  "description": "Sito di inséma con admin dei contenuti (per Railway)",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "ADMIN_PASSWORD=prova SESSION_SECRET=sviluppo-locale node server/server.js"
+  },
+  "engines": { "node": ">=20" }
+}

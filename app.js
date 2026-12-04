@@ -633,6 +633,124 @@
     </section>`;
   };
 
+  /* ---------------- FOTO e STAMPA (contenuti da /admin) ---------------- */
+  // i contenuti arrivano da contenuti.js (sul server: generato dall'admin)
+  const C = window.CONTENUTI || { timeline: [], eventi: [], stampa: { articoli: [], comunicati: [], contatto: {}, kit: [] } };
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safe = (u) => /^(https?:\/\/|\/uploads\/|img\/|mailto:)/i.test(u || "") ? esc(u) : "";
+  const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  const day = (d) => { const [y, m, g] = (d || "").split("-").map(Number); return y ? { g, m: MESI[m - 1], y } : null; };
+  const dataLunga = (d) => { const x = day(d); return x ? `${x.g} ${x.m} ${x.y}` : ""; };
+  const oggi = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  const byDate = (dir) => (a, b) => dir * String(a.data).localeCompare(String(b.data));
+  const out = (u) => /^https?:/i.test(u) ? ' target="_blank" rel="noopener"' : "";
+
+  pages.foto = () => {
+    const X = T.foto;
+    const eventi = (C.eventi || []).filter((e) => e.data >= oggi).sort(byDate(1));
+    const tappe = (C.timeline || []).filter((t) => t.data < "9999").sort(byDate(-1));
+    const evento = (e) => {
+      const d = day(e.data);
+      return `<article class="evento">
+        ${safe(e.immagine) ? `<img class="evento-img" src="${safe(e.immagine)}" alt="" loading="lazy">` : ""}
+        <div class="evento-data"><strong>${d ? d.g : ""}</strong><span>${d ? d.m : ""}</span>${e.ora ? `<em>ore ${esc(e.ora)}</em>` : ""}</div>
+        <div class="evento-txt">
+          <h3>${esc(e.titolo)}</h3>
+          ${e.luogo ? `<p class="evento-luogo">${esc(e.luogo)}</p>` : ""}
+          ${e.descrizione ? `<p>${esc(e.descrizione)}</p>` : ""}
+          ${safe(e.link) ? `<a class="btn btn-small" href="${safe(e.link)}"${out(e.link)}>${X.eventi.info}</a>` : `<a class="btn btn-small" href="aiutaci.html#modulo">${X.eventi.bottone}</a>`}
+        </div>
+      </article>`;
+    };
+    const tappa = (t, k) => {
+      const foto = (t.foto || []).filter((f) => safe(f.src));
+      return `<li class="ft-tappa c${k % 5}">
+        <p class="ft-tappa-data">${dataLunga(t.data)}</p>
+        <article class="ft-tappa-card">
+          ${foto.length ? `<div class="ft-tappa-foto n${Math.min(foto.length, 4)}">${foto.slice(0, 4).map((f, i) => `<button class="ph" data-src="${safe(f.src)}" data-alt="${esc(f.alt)}" aria-label="Ingrandisci: ${esc(f.alt || t.titolo)}"><img src="${safe(f.src)}" alt="${esc(f.alt)}" loading="lazy">${i === 3 && foto.length > 4 ? `<span class="ph-more">+${foto.length - 4}</span>` : ""}</button>`).join("")}</div>` : ""}
+          <div class="ft-tappa-txt">
+            <h3>${esc(t.titolo)}</h3>
+            ${t.luogo ? `<p class="ft-tappa-luogo">${esc(t.luogo)}</p>` : ""}
+            ${t.racconto ? `<p>${esc(t.racconto)}</p>` : ""}
+            ${t.credito && foto.length ? `<p class="ft-tappa-credito">${X.timeline.fotoDi} ${esc(t.credito)}</p>` : ""}
+          </div>
+        </article>
+      </li>`;
+    };
+    return `
+    <section class="page-hero s-cream">
+      <div class="wrap">
+        <p class="kicker">${X.hero.sopratitolo}</p>
+        <h1 class="h-hero h-navy">${X.hero.titolo}</h1>
+        <p class="lead">${md(X.hero.testo)}</p>
+      </div>
+    </section>
+    <section class="sec s-navy eventi-sec">
+      <div class="wrap">
+        <h2 class="h2 h2-cream">${X.eventi.titolo}</h2>
+        ${eventi.length ? `<div class="eventi">${eventi.map(evento).join("")}</div>` : `<p class="lead">${X.eventi.vuoto}</p>`}
+      </div>
+    </section>
+    ${ticker()}
+    <section class="sec s-paper">
+      <div class="wrap">
+        <h2 class="h2">${X.timeline.titolo}</h2>
+        ${tappe.length ? `<ol class="ft-line">${tappe.map(tappa).join("")}</ol>` : `<p class="lead">${X.timeline.vuoto}</p>`}
+      </div>
+    </section>
+    <section class="sec s-magenta">
+      <div class="wrap center">
+        <p class="h-hero h-cream">${X.chiusura.titolo}</p>
+        <div class="ctas center-row">${btn(X.chiusura.bottone, "btn-navy")}</div>
+      </div>
+    </section>
+    <dialog class="lightbox"><button class="lb-x" aria-label="Chiudi">×</button><img alt=""><p></p></dialog>`;
+  };
+
+  pages.stampa = () => {
+    const X = T.stampa, St = C.stampa || {};
+    const art = (St.articoli || []).slice().sort(byDate(-1));
+    const com = (St.comunicati || []).slice().sort(byDate(-1));
+    const ct = St.contatto || {};
+    const kit = (St.kit || []).filter((k) => safe(k.link));
+    return `
+    <section class="page-hero s-cream">
+      <div class="wrap">
+        <p class="kicker">${X.hero.sopratitolo}</p>
+        <h1 class="h-hero h-navy">${X.hero.titolo}</h1>
+        <p class="lead">${md(X.hero.testo)}</p>
+      </div>
+    </section>
+    <section class="sec s-paper">
+      <div class="wrap">
+        <h2 class="h2">${X.articoli.titolo}</h2>
+        ${art.length ? `<div class="articoli">${art.map((a) => `<article class="articolo">
+          <p class="articolo-meta"><strong>${esc(a.testata)}</strong> · ${dataLunga(a.data)}</p>
+          <h3>${esc(a.titolo)}</h3>
+          ${a.citazione ? `<blockquote>${esc(a.citazione)}</blockquote>` : ""}
+          ${safe(a.link) ? `<a class="more" href="${safe(a.link)}"${out(a.link)}>${X.articoli.leggi}</a>` : ""}
+        </article>`).join("")}</div>` : `<p class="lead">${X.articoli.vuoto}</p>`}
+      </div>
+    </section>
+    <section class="sec s-blush">
+      <div class="wrap stampa-grid">
+        <div>
+          <h2 class="h3 h-navy">${X.comunicati.titolo}</h2>
+          ${com.length ? `<ul class="comunicati">${com.map((c) => `<li><span>${dataLunga(c.data)}</span><strong>${esc(c.titolo)}</strong>${safe(c.link) ? `<a href="${safe(c.link)}"${out(c.link)}>${X.comunicati.apri}</a>` : ""}</li>`).join("")}</ul>` : `<p>${X.comunicati.vuoto}</p>`}
+        </div>
+        <div>
+          <div class="contatto-stampa">
+            <h2 class="h3">${X.contatto.titolo}</h2>
+            <p>${X.contatto.testo}</p>
+            ${ct.nome ? `<p><strong>${esc(ct.nome)}</strong></p>` : ""}
+            <p>${ct.email ? `<a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a>` : `<a href="mailto:${S.email}">${S.email}</a>`}${ct.telefono ? `<br><a href="tel:${esc(ct.telefono.replace(/[^+\d]/g, ""))}">${esc(ct.telefono)}</a>` : ""}</p>
+          </div>
+          ${kit.length ? `<div class="kit"><h2 class="h3 h-navy">${X.kit.titolo}</h2><p>${X.kit.testo}</p><ul>${kit.map((k) => `<li><a href="${safe(k.link)}"${out(k.link)} download>${esc(k.titolo)} ↓</a></li>`).join("")}</ul></div>` : ""}
+        </div>
+      </div>
+    </section>`;
+  };
+
   /* ---------------- PRIVACY ---------------- */
   pages.privacy = () => {
     const X = T.privacy;
@@ -753,6 +871,16 @@
   document.getElementById("app").innerHTML = header() + `<main>${(pages[page] || pages.home)()}</main>` + footer() + bar;
   if (bar) body.classList.add("has-bar");
   brand(document.getElementById("app"));
+
+  /* foto: ingrandimento */
+  const lb = document.querySelector(".lightbox");
+  if (lb) {
+    document.querySelectorAll(".ft-tappa-foto .ph").forEach((b) => b.addEventListener("click", () => {
+      lb.querySelector("img").src = b.dataset.src; lb.querySelector("img").alt = b.dataset.alt;
+      lb.querySelector("p").textContent = b.dataset.alt; lb.showModal();
+    }));
+    lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb-x")) lb.close(); });
+  }
 
   /* menu mobile */
   const burger = document.querySelector(".burger");

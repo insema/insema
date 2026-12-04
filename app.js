@@ -355,9 +355,9 @@
         <p class="lead">${md(C.squadra.testo)}</p>
       </div>
     </section>
-    ${esploratori()}
     ${ticker()}
     ${wallSection()}
+    ${esploratori()}
 
     <section class="sec s-paper">
       <div class="wrap two-col">

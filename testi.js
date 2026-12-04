@@ -100,7 +100,7 @@ window.TESTI = {
   },
 
   /* ------------------------------------------------------------------ */
-  /* I 100 FONDATORI (compare in home, chi siamo e aiutaci)             */
+  /* I 100 PIONIERI (compare in home, chi siamo e aiutaci)             */
   /* ------------------------------------------------------------------ */
   fondatori: {
     obiettivo: 100,
@@ -118,7 +118,7 @@ window.TESTI = {
     bottone: { testo: "Sì, ci sto", link: "aiutaci.html#modulo" },
     bottone2: { testo: "Prima voglio capire", link: "manifesto.html" }, // era programma.html
 
-    contatore: "fondatori su",       // es. «5 fondatori su 100»
+    contatore: "pionieri su",       // es. «5 pionieri su 100»
     giorni: "giorni alla fine dell'anno",
     postoLibero: "Questo posto può essere tuo",
 
@@ -127,7 +127,7 @@ window.TESTI = {
       titolo: "Cosa puoi fare",
       punti: [
         "Diffondi il nostro [manifesto](manifesto.html).",
-        "Partecipa all'assemblea dei fondatori di dicembre portando con te almeno un'altra persona.",
+        "Partecipa all'assemblea dei pionieri di dicembre portando con te almeno un'altra persona.",
         "Metti a punto con noi il programma e la lista.",
         "Mettiti in gioco, candidandoti o dando una mano dove preferisci.",
         "Il tuo nome nel ponte dei 100, se vuoi.",
@@ -178,7 +178,7 @@ window.TESTI = {
     obiettivo: 1000,
 
     // >>> AGGIORNATE QUESTO NUMERO A MANO <<<
-    attuali: 47,
+    attuali: 55,
 
     sopratitolo: "Tappa 2 del piano",
     titolo: "1.000 esploratori",
@@ -666,7 +666,7 @@ Per noi ogni proposta deve dire quanto costa, da dove arrivano i soldi e quando 
           numero: "100",
           nome: "Pionieri",
           quando: "Entro il 31 dicembre 2026",
-          testo: "I fondatori del movimento. Scrivono il programma, scelgono la lista e accendono i motori. Ognuno porta con sé **10 esploratori**.",
+          testo: "I pionieri del movimento. Scrivono il programma, scelgono la lista e accendono i motori. Ognuno porta con sé **10 esploratori**.",
         },
         {
           fase: "L'orbita",
@@ -781,7 +781,7 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
 
     hero: {
       sopratitolo: "Siamo audaci, non stupidi.",
-      titolo: "Cerchiamo 100 fondatori. Ci servi tu.",
+      titolo: "Cerchiamo 100 pionieri. Ci servi tu.",
       testo: "Sappiamo che da soli non ce la facciamo. Nessun obbligo: partecipare è totalmente volontario e ogni aiuto conta. Anche solo venire alle riunioni è preziosissimo.",
     },
 
@@ -824,6 +824,12 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
         opzioni: [
           "Ci sto: voglio essere uno dei 100 fondatori",
           "Tienimi dentro: per ora voglio solo restare aggiornato/a",
+        ],
+        // Come le opzioni si leggono sul sito (stesso ordine). Se una riga è
+        // vuota si usa il testo del Form qui sopra, che resta quello inviato.
+        etichette: [
+          "Ci sto: voglio essere uno dei 100 pionieri",
+          "",
         ],
       },
       gruppi: "Dove ti piacerebbe dare una mano?",

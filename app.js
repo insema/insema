@@ -143,6 +143,28 @@
       <h3>${FO.condividi.titolo}</h3><p>${md(FO.condividi.testo)}</p>
       <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(FO.condividi.messaggio + shareUrl())}">${FO.condividi.bottone}</a>
     </div>`;
+  /* ---------- i 1.000 esploratori ---------- */
+  const ES = T.esploratori;
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const esploratori = () => {
+    let dots = "";
+    for (let k = 0; k < ES.obiettivo; k++) dots += `<i${k < ES.attuali ? ' class="on"' : ""}></i>`;
+    return `
+    <section class="sec s-plum esp">
+      <div class="wrap esp-grid">
+        <div>
+          <p class="kicker">${ES.sopratitolo}</p>
+          <h2 class="h2 h2-cream">${ES.titolo}</h2>
+          <p class="lead">${md(ES.testo.replace("{n}", fmt(ES.attuali)))}</p>
+          <a class="btn btn-yellow" href="${ES.link.link}">${ES.link.testo}</a>
+        </div>
+        <div class="esp-box" aria-label="${ES.attuali} ${ES.contatore} ${fmt(ES.obiettivo)}">
+          <p class="esp-n"><strong>${fmt(ES.attuali)}</strong><span>${ES.contatore} ${fmt(ES.obiettivo)}</span></p>
+          <div class="esp-dots" aria-hidden="true">${dots}</div>
+        </div>
+      </div>
+    </section>`;
+  };
   const wallSection = (bg = "s-paper") => `
     <section class="sec ${bg}" id="muro">
       <div class="wrap">
@@ -247,6 +269,7 @@
     </section>
     ${ticker()}
     ${wallSection()}
+    ${esploratori()}
 
     <section class="sec s-navy piano-band">
       <div class="wrap piano-band-grid">
@@ -310,18 +333,6 @@
   /* ---------------- CHI SIAMO ---------------- */
   pages["chi-siamo"] = () => {
     const C = T.chiSiamo;
-    const people = C.persone.lista.map((p) => ({ ...p })).concat([{ ...C.persone.tu, tu: true }]);
-    const faces = shuffle(people).map((p, k) => {
-      const shape = `b${Math.floor(Math.random() * 4)}`;
-      const rot = (Math.random() * 8 - 4).toFixed(1);
-      const pic = p.foto
-        ? `<div class="blob ${shape}"><img src="${p.foto}" alt="${p.nome}"></div>`
-        : `<div class="blob ${shape}"><span>${p.tu ? "?" : initials(p.nome)}</span></div>`;
-      const inner = `${pic}<figcaption><strong>${p.nome}</strong>${p.frase ? `<span>${md(p.frase)}</span>` : ""}</figcaption>`;
-      return p.tu
-        ? `<a class="face face-tu" href="${p.link}" style="--r:${rot}deg">${inner}</a>`
-        : `<figure class="face c${k % 5}" style="--r:${rot}deg">${inner}</figure>`;
-    }).join("");
 
     return `
     <section class="page-hero s-cream">
@@ -337,12 +348,14 @@
       </div>
     </section>
 
-    <section class="sec s-blush">
+    <section class="sec s-blush squadra">
       <div class="wrap">
-        <div class="sec-head">${dial(C.persone.dialetto, "dial-lg")}${C.persone.nota ? `<p class="note">${C.persone.nota}</p>` : ""}</div>
-        <div class="faces">${faces}</div>
+        <div class="sec-head">${dial(C.squadra.dialetto, "dial-lg")}</div>
+        <h2 class="h2">${C.squadra.titolo}</h2>
+        <p class="lead">${md(C.squadra.testo)}</p>
       </div>
     </section>
+    ${esploratori()}
     ${ticker()}
     ${wallSection()}
 

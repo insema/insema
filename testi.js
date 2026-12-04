@@ -106,7 +106,7 @@ window.TESTI = {
     obiettivo: 100,
 
     // >>> AGGIORNATE QUESTO NUMERO A MANO ogni volta che entra qualcuno <<<
-    attuali: 8,
+    attuali: 17,
 
     scadenza: "2026-12-31",          // formato anno-mese-giorno
     scadenzaTesto: "entro il 31 dicembre",
@@ -147,7 +147,17 @@ window.TESTI = {
       // del cognome (come promette l'informativa privacy) e alzate «attuali».
       // (i promotori di «Chi siamo» sono già contati)
       nomi: [
-        // "Giulia R.",
+        "Luca Morici",
+        "Martino Oricchio",
+        "Stefano M.",
+        "Alessandra B.",
+        "Filippo T.",
+        "Clelia M.",
+        "Jonathan S.",
+        "Emanuele C.",
+        "Marta B.",
+        "Mauro O.",
+        "Laura P.",
       ],
     },
 
@@ -159,6 +169,22 @@ window.TESTI = {
     },
 
     barraMobile: "Diventa uno dei 100 →",
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* I 1.000 ESPLORATORI (contatore in home e in chi siamo)             */
+  /* ------------------------------------------------------------------ */
+  esploratori: {
+    obiettivo: 1000,
+
+    // >>> AGGIORNATE QUESTO NUMERO A MANO <<<
+    attuali: 47,
+
+    sopratitolo: "Tappa 2 del piano",
+    titolo: "1.000 esploratori",
+    testo: "Sono già **{n}**. Ognuno ha una missione: coinvolgere 15 persone attorno a sé che oggi non voterebbero inséma.",
+    contatore: "esploratori su",
+    link: { testo: "Scopri la missione →", link: "piano.html#missione" },
   },
 
   /* ------------------------------------------------------------------ */
@@ -242,6 +268,15 @@ window.TESTI = {
       bottone: { testo: "Unisciti a noi", link: "aiutaci.html" },
     },
 
+    // Al posto dei nomi: la squadra sarà presentata più avanti
+    squadra: {
+      dialetto: { frase: "Sem chì", traduzione: "siamo qui" },
+      titolo: "La squadra",
+      testo: "La presenteremo presto. Per ora possiamo dirti una cosa: **Alessandro Cecconi** sarà il nostro candidato sindaco.",
+    },
+
+    // I promotori: non compaiono più come schede, ma restano contati
+    // e con il loro nome nel ponte dei 100.
     persone: {
       dialetto: { frase: "Sem chì", traduzione: "siamo qui" },
       nota: "",
@@ -253,8 +288,6 @@ window.TESTI = {
         { nome: "Chiara Guggiari", foto: "", frase: "" },
         { nome: "Claudia Bertolini", foto: "", frase: "" },
         { nome: "Ilaria Grignoli", foto: "", frase: "" },
-        { nome: "Luca Morici", foto: "", frase: "" },
-        { nome: "Martino Oricchio", foto: "", frase: "" },
         { nome: "Michele Mandaglio", foto: "", frase: "" },
       ],
       tu: { nome: "Tu?", frase: "Il tuo posto da protagonista.", link: "aiutaci.html" },

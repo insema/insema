@@ -232,7 +232,7 @@ window.GUIDA = {
       {
         id: "aiutare",
         domanda: "Come posso aiutare?",
-        risposta: "Diventa uno dei 100 fondatori entro il 31 dicembre: due minuti sul [modulo](../aiutaci.html#modulo). Poi scegli uno dei sette gruppi di lavoro, oppure accetta la [missione delle 15 persone](../piano.html#missione).",
+        risposta: "Diventa uno dei 100 pionieri entro il 31 dicembre: due minuti sul [modulo](../aiutaci.html#modulo). Poi scegli uno dei sette gruppi di lavoro, oppure accetta la [missione delle 15 persone](../piano.html#missione).",
         fonte: "testi del sito: fondatori, aiutaci, piano",
       },
     ],

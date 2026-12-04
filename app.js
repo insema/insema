@@ -108,7 +108,7 @@
       <p>${md(t.anteprima)}</p>
       <span class="tgo" aria-hidden="true">→</span></a>`;
 
-  /* ---------- i 100 fondatori ---------- */
+  /* ---------- i 100 pionieri ---------- */
   const FO = T.fondatori;
   const daysLeft = () => Math.ceil((new Date(FO.scadenza + "T23:59:59") - new Date()) / 86400000);
   const counter = (cls = "") => {
@@ -692,7 +692,7 @@
             <input type="text" name="quartiere" placeholder="${F.quartiere}" aria-label="${F.quartiere}" required>
           </div>
           <fieldset><legend>${F.esserci.domanda}</legend>
-            <div class="radios">${F.esserci.opzioni.map((o, k) => `<label class="radio"><input type="radio" name="esserci" value="${o}"${k === 0 ? " checked" : ""} required><span>${o}</span></label>`).join("")}</div>
+            <div class="radios">${F.esserci.opzioni.map((o, k) => `<label class="radio"><input type="radio" name="esserci" value="${o}"${k === 0 ? " checked" : ""} required><span>${(F.esserci.etichette || [])[k] || o}</span></label>`).join("")}</div>
           </fieldset>
           <fieldset><legend>${F.gruppi}</legend>
             <div class="chips">${A.gruppi.lista.map((g) => `<label class="chip"><input type="checkbox" name="gruppi" value="${g.nome}"><span>${g.nome}</span></label>`).join("")}</div>
@@ -820,7 +820,7 @@
           `Ponte dei 100: ${d.get("ponte")}`,
           d.get("messaggio") ? `\n${d.get("messaggio")}` : null,
         ].filter((x) => x !== null).join("\n");
-        location.href = `mailto:${S.email}?subject=${encodeURIComponent("Voglio essere uno dei 100 fondatori di inséma")}&body=${encodeURIComponent(lines)}`;
+        location.href = `mailto:${S.email}?subject=${encodeURIComponent("Voglio essere uno dei 100 pionieri di inséma")}&body=${encodeURIComponent(lines)}`;
         show(F.grazieMail);
       }
     });

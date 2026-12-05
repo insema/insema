@@ -747,7 +747,7 @@
   const key = page === "chi-siamo" ? "chiSiamo" : page;
   if (T[key] && T[key].titoloPagina) document.title = T[key].titoloPagina;
   const meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.content = S.descrizione;
+  if (meta) meta.content = (T[key] && T[key].descrizione) || (page === "tema" && T.programma.descrizione) || S.descrizione;
 
   const bar = page === "aiutaci" ? "" : `<a class="mobile-bar" href="aiutaci.html#modulo"><span>${FO.attuali}/${FO.obiettivo}</span>${FO.barraMobile}</a>`;
   document.getElementById("app").innerHTML = header() + `<main>${(pages[page] || pages.home)()}</main>` + footer() + bar;

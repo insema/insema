@@ -336,7 +336,7 @@ noscript { display: block; padding: 40px; text-align: center; }
 .wall-count { font-weight: 900; font-size: 1.4rem; color: var(--navy); }
 .wall-count strong { font-family: var(--f-title); font-weight: var(--w-title); font-size: 3.4rem; color: var(--magenta); }
 .wall { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 10px; }
-.dot { aspect-ratio: 1; min-width: 0; border-radius: 50%; border: 2px dashed var(--sky); display: grid; place-items: center; font-family: var(--f-title); font-size: .8rem; line-height: 1; white-space: nowrap; overflow: hidden; text-box: trim-both cap alphabetic; text-decoration: none; }
+.dot { aspect-ratio: 1; min-width: 0; border-radius: 50%; border: 2px dashed var(--sky); display: grid; place-items: center; font-family: var(--f-title); font-size: .8rem; line-height: 1; white-space: nowrap; overflow: hidden; text-decoration: none; }
 .dot.on { border: 0; }
 .dot.on.c0 { background: var(--magenta); color: var(--cream); }
 .dot.on.c1 { background: var(--navy); color: var(--blush); }

@@ -21,6 +21,12 @@
 
    FRASI IN DIALETTO: sono segnate con "dialetto". Fatele controllare
    a qualcuno che parla comasco prima di pubblicare!
+
+   DOPO OGNI MODIFICA, prima di pubblicare, lanciate:
+     node strumenti/prepara-pagine.js
+   Copia i testi dentro le pagine HTML, così li leggono anche Google e
+   le AI (ChatGPT, Claude, Perplexity…). Chi visita il sito vede i testi
+   nuovi anche senza, ma i motori di ricerca no.
    ===================================================================== */
 
 window.TESTI = {
@@ -192,6 +198,7 @@ window.TESTI = {
   /* ------------------------------------------------------------------ */
   home: {
     titoloPagina: "inséma · Per una Como che cresce senza lasciare indietro nessuno",
+    descrizione: "inséma è il movimento civico di Como verso le elezioni comunali di maggio 2027: una città che cresce senza lasciare indietro nessuno. Candidato sindaco Alessandro Cecconi.",
 
     hero: {
       sopratitolo: "Como · elezioni comunali di maggio 2027",
@@ -261,6 +268,7 @@ window.TESTI = {
   /* ------------------------------------------------------------------ */
   chiSiamo: {
     titoloPagina: "Chi siamo · inséma",
+    descrizione: "Chi c'è dietro inséma, movimento civico di Como: una comunità di comaschi verso le comunali 2027. Alessandro Cecconi sarà il candidato sindaco.",
 
     hero: {
       titolo: "Ci sono delle persone vere.",
@@ -325,6 +333,7 @@ Noi non ci rassegniamo. Un mese dopo il primo post ci siamo trovati per la prima
   /* ------------------------------------------------------------------ */
   manifesto: {
     titoloPagina: "Manifesto · inséma",
+    descrizione: "Il manifesto di inséma: cinque parole per dire chi siamo e come vogliamo governare Como, a partire dalle persone che ci vivono.",
 
     hero: {
       sopratitolo: "Ok, ma che cos'è inséma?",
@@ -377,6 +386,7 @@ Noi non ci rassegniamo. Un mese dopo il primo post ci siamo trovati per la prima
   /* ------------------------------------------------------------------ */
   programma: {
     titoloPagina: "Programma · inséma",
+    descrizione: "Il programma di inséma per Como: casa, servizi, lavoro, sviluppo e conti chiari. Proposte di buon senso da costruire inséma.",
 
     // false = il programma non si vede: la pagina Programma e le pagine dei
     // capitoli mostrano «Uscirà a breve», e in home non ci sono le schede.
@@ -633,6 +643,7 @@ Per noi ogni proposta deve dire quanto costa, da dove arrivano i soldi e quando 
   /* ------------------------------------------------------------------ */
   piano: {
     titoloPagina: "Il nostro piano · inséma",
+    descrizione: "Il piano di inséma per le comunali di Como 2027: 100 pionieri, 1.000 esploratori, 15.000 voti. Come si arriva alla città partendo dalla comunità.",
 
     hero: {
       sopratitolo: "Il nostro piano · Missione Como 2027",
@@ -798,6 +809,7 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
   /* ------------------------------------------------------------------ */
   privacy: {
     titoloPagina: "Privacy · inséma",
+    descrizione: "Informativa privacy di inséma: come trattiamo i dati di chi compila il modulo e di chi visita il sito insemacomo.it.",
     titolo: "Informativa privacy",
     aggiornata: "Aggiornata il 1° dicembre 2026",
     intro: "Qui spieghiamo in modo semplice come trattiamo i dati di chi compila il modulo «Diventa uno dei 100» e di chi visita questo sito, come chiede il Regolamento europeo sulla protezione dei dati (GDPR, articoli 13 e 9).",
@@ -821,6 +833,7 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
   /* ------------------------------------------------------------------ */
   aiutaci: {
     titoloPagina: "Aiutaci · inséma",
+    descrizione: "Diventa uno dei 100 pionieri di inséma a Como: volantinaggio, eventi, comunicazione, idee. Partecipare è volontario e ogni aiuto conta.",
 
     hero: {
       sopratitolo: "Siamo audaci, non stupidi.",

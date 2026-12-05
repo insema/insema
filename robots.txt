@@ -1,0 +1,5 @@
+# Benvenuti motori di ricerca e assistenti AI: tutto il sito pubblico è leggibile.
+User-agent: *
+Allow: /
+
+Sitemap: https://insemacomo.it/sitemap.xml

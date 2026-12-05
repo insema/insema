@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aiutaci · inséma</title>
-<meta name="description" content="inséma: per una Como che cresce, senza lasciare indietro nessuno. Verso le elezioni comunali di maggio 2027.">
+<meta name="description" content="Diventa uno dei 100 pionieri di inséma a Como: volantinaggio, eventi, comunicazione, idee. Partecipare è volontario e ogni aiuto conta.">
+<link rel="canonical" href="https://insemacomo.it/aiutaci.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="inséma">
 <meta property="og:title" content="Aiutaci · inséma">
-<meta property="og:description" content="inséma: per una Como che cresce, senza lasciare indietro nessuno. Verso le elezioni comunali di maggio 2027.">
+<meta property="og:description" content="Diventa uno dei 100 pionieri di inséma a Como: volantinaggio, eventi, comunicazione, idee. Partecipare è volontario e ogni aiuto conta.">
 <meta property="og:url" content="https://insemacomo.it/aiutaci.html">
 <meta property="og:image" content="https://insemacomo.it/img/anteprima.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,14 +18,134 @@
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="fonts/fonts.css?v=202612041847">
-<link rel="stylesheet" href="style.css?v=202612041847">
+<link rel="stylesheet" href="fonts/fonts.css?v=202612052330">
+<link rel="stylesheet" href="style.css?v=202612052330">
 </head>
 <!-- I testi di questa pagina sono in testi.js -->
 <body data-page="aiutaci">
-<div id="app"></div>
+<div id="app"><header class="nav">
+      <a href="index.html" class="nav-logo"><img src="img/logo/logo-magenta.svg" alt="inséma: home"></a>
+      <button class="burger" aria-label="Apri il menu" aria-expanded="false">☰</button>
+      <nav><a href="chi-siamo.html">Chi siamo</a><a href="manifesto.html">Manifesto</a><a href="programma.html">Programma</a><a href="piano.html">Il piano</a><a href="aiutaci.html#modulo" class="btn btn-small">Unisciti ai 100</a></nav>
+    </header><main>
+    <section class="page-hero s-navy">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="oval">Siamo audaci, non stupidi.</p>
+            <h1 class="h-hero h-cream">Cerchiamo 100 pionieri. Ci servi tu.</h1>
+            <p class="lead">Sappiamo che da soli non ce la facciamo. Nessun obbligo: partecipare è totalmente volontario e ogni aiuto conta. Anche solo venire alle riunioni è preziosissimo.</p>
+            <div class="counter counter-dark">
+      <div class="counter-n"><strong>17</strong><span>pionieri su 100</span></div>
+      <div class="counter-bar"><div style="width:17%"></div></div>
+      <p class="counter-d"><strong>27</strong> giorni alla fine dell'anno</p>
+    </div>
+          </div>
+          <img class="hero-illo" src="img/ill/mani-perla.webp" alt="Tante mani una sull'altra">
+        </div>
+      </div>
+    </section>
+    <section class="sec s-cream" id="gruppi">
+      <div class="wrap">
+        <h2 class="h2 h-navy">Scegli dove dare una mano</h2>
+        <p class="intro">Tre gruppi, sette aree di lavoro. Tocca quelle che ti interessano: le aggiungiamo al modulo qui sotto.</p>
+        <div class="gruppi">
+          <button type="button" class="gruppo" data-g="Strada" aria-pressed="false" style="--r:-1.5deg">
+            <span class="g-check" aria-hidden="true">✓</span><h3>Strada</h3><p>Volantinaggio, attacchinaggio, banchetti in piazza.</p>
+          </button>
+          <button type="button" class="gruppo" data-g="Eventi" aria-pressed="false" style="--r:1.5deg">
+            <span class="g-check" aria-hidden="true">✓</span><h3>Eventi</h3><p>Organizzare gli incontri dal vivo.</p>
+          </button>
+          <button type="button" class="gruppo" data-g="Territorio" aria-pressed="false" style="--r:-1.5deg">
+            <span class="g-check" aria-hidden="true">✓</span><h3>Territorio</h3><p>Contatti con le associazioni, mappatura di spazi e problemi nei quartieri.</p>
+          </button>
+          <button type="button" class="gruppo" data-g="Social" aria-pressed="false" style="--r:1.5deg">
+            <span class="g-check" aria-hidden="true">✓</span><h3>Social</h3><p>Video e contenuti per i social.</p>
+          </button>
+          <button type="button" class="gruppo" data-g="Strategia" aria-pressed="false" style="--r:-1.5deg">
+            <span class="g-check" aria-hidden="true">✓</span><h3>Strategia</h3><p>Piano editoriale, linea comunicativa, rapporti con la stampa.</p>
+          </button>
+          <button type="button" class="gruppo" data-g="Programma" aria-pressed="false" style="--r:1.5deg">
+            <span class="g-check" aria-hidden="true">✓</span><h3>Programma</h3><p>Scrivere il programma e preparare le nostre iniziative.</p>
+          </button>
+          <button type="button" class="gruppo" data-g="Fondi" aria-pressed="false" style="--r:-1.5deg">
+            <span class="g-check" aria-hidden="true">✓</span><h3>Fondi</h3><p>Raccolta fondi. Perché siamo poveri. E indipendenti.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec s-blush" id="modulo">
+      <div class="wrap form-wrap">
+        <form class="form" id="join-form" novalidate>
+          <h2>Diventa uno dei 100</h2>
+          <p class="form-sub">Ci vogliono due minuti. Entro 48 ore ti scriviamo su WhatsApp per conoscerci.</p>
+          <div class="form-row">
+            <input type="text" name="nome" placeholder="Nome e cognome *" aria-label="Nome e cognome *" autocomplete="name" required>
+            <input type="tel" name="telefono" placeholder="Telefono / WhatsApp *" aria-label="Telefono / WhatsApp *" autocomplete="tel" required>
+          </div>
+          <div class="form-row">
+            <input type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email">
+            <input type="text" name="quartiere" placeholder="Quartiere o paese *" aria-label="Quartiere o paese *" required>
+          </div>
+          <fieldset><legend>Come vuoi esserci? *</legend>
+            <div class="radios"><label class="radio"><input type="radio" name="esserci" value="Ci sto: voglio essere uno dei 100 fondatori" checked required><span>Ci sto: voglio essere uno dei 100 pionieri</span></label><label class="radio"><input type="radio" name="esserci" value="Tienimi dentro: per ora voglio solo restare aggiornato/a" required><span>Tienimi dentro: per ora voglio solo restare aggiornato/a</span></label></div>
+          </fieldset>
+          <fieldset><legend>Dove ti piacerebbe dare una mano?</legend>
+            <div class="chips"><label class="chip"><input type="checkbox" name="gruppi" value="Strada"><span>Strada</span></label><label class="chip"><input type="checkbox" name="gruppi" value="Eventi"><span>Eventi</span></label><label class="chip"><input type="checkbox" name="gruppi" value="Territorio"><span>Territorio</span></label><label class="chip"><input type="checkbox" name="gruppi" value="Social"><span>Social</span></label><label class="chip"><input type="checkbox" name="gruppi" value="Strategia"><span>Strategia</span></label><label class="chip"><input type="checkbox" name="gruppi" value="Programma"><span>Programma</span></label><label class="chip"><input type="checkbox" name="gruppi" value="Fondi"><span>Fondi</span></label></div>
+          </fieldset>
+          <fieldset><legend>Quando ti possiamo sentire più facilmente?</legend>
+            <div class="chips"><label class="chip"><input type="checkbox" name="quando" value="Mattina"><span>Mattina</span></label><label class="chip"><input type="checkbox" name="quando" value="Pausa pranzo"><span>Pausa pranzo</span></label><label class="chip"><input type="checkbox" name="quando" value="Pomeriggio"><span>Pomeriggio</span></label><label class="chip"><input type="checkbox" name="quando" value="Sera"><span>Sera</span></label><label class="chip"><input type="checkbox" name="quando" value="Weekend"><span>Weekend</span></label></div>
+          </fieldset>
+          <input type="text" name="fonte" placeholder="Chi ti ha parlato di inséma?" aria-label="Chi ti ha parlato di inséma?">
+          <textarea name="messaggio" rows="4" placeholder="Raccontaci qualcosa: un'idea, un problema del tuo quartiere, una storia…" aria-label="Raccontaci qualcosa: un'idea, un problema del tuo quartiere, una storia…"></textarea>
+          <fieldset><legend>Vuoi che il tuo nome compaia sul sito? *</legend>
+            <div class="radios radios-row"><label class="radio"><input type="radio" name="ponte" value="Sì" required><span>Sì</span></label><label class="radio"><input type="radio" name="ponte" value="No, preferisco di no" required><span>No, preferisco di no</span></label></div>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="privacy" required> <span>Ho almeno 18 anni, ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento esplicitamente al trattamento dei miei dati, compresi quelli che rivelano il mio interesse per un movimento politico, per essere ricontattat* da <span class="nome">inséma</span>.</span></label>
+          <button type="submit" class="btn">Invia</button>
+          <p class="form-msg" role="status" hidden></p>
+          <div class="after" hidden><div class="share">
+      <h3>Ora porta qualcuno con te</h3><p>Se ognuno porta un'altra persona, a 100 ci arriviamo in un attimo.</p>
+      <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=Sono%20entrato%2Fa%20in%20ins%C3%A9ma%3A%20cercano%20100%20persone%20per%20fondare%20un%20movimento%20per%20Como%20entro%20fine%20anno.%20Ci%20stai%20anche%20tu%3F%20https%3A%2F%2Finsemacomo.it%2F">Mandalo su WhatsApp</a>
+    </div></div>
+          <p class="form-alt">Problemi con il modulo? <a target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSd6VHLFVD1uKX4RG5EZM5__KqEbWXgp0ICdydTYcFML3_R7hA/viewform">Compilalo su Google Form</a></p>
+        </form>
+        <aside class="side-cards">
+          <div class="side-card">
+            <h3>Sostienici</h3>
+            <p>Non abbiamo grandi finanziamenti, ogni euro conta.</p>
+            <p class="small">Le donazioni apriranno presto. Se vuoi contribuire già ora, scrivici.</p>
+          </div>
+          <div class="side-card">
+            <h3>Contatti</h3>
+            <p><a href="mailto:info@insemacomo.it">info@insemacomo.it</a><br><a href="https://www.instagram.com/insema_como/" target="_blank" rel="noopener">@insema_como</a></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sec s-paper">
+      <div class="wrap">
+        <h2 class="h2 h-navy">Prossimi passi</h2>
+        <ol class="timeline"><li><h3>Metà dicembre</h3><p>Primo evento dal vivo: costruisci il tuo programma per Como, poi ne discutiamo <span class="nome">inséma</span>.</p></li><li><h3>Fine dicembre</h3><p>Almeno due o tre incontri nei quartieri.</p></li><li><h3>Inizio 2027</h3><p>Chiudiamo la lista e il programma.</p></li><li><h3>Maggio 2027</h3><p>Si vota. Ghe la fèm.</p></li></ol>
+      </div>
+    </section>
+
+</main><footer class="footer"><div class="wrap footer-grid">
+      <div>
+        <img src="img/logo/logo-esteso-perla.svg" alt="inséma" class="footer-logo">
+        <p class="footer-motto">Una Como che cresce senza lasciare indietro nessuno.</p>
+        <p class="footer-contacts"><a href="mailto:info@insemacomo.it">info@insemacomo.it</a><br><a href="https://www.instagram.com/insema_como/" target="_blank" rel="noopener">Instagram @insema_como</a><br><a href="privacy.html">Privacy</a></p>
+      </div>
+      <nav class="footer-nav"><a href="index.html">Home</a><a href="chi-siamo.html">Chi siamo</a><a href="manifesto.html">Manifesto</a><a href="programma.html">Programma</a><a href="piano.html">Il piano</a><a href="aiutaci.html#modulo">Unisciti ai 100</a></nav>
+      <div class="dizionario">
+        <h3>Piccolo dizionario comasco</h3>
+        <dl><div><dt><span class="nome">inséma</span></dt><dd>insieme</dd></div><div><dt>alura</dt><dd>allora</dd></div><div><dt>ghe la fèm</dt><dd>ce la facciamo</dd></div><div><dt>sem chì</dt><dd>siamo qui</dd></div><div><dt>una cà per tücc</dt><dd>una casa per tutti</dd></div><div><dt>nissün resta indree</dt><dd>nessuno resta indietro</dd></div><div><dt>andèm</dt><dd>andiamo</dd></div><div><dt>tüchetin</dt><dd>pezzettino</dd></div></dl>
+      </div>
+    </div></footer></div>
 <noscript>Per vedere il sito attiva JavaScript.</noscript>
-<script src="testi.js?v=202612041847"></script>
-<script src="app.js?v=202612041847"></script>
+<script src="testi.js?v=202612052330"></script>
+<script src="app.js?v=202612052330"></script>
 </body>
 </html>

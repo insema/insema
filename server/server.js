@@ -45,9 +45,10 @@ const TYPES = {
   ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
   ".png": "image/png", ".woff2": "font/woff2", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
 };
 // cartelle e file del progetto che non devono mai essere serviti
-const BLOCKED = /^(server|data|node_modules|GRAFICHE & LOGO)(\/|$)|(^|\/)\.|^(package(-lock)?\.json|railway\.json|CONTESTO-INSEMA\.md)$/i;
+const BLOCKED = /^(server|data|node_modules|strumenti|GRAFICHE & LOGO)(\/|$)|(^|\/)\.|^(package(-lock)?\.json|railway\.json|CONTESTO-INSEMA\.md)$/i;
 
 const headersBase = {
   "X-Content-Type-Options": "nosniff",

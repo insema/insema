@@ -307,19 +307,19 @@ window.TESTI = {
             // es. "img/persone/alessandro-cecconi-candidato-sindaco-como.jpg"
             foto: "",
             fotoAlt: "Alessandro Cecconi, candidato sindaco di inséma a Como",
-            testo: `Ciao, sono Alessandro Cecconi. Sono nato a Cantù trentadue anni fa e ho passato infanzia e adolescenza tra Como e la sua provincia. La domenica andavamo spesso a passeggiare per la città murata, quando non restavo a casa a fare le torte con mia nonna Velia. Il liceo ho voluto farlo in città: ricordo ancora il primo giorno, le ore di ginnastica alla palestra Negretti, le assemblee d'istituto al Cinema Gloria, i viaggi in autobus.
+            testo: `Ciao, sono Alessandro Cecconi. Sono nato a Cantù nel 1994, ho passato infanzia e adolescenza tra Como e la sua provincia. La domenica andavamo spesso a passeggiare per la città murata, quando non restavo a casa a fare le torte con mia nonna Velia. Il liceo ho voluto farlo in città: ricordo ancora il primo giorno, le ore di ginnastica alla palestra Negretti, le assemblee d'istituto al Cinema Gloria, i viaggi in autobus.
 
 Poi, come tante ragazze e tanti ragazzi, me ne sono andato. E, come succede a qualcuno, sono anche tornato. Quasi per caso, a dire il vero.
 
 Como è una delle poche città in cui mi sento davvero a casa, perché ogni angolo mi ricorda qualcosa di quando ero ragazzo. È un po' paradossale essere qui oggi a candidarmi a sindaco, io che ho sempre pensato che da Como me ne sarei andato per sempre. Mi sbagliavo.
 
-Da dodici anni la mia vita è l'università: ho cominciato da studente e sono diventato ricercatore in filosofia. Ho studiato e lavorato tra Venezia, Lugano e Ginevra. Ho presentato le mie ricerche a conferenze internazionali in tutta Europa e ho pubblicato due articoli su una delle riviste di filosofia più autorevoli a livello internazionale. Non sono il miglior filosofo del mondo, e nemmeno uno dei migliori, ma me la cavo. Di sicuro sono stato bravo, e fortunato, a costruire una rete di persone con cui lavorare e far crescere idee: una capacità che credo sia fondamentale anche per fare il sindaco.
+Da dodici anni la mia vita è l’università: ho cominciato da studente e sono diventato ricercatore in filosofia. Ho studiato e lavorato tra Venezia, Lugano e Ginevra, presentato le mie ricerche a conferenze internazionali in tutta Europa e pubblicato su riviste molto autorevoli del settore. Il mio lavoro consiste nell’affrontare problemi complessi, smontarli pezzo per pezzo e rimetterli insieme per capire come risolverli. Oggi ho deciso di mettere queste competenze al servizio della mia città.
 
 Non voglio annoiarvi oltre con il mio lavoro, quindi ve lo dico in breve: affronto problemi complessi, li smonto pezzo per pezzo e poi li rimetto insieme per capire come risolverli. Oggi ho deciso di mettere queste competenze al servizio della mia città.
 
-La politica mi ha sempre appassionato. Quando ero piccolo, mia madre si arrabbiava perché dopo cena volevo restare a tavola con i grandi, quando la conversazione finiva su quello che aveva fatto questo o quel governo. Ma non di sola politica vive una persona. Amo lo sport, che pratico con alterne fortune, e mi piace leggere, scrivere e cucinare. Ho una passione poco sensata per i cani da caccia, colpa degli springer spaniel con cui sono cresciuto: prima Spencer (come Bud Spencer), poi Pat. Due cani dolcissimi. Posso discutere di quasi tutto per ore, sono un fanatico della scienza e non credo all'astrologia.
+La politica mi ha sempre appassionato. Quando ero piccolo, mia madre si arrabbiava perché dopo cena volevo restare a tavola con i grandi, quando la conversazione finiva su quello che aveva fatto questo o quel governo. Ma non di sola politica vive una persona. Amo lo sport, che pratico con alterne fortune, e mi piace leggere, scrivere e cucinare. Ho una passione per i cani da caccia, colpa degli springer spaniel con cui sono cresciuto: prima Spencer (come Bud Spencer), poi Pat. Due cani dolcissimi. Posso discutere di quasi tutto per ore, sono un fanatico della scienza.
 
-Se avete domande o curiosità, scrivetemi: rispondo sempre. Prima o poi.`,
+Se avete domande o curiosità, scrivetemi: trovate i contatti qui sotto.`,
             inBreve: {
               titolo: "In breve",
               punti: [

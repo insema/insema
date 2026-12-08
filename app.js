@@ -77,35 +77,11 @@
     </div></footer>`;
   }
 
-  /* ---------- grafici ---------- */
-  function chart(g) {
-    if (g.tipo === "classifica") {
-      const max = Math.max(...g.dati.map((d) => d[1]));
-      const pct = (v) => (v / max * 100).toFixed(2);
-      return `<figure class="chart">
-        <h3 class="chart-title">${g.titolo}</h3><p class="chart-unit">${g.unita}</p>
-        <div class="bars" style="--avg:${pct(g.media.valore)}">
-          ${g.dati.map(([n, v]) => `<div class="bar-row${n === g.evidenzia ? " hl" : ""}"><span>${n}</span><div class="track"><div class="bar" style="--w:${pct(v)}"></div><b>${num(v)}</b></div></div>`).join("")}
-          <div class="avg"><span>${g.media.etichetta}</span></div>
-        </div>
-        <figcaption>${g.fonte}</figcaption></figure>`;
-    }
-    if (g.tipo === "confronto") {
-      const bar = (x, max, light) => `<div class="hbar"><div class="hb${light ? " light" : ""}" style="width:${(x[1] / max * 62).toFixed(1)}%"></div><span>${x[0]}: ${x[2]}</span></div>`;
-      return `<figure class="chart chart-blue">
-        <h3 class="chart-title">${g.titolo}</h3>
-        ${g.gruppi.map((x) => { const m = Math.max(x.a[1], x.b[1]); return `<p class="chart-label">${x.titolo}</p>${bar(x.a, m, true)}${bar(x.b, m)}<p class="chart-note">${x.nota}</p>`; }).join("")}
-        <figcaption>${g.fonte}</figcaption></figure>`;
-    }
-    return "";
-  }
-
   /* ---------- schede capitoli ---------- */
-  const tcard = (t) => `<a class="tcard t-${t.colore}" href="${t.pagina}">
+  const tcard = (t) => `<a class="tcard t-${t.colore}" href="programma.html#${t.id}">
       <span class="tnum">${t.numero}</span>
-      <span class="ttag">${t.titolo}</span>
-      <h3>${t.slogan}</h3>
-      <p>${md(t.anteprima)}</p>
+      <h3>${t.titolo}</h3>
+      <p>${md(t.slogan)}</p>
       <span class="tgo" aria-hidden="true">→</span></a>`;
 
   /* ---------- i 100 pionieri ---------- */
@@ -305,8 +281,8 @@
     <section class="sec s-blush">
       <div class="wrap">
         <h2 class="h2">${H.programma.titolo}</h2>
-        ${T.programma.pubblicato !== false ? `<p class="intro">${md(H.programma.testo)}</p>
-        <div class="tcards">${T.programma.temi.map(tcard).join("")}</div>
+        ${T.programma.pubblicato !== false ? `${H.programma.testo ? `<p class="intro">${md(H.programma.testo)}</p>` : ""}
+        <div class="tcards tcards-4">${T.programma.temi.map(tcard).join("")}</div>
         ${more(H.programma.link)}` : `<p class="h-hero h-plum prog-presto-home">Il programma ${T.programma.prossimamente.titolo.charAt(0).toLowerCase()}${T.programma.prossimamente.titolo.slice(1)}</p>`}
       </div>
     </section>
@@ -353,6 +329,7 @@
         <div class="sec-head">${dial(C.squadra.dialetto, "dial-lg")}</div>
         <h2 class="h2">${C.squadra.titolo}</h2>
         <p class="lead">${md(C.squadra.testo)}</p>
+        ${more(C.squadra.link)}
       </div>
     </section>
     ${ticker()}
@@ -389,11 +366,19 @@
       </div>
     </section>
 
+    ${M.cresce ? `<section class="sec s-blush">
+      <div class="wrap two-col">
+        <h2 class="h2">${M.cresce.titolo}</h2>
+        <div class="prose">${paras(M.cresce.testo)}</div>
+      </div>
+    </section>` : ""}
+
     <section class="sec s-paper">
       <div class="wrap">
         <ol class="valori-list">${M.valori.map((v, k) => `
           <li><span class="vnum">${two(k)}</span><h2>${v.titolo}</h2><p>${md(v.testo)}</p></li>`).join("")}
         </ol>
+        ${M.partecipazione ? `<div class="name-box pmaiuscola"><h2 class="h3">${M.partecipazione.titolo}</h2><p>${md(M.partecipazione.testo)}</p></div>` : ""}
       </div>
     </section>
 
@@ -434,99 +419,78 @@
   }
 
   pages.programma = () => {
-    const P = T.programma;
+    const P = T.programma, E = P.etichette, Q = P.quintoPilastro;
     if (!progPubblicato()) return progPresto();
+    const capitolo = (t) => `
+    <section class="sec t-${t.colore} capitolo" id="${t.id}">
+      <div class="wrap">
+        <p class="kicker">${t.numero}</p>
+        <h2 class="h2">${t.titolo}</h2>
+        <p class="cap-slogan">${md(t.slogan)}</p>
+        <div class="prose narrow">${paras(t.testo)}</div>
+        ${t.numeri && t.numeri.length ? `<h3 class="cap-sub">${E.numeri}</h3>
+        <div class="stats stats-${Math.min(t.numeri.length, 3)}">${t.numeri.map(stat).join("")}</div>
+        ${t.numeriNota ? `<p class="cap-nota">${md(t.numeriNota)}</p>` : ""}` : ""}
+        <h3 class="cap-sub">${E.proposte}</h3>
+        <ul class="cap-prop">${t.proposte.map((p) => `<li><p>${md(p.testo)}</p>${p.fonte ? `<small>${md(p.fonte)}</small>` : ""}</li>`).join("")}</ul>
+        <div class="finanziamo"><h3>${E.finanziamo}</h3><p>${md(t.finanziamo)}</p></div>
+      </div>
+    </section>`;
     return `
     <section class="page-hero s-blush prog-hero">
-      <div class="wrap center">
+      <div class="wrap">
         <p class="kicker kicker-navy">${P.hero.sopratitolo}</p>
-        <h1 class="h-mega white-out gimbo">${P.hero.titolo}</h1>
-        <p class="hero-sub h-navy">${P.hero.sottotitolo}</p>
-        <p class="lead narrow">${md(P.hero.testo)}</p>
+        <h1 class="h-hero h-navy">${P.hero.titolo}</h1>
+        <div class="prose narrow prog-intro">${paras(P.hero.testo)}</div>
+        <nav class="prog-indice" aria-label="${E.indice}">
+          ${P.temi.map((t) => `<a href="#${t.id}"><span>${t.numero}</span> ${t.titolo}</a>`).join("")}
+          <a href="#quinto-pilastro"><span>05</span> ${Q.titolo}</a>
+        </nav>
+      </div>
+    </section>
+    ${P.temi.map(capitolo).join("")}
+
+    <section class="sec s-magenta" id="quinto-pilastro">
+      <div class="wrap center">
+        <h2 class="h2">${Q.titolo}</h2>
+        <p class="h3 h-plum">${Q.sottotitolo}</p>
+        ${Q.testo ? `<p class="lead">${md(Q.testo)}</p>` : ""}
+        <div class="ctas center-row">${Q.bottoni.map((b, k) => btn(b, k ? "btn-ghost" : "btn-navy")).join("")}</div>
       </div>
     </section>
 
-    <section class="sec s-cream">
-      <div class="wrap two-col">
-        <div class="prose">
-          <div class="sec-head">${dial(P.racconto.dialetto)}<h2 class="h2">${P.racconto.titolo}</h2></div>
-          ${paras(P.racconto.testo)}
-        </div>
-        <img class="side-illo" src="img/ill/cittaq-vino.webp" alt="Una città che cresce senza lasciare indietro nessuno">
+    <section class="sec s-paper sec-tight">
+      <div class="wrap"><p class="note disclaimer">${md(P.disclaimer)}</p></div>
+    </section>`;
+  };
+
+  /* ---------------- BIOGRAFIA DI UNA PERSONA ---------------- */
+  const persona = () => T.chiSiamo.persone.lista.find((x) => x.id === body.dataset.persona && x.bio);
+  pages.bio = () => {
+    const x = persona();
+    if (!x) return pages.home();
+    const B = x.bio;
+    return `
+    <section class="page-hero s-cream">
+      <div class="wrap">
+        <a class="back" href="${B.indietro.link}">${B.indietro.testo}</a>
+        <p class="kicker">${B.sopratitolo}</p>
+        <h1 class="h-hero h-navy">${B.titolo}</h1>
       </div>
     </section>
 
     <section class="sec s-paper">
-      <div class="wrap">
-        <h2 class="h2 h-navy">${P.titoloCapitoli}</h2>
-        <div class="tcards tcards-big">${P.temi.map(tcard).join("")}</div>
-        <p class="note boxed">${md(P.nota)}</p>
-      </div>
-    </section>
-
-    <section class="sec s-navy">
-      <div class="wrap cta-row">
-        <div><h2 class="h2 h2-cream">${P.cta.titolo}</h2><p class="lead">${md(P.cta.testo)}</p></div>
-        ${btn(P.cta.bottone)}
-      </div>
-    </section>`;
-  };
-
-  /* ---------------- SINGOLO CAPITOLO ---------------- */
-  pages.tema = () => {
-    const P = T.programma, E = P.etichette;
-    if (!progPubblicato()) return progPresto();
-    const i = P.temi.findIndex((t) => t.id === body.dataset.tema);
-    const t = P.temi[i], next = P.temi[(i + 1) % P.temi.length];
-    const probBg = t.colore === "bianco" ? "s-blush" : "s-paper";
-    document.title = `${t.titolo}: ${t.slogan} · ${S.nome}`;
-    return `
-    <section class="page-hero t-${t.colore} thero">
-      <div class="wrap">
-        <a class="back" href="programma.html">${E.tornaAlProgramma}</a>
-        <div class="thero-grid">
-          <div>
-            <p class="kicker">Capitolo ${t.numero} · ${t.titolo}</p>
-            <h1 class="h-hero">${t.slogan}</h1>
-            <p class="claim">${md(t.claim)}</p>
+      <div class="wrap bio-grid">
+        <div class="prose">${paras(B.testo)}
+          <p class="ctas">${btn(B.bottone)}</p>
+        </div>
+        <aside class="bio-side">
+          ${B.foto ? `<img class="bio-foto" src="${B.foto}" alt="${B.fotoAlt}">`
+                   : `<div class="bio-foto bio-foto-vuota" aria-hidden="true">${initials(x.nome)}</div>`}
+          <div class="name-box"><h2 class="h3">${B.inBreve.titolo}</h2>
+            <ul class="bio-breve">${B.inBreve.punti.map((p) => `<li>${md(p)}</li>`).join("")}</ul>
           </div>
-          <div class="thero-side">
-            ${t.illustrazione ? `<img class="thero-illo" src="${t.illustrazione}" alt="">` : ""}
-            ${dial(t.dialetto, "dial-lg")}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec ${probBg}">
-      <div class="wrap">
-        <h2 class="h2 h-navy">${E.problema}</h2>
-        <div class="prob-grid">
-          <div class="prose">${paras(t.problema.testo)}</div>
-          <div class="stats stats-col">${t.problema.numeri.map(stat).join("")}</div>
-        </div>
-        ${t.problema.grafico ? chart(t.problema.grafico) : ""}
-      </div>
-    </section>
-
-    <section class="sec t-${t.colore}">
-      <div class="wrap">
-        <h2 class="h2">${E.proposte}</h2>
-        <ol class="props">${t.proposte.map((p, k) => `<li><span class="pnum">${two(k)}</span><h3>${p.titolo}</h3><p>${md(p.testo)}</p></li>`).join("")}</ol>
-      </div>
-    </section>
-
-    <section class="sec s-cream">
-      <div class="wrap tema-end">
-        <div class="say">
-          <h2 class="h3">${E.diciLaTua}</h2>
-          <p>${md(E.diciLaTuaTesto)}</p>
-          <a class="btn" href="aiutaci.html#modulo">${E.diciLaTuaBottone}</a>
-        </div>
-        <div class="next">
-          <p class="kicker">${E.prossimo}</p>
-          ${tcard(next)}
-        </div>
+        </aside>
       </div>
     </section>`;
   };
@@ -863,9 +827,10 @@
     document.documentElement.classList.add("poleno");
   }
   const key = page === "chi-siamo" ? "chiSiamo" : page;
-  if (T[key] && T[key].titoloPagina) document.title = T[key].titoloPagina;
+  const info = page === "bio" ? (persona() || {}).bio : T[key];
+  if (info && info.titoloPagina) document.title = info.titoloPagina;
   const meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.content = (T[key] && T[key].descrizione) || (page === "tema" && T.programma.descrizione) || S.descrizione;
+  if (meta) meta.content = (info && info.descrizione) || S.descrizione;
 
   const bar = page === "aiutaci" ? "" : `<a class="mobile-bar" href="aiutaci.html#modulo"><span>${FO.attuali}/${FO.obiettivo}</span>${FO.barraMobile}</a>`;
   document.getElementById("app").innerHTML = header() + `<main>${(pages[page] || pages.home)()}</main>` + footer() + bar;

@@ -27,10 +27,9 @@ const leggi = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 global.window = {};
 require(path.join(ROOT, "testi.js"));
 const T = window.TESTI;
-const progPubblicato = !!(T.programma && T.programma.pubblicato);
 
-// le pagine che leggono contenuti.js (Foto, Stampa) cambiano dall'admin: restano disegnate solo da app.js
-const pagine = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html") && !leggi(f).includes("contenuti.js")).sort((a, b) =>
+// solo le pagine disegnate da app.js; Foto e Stampa (contenuti.js) cambiano dall'admin e restano disegnate nel browser
+const pagine = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html") && leggi(f).includes('<div id="app">') && !leggi(f).includes("contenuti.js")).sort((a, b) =>
   a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b));
 
 /* Esegue testi.js e app.js con un finto browser minimo e restituisce
@@ -42,7 +41,7 @@ function disegna(f, html) {
   const el = () => ({ classList: { add() {} }, appendChild() {}, addEventListener() {}, style: {} });
   const document = {
     title: (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "",
-    body: { dataset: { page: attr("page"), tema: attr("tema") }, classList: { add() {} } },
+    body: { dataset: { page: attr("page"), persona: attr("persona") }, classList: { add() {} } },
     head: el(), documentElement: el(), createElement: el,
     querySelector: (q) => (q === 'meta[name="description"]' ? { set content(v) { out.descr = v; } } : null),
     querySelectorAll: () => [],
@@ -75,7 +74,6 @@ const setMeta = (html, re, nuovo) => (re.test(html) ? html.replace(re, nuovo) : 
     const r = disegna(f, sorgente);
     if (r.app.length < 500) throw new Error(`${f}: la pagina non si è disegnata`);
     const titolo = unesc(r.titolo), descr = r.descr;
-    const nascosta = /data-page="tema"/.test(sorgente) && !progPubblicato;
 
     let html = sorgente;
     html = html.replace(/(<div id="app">)[\s\S]*?(<\/div>\s*<noscript>)/, () => `<div id="app">${r.app}</div>\n<noscript>`);
@@ -84,11 +82,10 @@ const setMeta = (html, re, nuovo) => (re.test(html) ? html.replace(re, nuovo) : 
     html = setMeta(html, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(titolo)}">`);
     html = setMeta(html, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(descr)}">`);
 
-    // link canonico, noindex per i capitoli non ancora pubblicati, dati strutturati in home
+    // link canonico, dati strutturati in home
     html = html.replace(/\n<link rel="canonical"[^>]*>/, "").replace(/\n<meta name="robots"[^>]*>/, "")
       .replace(/\n<script type="application\/ld\+json">[\s\S]*?<\/script>/, "");
     let extra = `\n<link rel="canonical" href="${urlDi(f)}">`;
-    if (nascosta) extra += `\n<meta name="robots" content="noindex">`;
     if (f === "index.html") {
       const S = T.sito;
       const ld = {
@@ -107,14 +104,23 @@ const setMeta = (html, re, nuovo) => (re.test(html) ? html.replace(re, nuovo) : 
       };
       extra += `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
     }
+    const persona = (sorgente.match(/data-persona="([^"]*)"/) || [])[1];
+    const P = persona && T.chiSiamo.persone.lista.find((x) => x.id === persona && x.bio);
+    if (P) {
+      const ld = { "@context": "https://schema.org", "@type": "Person", name: P.nome, url: urlDi(f),
+        description: P.bio.descrizione, homeLocation: { "@type": "City", name: "Como" },
+        memberOf: { "@type": "Organization", name: T.sito.nome, url: SITO } };
+      if (P.bio.foto) ld.image = SITO + P.bio.foto;
+      extra += `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+    }
     html = html.replace(/(<meta name="description" content="[^"]*">)/, `$1${extra}`);
     fs.writeFileSync(path.join(ROOT, f), html);
-    info.push({ f, titolo, descr, nascosta });
-    console.log(`✓ ${f}${nascosta ? " (noindex: programma non pubblicato)" : ""}`);
+    info.push({ f, titolo, descr });
+    console.log(`✓ ${f}`);
   }
 
   const oggi = new Date().toISOString().slice(0, 10);
-  const visibili = info.filter((p) => !p.nascosta);
+  const visibili = info;
   fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     visibili.map((p) => `  <url><loc>${urlDi(p.f)}</loc><lastmod>${oggi}</lastmod></url>`).join("\n") + `\n</urlset>\n`);

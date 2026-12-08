@@ -238,9 +238,9 @@ window.TESTI = {
 
     programma: {
       titolo: "Cosa vogliamo fare",
-      testo: "Quattro aree per il futuro di Como, più una regola: ogni euro pubblico deve essere chiaro a tutti.",
-      // le schede vengono dal Programma (vedi più sotto)
-      link: { testo: "Tutto il programma →", link: "programma.html" },
+      testo: "",
+      // le schede vengono dal Programma (vedi più sotto) e portano al capitolo
+      link: { testo: "Leggi il programma →", link: "programma.html" },
     },
 
     perche: {
@@ -281,6 +281,7 @@ window.TESTI = {
       dialetto: { frase: "Sem chì", traduzione: "siamo qui" },
       titolo: "La squadra",
       testo: "La presenteremo presto. Per ora possiamo dirti una cosa: **Alessandro Cecconi** sarà il nostro candidato sindaco.",
+      link: { testo: "Leggi la storia di Alessandro →", link: "alessandro.html" },
     },
 
     // I promotori: non compaiono più come schede, ma restano contati
@@ -291,7 +292,49 @@ window.TESTI = {
       // Per aggiungere una foto: mettete il file nella cartella img/persone/
       // e scrivete il percorso, es. foto: "img/persone/ilaria.jpg"
       lista: [
-        { nome: "Alessandro Cecconi", foto: "", frase: "" },
+        {
+          nome: "Alessandro Cecconi", foto: "", frase: "",
+          // BIOGRAFIA: per dare una pagina a un'altra persona, copiate questo
+          // blocco «bio», create una pagina come alessandro.html con il suo id
+          // (data-persona="…") e aggiungete il link in «squadra».
+          id: "alessandro",
+          bio: {
+            titoloPagina: "Alessandro Cecconi · inséma",
+            descrizione: "Alessandro Cecconi, 32 anni, nato a Cantù, ricercatore in filosofia: la sua storia e perché si candida a sindaco di Como con inséma.",
+            sopratitolo: "Alessandro Cecconi",
+            titolo: "Ciao, sono Alessandro.",
+            // Foto: mettete il file in img/persone/ e scrivete qui il percorso,
+            // es. "img/persone/alessandro-cecconi-candidato-sindaco-como.jpg"
+            foto: "",
+            fotoAlt: "Alessandro Cecconi, candidato sindaco di inséma a Como",
+            testo: `Ciao, sono Alessandro Cecconi. Sono nato a Cantù trentadue anni fa e ho passato infanzia e adolescenza tra Como e la sua provincia. La domenica andavamo spesso a passeggiare per la città murata, quando non restavo a casa a fare le torte con mia nonna Velia. Il liceo ho voluto farlo in città: ricordo ancora il primo giorno, le ore di ginnastica alla palestra Negretti, le assemblee d'istituto al Cinema Gloria, i viaggi in autobus.
+
+Poi, come tante ragazze e tanti ragazzi, me ne sono andato. E, come succede a qualcuno, sono anche tornato. Quasi per caso, a dire il vero.
+
+Como è una delle poche città in cui mi sento davvero a casa, perché ogni angolo mi ricorda qualcosa di quando ero ragazzo. È un po' paradossale essere qui oggi a candidarmi a sindaco, io che ho sempre pensato che da Como me ne sarei andato per sempre. Mi sbagliavo.
+
+Da dodici anni la mia vita è l'università: ho cominciato da studente e sono diventato ricercatore in filosofia. Ho studiato e lavorato tra Venezia, Lugano e Ginevra. Ho presentato le mie ricerche a conferenze internazionali in tutta Europa e ho pubblicato due articoli su una delle riviste di filosofia più autorevoli a livello internazionale. Non sono il miglior filosofo del mondo, e nemmeno uno dei migliori, ma me la cavo. Di sicuro sono stato bravo, e fortunato, a costruire una rete di persone con cui lavorare e far crescere idee: una capacità che credo sia fondamentale anche per fare il sindaco.
+
+Non voglio annoiarvi oltre con il mio lavoro, quindi ve lo dico in breve: affronto problemi complessi, li smonto pezzo per pezzo e poi li rimetto insieme per capire come risolverli. Oggi ho deciso di mettere queste competenze al servizio della mia città.
+
+La politica mi ha sempre appassionato. Quando ero piccolo, mia madre si arrabbiava perché dopo cena volevo restare a tavola con i grandi, quando la conversazione finiva su quello che aveva fatto questo o quel governo. Ma non di sola politica vive una persona. Amo lo sport, che pratico con alterne fortune, e mi piace leggere, scrivere e cucinare. Ho una passione poco sensata per i cani da caccia, colpa degli springer spaniel con cui sono cresciuto: prima Spencer (come Bud Spencer), poi Pat. Due cani dolcissimi. Posso discutere di quasi tutto per ore, sono un fanatico della scienza e non credo all'astrologia.
+
+Se avete domande o curiosità, scrivetemi: rispondo sempre. Prima o poi.`,
+            inBreve: {
+              titolo: "In breve",
+              punti: [
+                "Nato a Cantù, 32 anni",
+                "Ricercatore in filosofia all'Università della Svizzera italiana, Lugano (dal 2026)",
+                "Dottorato in filosofia all'Università di Ginevra (2021–2026)",
+                "Laurea magistrale all'USI di Lugano (summa cum laude), triennale a Ca' Foscari Venezia",
+                "Pubblicazioni su *Philosophical Quarterly* e *Topoi*",
+                "Parla italiano, inglese e francese",
+              ],
+            },
+            bottone: { testo: "Scrivimi", link: "mailto:info@insemacomo.it" },
+            indietro: { testo: "← Chi siamo", link: "chi-siamo.html" },
+          },
+        },
         { nome: "Camilla Pizzi", foto: "", frase: "" },
         { nome: "Chiara Guggiari", foto: "", frase: "" },
         { nome: "Claudia Bertolini", foto: "", frase: "" },
@@ -341,6 +384,14 @@ Noi non ci rassegniamo. Un mese dopo il primo post ci siamo trovati per la prima
       testo: "Cinque parole per dire chi siamo e come vogliamo governare Como.",
     },
 
+    // Blocco subito dopo l'apertura, prima delle cinque parole
+    cresce: {
+      titolo: "Una Como che cresce senza lasciare indietro nessuno",
+      testo: `Comunità non è solo una parola, è un intreccio di persone, relazioni e storie. Una comunità si prende cura di chi ne fa parte e non lascia nessuno fuori. Questo è quello che vogliamo per la Como di domani.
+
+Una città che genera sviluppo, che attrae investimenti, e che, allo stesso tempo, distribuisce il benessere che genera. Una città in cui solo pochi godono della ricchezza e del benessere non è solo una città ingiusta, è anche una città più pericolosa, più sporca, con scuole e altri servizi essenziali più scadenti.`,
+    },
+
     valori: [
       {
         titolo: "Comunità",
@@ -364,6 +415,12 @@ Noi non ci rassegniamo. Un mese dopo il primo post ci siamo trovati per la prima
       },
     ],
 
+    // Dopo le cinque parole, prima di «Come parliamo» (non è una sesta parola)
+    partecipazione: {
+      titolo: "La politica con la P maiuscola",
+      testo: "Crediamo che la partecipazione sia la chiave per il futuro di Como. Bisogna mettere le persone al centro dei processi decisionali e al centro della vita politica della città. Questa è per noi la politica con la P maiuscola.",
+    },
+
     stile: {
       titolo: "Come parliamo",
       testo: "La politica a Como ha bisogno anche di un modo diverso di comunicare.",
@@ -386,12 +443,11 @@ Noi non ci rassegniamo. Un mese dopo il primo post ci siamo trovati per la prima
   /* ------------------------------------------------------------------ */
   programma: {
     titoloPagina: "Programma · inséma",
-    descrizione: "Il programma di inséma per Como: casa, servizi, lavoro, sviluppo e conti chiari. Proposte di buon senso da costruire inséma.",
+    descrizione: "Il programma di inséma per Como: casa, servizi pubblici, lavoro e sviluppo economico. Proposte con numeri, fonti e coperture, e un quinto pilastro che decidi tu.",
 
-    // false = il programma non si vede: la pagina Programma e le pagine dei
-    // capitoli mostrano «Uscirà a breve», e in home non ci sono le schede.
-    // Quando è pronto, scrivete true. I testi qui sotto restano dove sono.
-    pubblicato: false,
+    // false = il programma non si vede: la pagina Programma mostra
+    // «Uscirà a breve» e in home non ci sono le schede.
+    pubblicato: true,
     prossimamente: {
       sopratitolo: "Il programma",
       titolo: "Uscirà a breve.",
@@ -401,241 +457,130 @@ Noi non ci rassegniamo. Un mese dopo il primo post ci siamo trovati per la prima
 
     hero: {
       sopratitolo: "Il programma",
-      titolo: "Per una Como che cresce*",
-      sottotitolo: "*senza lasciare indietro nessuno",
-      testo: "Non partiamo da zero: un pezzo di programma esiste già. Sono proposte di base, da sviluppare, discutere e completare ==inséma==.",
+      titolo: "Una città che cresce senza lasciare indietro nessuno.",
+      testo: `La Como che abbiamo in mente e che vogliamo costruire tutte e tutti insieme è una città pronta alle sfide del futuro, in grado di trasformare le difficoltà in opportunità. Una città in cui il benessere è condiviso e le decisioni sono partecipate. Una città stimolante. Dove c'è spazio per il verde e per il lavoro. Una città in cui le persone vogliono vivere.
+
+Lo sappiamo: non sarà facile. Como, oggi, è lontana dall'essere questa città. D'altronde, è proprio per questo che abbiamo deciso di metterci in gioco, tutte e tutti inséma.
+
+Sappiamo che sarà un percorso lungo e tortuoso, che dovrà durare anni. Siamo anche convinti, però, che dovrà iniziare affrontando questi quattro punti nevralgici: la casa, i servizi pubblici, il lavoro e lo sviluppo economico.`,
     },
 
-    racconto: {
-      dialetto: { frase: "Alura…", traduzione: "allora…" },
-      titolo: "Partiamo da qui",
-      testo: `Como è una città bellissima che sta diventando difficile da vivere. Comprare o affittare casa costa come in poche altre città della Lombardia. Il turismo cresce, ma il lavoro che crea è spesso stagionale e pagato poco. Intanto ci sono aree abbandonate da decenni e soldi in bilancio che restano fermi.
-
-Chi ha tra i 25 e i 40 anni spesso se ne va, chi resta fa fatica. Sembra quasi che Como abbia saltato una generazione.
-
-Noi pensiamo che si possa fare diversamente. Con proposte che non sono radicali, ma di buon senso: case che le persone possano permettersi, servizi che aiutano davvero, un lavoro che permetta di vivere qui tutto l'anno, una crescita che non lasci indietro nessuno.`,
-    },
-
-    titoloCapitoli: "Cinque capitoli",
-
-    nota: "Il programma è in costruzione. I numeri che trovi descrivono i problemi di oggi; le soluzioni le stiamo ancora scrivendo e verificando, anche con te.",
-
-    cta: {
-      titolo: "Scrivilo con noi",
-      testo: "A dicembre facciamo il primo evento dal vivo: ognuno costruisce il suo programma per Como, poi ne discutiamo inséma.",
-      bottone: { testo: "Voglio esserci", link: "aiutaci.html#modulo" },
-    },
-
-    // Testi fissi delle pagine dei singoli temi
+    // Testi fissi dei capitoli
     etichette: {
-      problema: "Il problema",
-      proposte: "Cosa vogliamo fare",
-      diciLaTua: "Ti manca qualcosa? Hai un'idea migliore?",
-      diciLaTuaTesto: "Il programma lo scriviamo inséma. Raccontaci cosa ne pensi.",
-      diciLaTuaBottone: "Dicci la tua",
-      tornaAlProgramma: "← Tutto il programma",
-      prossimo: "Prossimo capitolo",
+      indice: "Vai al capitolo",
+      numeri: "I numeri",
+      proposte: "Cosa proponiamo",
+      finanziamo: "Come lo finanziamo",
+      leggi: "Leggi il programma →",
     },
 
     /* ---- I CAPITOLI ------------------------------------------------
+       id = ancora nella pagina (programma.html#casa)
        colore: crema | rosa | bianco | giallo | blu
-       Regola: numeri solo per descrivere i problemi, non le soluzioni.
+       numeri: si cambiano solo con un dato nuovo e la sua fonte
     ------------------------------------------------------------------ */
     temi: [
 
       /* ============ 01 CASA ============ */
       {
         id: "casa",
-        illustrazione: "img/ill/cittaq-vino.webp",
-        pagina: "programma-casa.html",
         numero: "01",
         colore: "crema",
-        titolo: "Casa",
-        slogan: "Case che puoi permetterti",
-        claim: "Restare a Como deve essere possibile.",
-        dialetto: { frase: "Una cà per tücc", traduzione: "una casa per tutti" },
-        anteprima: "Case pubbliche, aiuti per affitto e acquisto, regole più giuste per gli affitti brevi.",
-
-        problema: {
-          testo: `Chi fa un lavoro normale non riesce più a comprare casa in città, e trovarne una in affitto è sempre più difficile. Gli appartamenti diventano alloggi per turisti, e chi è nato qui è costretto ad andarsene.
-
-Lo sentiamo in ogni intervista: Como costa sempre di più e spinge fuori i suoi residenti storici. Ma se si tolgono le persone che ci abitano, le città smettono di esistere.`,
-          numeri: [
-            { valore: "3.320 €", testo: "al metro quadro: il prezzo medio richiesto per comprare casa. Solo Milano è più cara in Lombardia.", fonte: "Immobiliare.it, settembre 2026" },
-            { valore: "+26%", testo: "rispetto alla media dei capoluoghi lombardi.", fonte: "Immobiliare.it, settembre 2026" },
-            { valore: "400 € → 1.000 €", testo: "lo stesso appartamento in via Garibaldi: prima 400 € al mese in affitto, oggi 1.000 € a settimana su Airbnb.", fonte: "Testimonianza raccolta da inséma" },
-          ],
-          grafico: {
-            tipo: "classifica",
-            titolo: "Quanto costa comprare casa?",
-            unita: "€/m², prezzi medi richiesti nei capoluoghi",
-            evidenzia: "Como",
-            media: { valore: 2627, etichetta: "media 2.627" },
-            dati: [
-              ["Milano", 5665], ["Como", 3320], ["Monza", 3288], ["Bergamo", 2924],
-              ["Lecco", 2624], ["Pavia", 2544], ["Brescia", 2356], ["Lodi", 2168],
-              ["Varese", 1947], ["Mantova", 1683], ["Cremona", 1572], ["Sondrio", 1434],
-            ],
-            fonte: "Fonte: Immobiliare.it, prezzi medi richiesti nei comuni capoluogo, settembre 2026.",
-          },
-        },
-
-        proposte: [
-          { titolo: "Rimettere in uso le case comunali vuote", testo: "Ci sono alloggi del Comune sfitti. Li sistemiamo e li riassegniamo a chi ne ha bisogno." },
-          { titolo: "Nuove case a prezzi accessibili", testo: "Il Comune recupera e acquista alloggi da affittare a canoni sostenibili, un pezzo alla volta." },
-          { titolo: "Un fondo per le giovani famiglie", testo: "Un aiuto concreto per chi vuole comprare o affittare casa e costruirsi una vita a Como." },
-          { titolo: "Il Comune fa da garante", testo: "Garanzie sugli affitti, così chi ha una casa la affitta con più tranquillità a chi vive e lavora qui." },
-          { titolo: "Tasse più giuste sulla casa", testo: "Chi tiene le case vuote paga di più, chi affitta a canone concordato paga di meno. E gli affitti brevi contribuiscono come le altre attività." },
-          { titolo: "Case per chi lavora nel turismo", testo: "Foresterie per i lavoratori stagionali, dentro il piano casa." },
+        titolo: "La casa",
+        slogan: "Una città in cui abitare è un lusso non ha futuro.",
+        testo: "Abitare a Como deve tornare ad essere una possibilità per tutte e tutti e non un lusso per pochi. Per questo dobbiamo cambiare il modello dell'abitare nella nostra città. La nostra proposta è che il Comune e l'edilizia pubblica assumano un ruolo centrale, guardando a un modello (quello viennese) che tiene dentro anche il ceto medio, insieme alle fasce più fragili.",
+        numeri: [
+          { valore: "3.320 €/mq", testo: "per comprare casa e 15 €/mq al mese di affitto: Como è la seconda città più cara in Lombardia dopo Milano.", fonte: "Immobiliare.it, settembre 2026" },
+          { valore: "22.455 €", testo: "il reddito mediano all'anno: un affitto da 70 mq si mangia oltre metà dello stipendio.", fonte: "MEF, 2024" },
+          // TODO Isacco: anno della Delibera di Giunta n. 262 (nel documento il testo è troncato: «262/20…»)
+          { valore: "254 su 777", testo: "gli alloggi comunali sfitti per mancata manutenzione.", fonte: "Delibera di Giunta n. 262" },
         ],
+        proposte: [
+          { testo: "**Primi 100 giorni**: censimento, avviso di manifestazione d'interesse, prima manutenzione degli sfitti di proprietà comunale." },
+          { testo: "**Modello Vienna**: casa pubblica aperta anche al ceto medio, cooperative a scopo di lucro limitato invece che developer. Tra il 2008 e il 2018 hanno costruito 35.000 alloggi contro 4.500 dei privati, con costi di costruzione −20%.", fonte: "Marquardt & Glaser, «How Much State and How Much Market? Comparing Social Housing in Berlin and Vienna», German Politics, 2023" },
+          { testo: "**Fondi di garanzia** comunali per affitti e giovani, più supporto a chi già lavora sulla crisi abitativa (Scalabrini, Caritas). L'accesso ai fondi avrà un ordine di priorità, basato su reddito, situazione familiare e figli a carico." },
+        ],
+        finanziamo: "Investimenti una tantum, non nuove tasse, dall'avanzo di bilancio comunale (stima inséma su bilancio comunale).",
       },
 
       /* ============ 02 SERVIZI ============ */
       {
         id: "servizi",
-        illustrazione: "img/ill/persone-blu.webp",
-        pagina: "programma-servizi.html",
         numero: "02",
         colore: "rosa",
-        titolo: "Servizi",
-        slogan: "Bus e nido gratis",
-        claim: "Una città che si prende cura di te.",
-        dialetto: { frase: "Nissün resta indree", traduzione: "nessuno resta indietro" },
-        anteprima: "Mezzi pubblici gratis, nido gratis per tutti, aiuto vicino per chi si prende cura di qualcuno.",
-
-        problema: {
-          testo: `Muoversi in città senza auto è sempre più complicato. Avere un figlio piccolo costa tantissimo, e chi si prende cura di un genitore anziano spesso è lasciato solo, tra costi alti e lavoro in nero.
-
-Sono i servizi a fare la differenza tra una città dove si sopravvive e una dove si vive bene.`,
-          numeri: [
-            { valore: "313-341 €", testo: "quanto costa oggi un abbonamento annuale ai bus urbani di Como.", fonte: "ASF, Carta della mobilità 2026" },
-            { valore: "1.200 €", testo: "al mese, più i contributi: quanto può costare una badante a una famiglia.", fonte: "Il Resto del Carlino / Confabitare" },
-          ],
-        },
-
+        titolo: "Servizi pubblici",
+        slogan: "Una città che non lascia indietro nessuno investe nei servizi.",
+        testo: "I servizi pubblici sono lo strumento con cui un comune ridistribuisce ricchezza e si prende cura di chi è più fragile: nidi, assistenza di quartiere, mezzi, sport, spazi di aggregazione. Sono anni che Como li lascia indietro: vogliamo invertire la rotta, partendo da chi ne ha più bisogno ma aprendo anche a chi oggi non è coperto.",
+        numeri: [],
         proposte: [
-          { titolo: "Mezzi pubblici gratis", testo: "Bus gratis per i giovani e per chi lavora con un reddito basso. Partiamo con una sperimentazione, come ha fatto Brescia per i ragazzi." },
-          { titolo: "Nido gratis per tutte le famiglie", testo: "Nei nidi comunali, senza pesare di più sul bilancio, usando bene il bonus nido nazionale." },
-          { titolo: "Più diritti per chi lavora nei nidi", testo: "Nei nidi in convenzione: contratto nazionale e una paga dignitosa." },
-          { titolo: "La badante di condominio", testo: "Una persona formata e in regola segue più famiglie dello stesso palazzo: costa molto meno, e nessuno resta solo. Funziona già a Bologna e Milano." },
-          { titolo: "Tate di quartiere", testo: "Baby sitter di prossimità, formate e in regola, per le sere e le emergenze." },
-          { titolo: "Sport per tutti", testo: "Riaprire la piscina di Muggiò e completare il centro sportivo di via del Dos." },
-          { titolo: "Un centro per tutte le età", testo: "La ex bocciofila diventa un centro interculturale e intergenerazionale. I campi da bocce restano." },
+          { testo: "**Nidi**: retta ridotta fino alla gratuità per i redditi più bassi." },
+          { testo: "In collaborazione con le associazioni, creazione della figura dell'**educatore e dell'assistente di quartiere**, che offrono servizi di assistenza per famiglie e per persone fragili, centri nelle ex case di circoscrizione." },
+          { testo: "**Mezzi pubblici**: due anni di mezzi pubblici gratuiti per i residenti under 30 e over 65." },
+          { testo: "**Riapriamo** piscina di via del Dos, piscina e palazzetto di Muggiò." },
+          { testo: "**Fermiamo la demolizione della bocciofila**: diventa centro di aggregazione intergenerazionale." },
+          { testo: "**Manutenzione con tempi certi**: fissare un termine dalla segnalazione per la riparazione di strade carrabili, pedonali e dei marciapiedi." },
+          { testo: "**Piazze per tutte e tutti**: un tetto alla superficie concessa ai dehors e sedute pubbliche gratuite in ogni piazza." },
+          { testo: "**Panchine, ombra e luce** lungo i percorsi a piedi, prima nei quartieri con più anziani e bambini, e, attraverso il coordinamento con gli istituti scolastici, cortili delle scuole aperti alle famiglie fuori dall'orario scolastico." },
+          { testo: "**Orti urbani**: il regolamento comunale c'è dal 2017, il bando no. Censiamo le aree comunali coltivabili, partendo da quelle dove gli orti c'erano già, e apriamo il primo bando entro il primo anno, con lotti riservati a over 65 (prima di tutto a chi li coltivava già), famiglie, scuole e associazioni di quartiere, come già fanno Mariano Comense e Varese." },
         ],
+        finanziamo: "I nidi hanno un costo netto pressoché zero per il Comune; gli assistenti di quartiere con fondi sociali statali ricorrenti (Fondo Povertà, Fondo Politiche Sociali), ricalibrazione della spesa corrente e collaborazioni con il terzo settore, non con l'avanzo, perché è personale stabile; i mezzi pubblici con un bonus una tantum pari al valore di due anni di mezzi pubblici, stimato in 4,5-5 mln € complessivi sulla base del costo reale per convenzione con l'Agenzia TPL/ASF; le piscine con l'avanzo e un mutuo con l'Istituto per il Credito Sportivo; gli orti con un piccolo investimento iniziale dall'avanzo (recinzioni, allacci idrici, ricovero attrezzi) e un canone annuo a carico degli assegnatari. Un cofinanziamento regionale (bando Orti di Lombardia) è possibile ma non ancora confermato per il 2027, perché l'edizione di quell'anno non è ancora stata pubblicata (stima inséma su bilancio comunale).",
       },
 
       /* ============ 03 LAVORO ============ */
       {
         id: "lavoro",
-        illustrazione: "img/ill/merca-blu.webp",
-        pagina: "programma-lavoro.html",
         numero: "03",
         colore: "bianco",
-        titolo: "Lavoro",
-        slogan: "Una paga giusta",
-        claim: "Chi lavora per Como deve poterci vivere tutto l'anno.",
-        dialetto: { frase: "Laurà tütt l'ann", traduzione: "lavorare tutto l'anno" },
-        anteprima: "Salario minimo comunale, un tavolo per il turismo, più tutele per gli stagionali.",
-
-        problema: {
-          testo: `Como punta su un turismo extra lusso. Il turismo è importante, ma il lavoro che crea è spesso stagionale e pagato meno della media. Chi serve ai tavoli d'estate rischia di non potersi permettere di vivere nella città in cui lavora.
-
-Una città che vive di una sola cosa è una città fragile.`,
-          numeri: [
-            { valore: "−35%", testo: "il reddito medio di chi lavora nel turismo rispetto alla media italiana.", fonte: "Istat, Conto satellite del turismo 2023" },
-            { valore: "−30%", testo: "la produzione per addetto nel turismo rispetto alla media.", fonte: "Istat, Conto satellite del turismo 2023" },
-          ],
-          grafico: {
-            tipo: "confronto",
-            titolo: "Bene, no? Insomma.",
-            gruppi: [
-              { titolo: "Reddito medio annuo", a: ["turismo", 17709, "17.709 €"], b: ["media", 27200, "circa 27.200 €"], nota: "il 35% in meno" },
-              { titolo: "Produzione per addetto", a: ["turismo", 99015, "99.015 €"], b: ["media", 141839, "141.839 €"], nota: "il 30% in meno" },
-            ],
-            fonte: "Dati Italia. Fonte: Istat, CST 2023. La media del reddito è una stima inséma a partire dal −35% indicato da Istat.",
-          },
-        },
-
-        proposte: [
-          { titolo: "Salario minimo comunale", testo: "Negli appalti del Comune nessuno sotto una paga oraria minima, come già fanno Firenze, Genova e Napoli." },
-          { titolo: "Un tavolo per il turismo", testo: "Sindacati, imprese, ente bilaterale e comuni del lago allo stesso tavolo, per un contratto integrativo territoriale." },
-          { titolo: "Un paracadute per gli stagionali", testo: "Un fondo che allunga la disoccupazione dei lavoratori stagionali, come in Trentino, pagato da imprese e lavoratori." },
-          { titolo: "Da stagionale ad annuale", testo: "Sgravi per chi trasforma i contratti stagionali in contratti tutto l'anno." },
-          { titolo: "Stagioni più lunghe", testo: "Eventi d'inverno per dare lavoro anche fuori dall'estate." },
+        titolo: "Il lavoro",
+        slogan: "Il turismo cresce, i salari no. Aumentiamo le tutele.",
+        testo: "Il turismo sta cambiando anche il mondo del lavoro a Como, e non, per forza, è un male: dà, infatti, lavoro a molte persone della nostra città. Il problema sono le condizioni in cui viene offerto. Una giunta comunale non può riscrivere i contratti nazionali da sola, ma può sedersi al tavolo con imprese e sindacati e usare la leva degli appalti pubblici per alzare l'asticella, a Como come altrove.",
+        numeri: [
+          { valore: "Quasi 12%", testo: "degli occupati comaschi lavora nel turismo (11,9%, dato 2024).", fonte: "CCIAA Como-Lecco" },
+          { valore: "−35%", testo: "chi lavora nel turismo, in Italia, guadagna in media il 35% in meno rispetto alla media di tutte le retribuzioni.", fonte: "Istat, Conto satellite del turismo, 2023" },
         ],
+        proposte: [
+          { testo: "**Tavolo permanente** con sindacati e imprese per un contratto territoriale sulle condizioni di lavoro nel settore." },
+          { testo: "**Fondo di garanzia per i lavoratori stagionali**, co-finanziato da imprese e lavoratori, da costruire tramite un accordo sindacale territoriale con l'Ente Bilaterale del Turismo." },
+          { testo: "**Salario minimo comunale negli appalti pubblici**, come Firenze, Genova, Napoli." },
+          { testo: "**Tavolo permanente con le rappresentanze sindacali dei lavoratori frontalieri**, per monitorare condizioni contrattuali e tutele di chi risiede a Como e presta attività lavorativa in Svizzera." },
+        ],
+        finanziamo: "Il tavolo e il salario minimo non richiedono nuova spesa significativa; le misure sul turismo con l'imposta di soggiorno.",
       },
 
       /* ============ 04 SVILUPPO ============ */
       {
         id: "sviluppo",
-        illustrazione: "img/ill/persone-oceano.webp",
-        pagina: "programma-sviluppo.html",
         numero: "04",
         colore: "giallo",
-        titolo: "Sviluppo",
-        slogan: "Energia e spazi per tutti",
-        claim: "Crescere non vuol dire solo più turisti.",
-        dialetto: { frase: "Andèm!", traduzione: "andiamo!" },
-        anteprima: "Comunità energetiche di quartiere, aree abbandonate restituite alla città, lavoro qualificato.",
-
-        problema: {
-          testo: `Como ha spazi enormi fermi da decenni, mentre le bollette pesano sempre di più sulle famiglie. E quasi tutto il futuro della città sembra affidato al turismo.
-
-Crescere vuol dire anche energia pulita e più economica, spazi restituiti ai quartieri, nuovo lavoro qualificato insieme a università e imprese del territorio.`,
-          numeri: [
-            { valore: "1.300 €", testo: "all'anno: quanto spende di gas una famiglia tipo.", fonte: "ARERA, aprile 2026" },
-            { valore: "44 anni", testo: "che l'area Ticosa aspetta di essere rigenerata.", fonte: "" },
-            { valore: "2 aste", testo: "andate deserte per vendere il Politeama.", fonte: "La Provincia di Como, 2026" },
-          ],
-        },
-
-        proposte: [
-          { titolo: "Como Energia di Quartiere", testo: "Una comunità energetica per tutta la città: pannelli su scuole, impianti sportivi, parcheggi e condomini, e bollette più leggere per chi aderisce. Una testa, un voto. Più vantaggi a chi ha di meno." },
-          { titolo: "Luce e gas comprati insieme", testo: "Un gruppo d'acquisto per pagare meno l'energia." },
-          { titolo: "Uno sportello per i condomini", testo: "Progetti, pratiche e incentivi per isolare le case e cambiare le caldaie, in un posto solo." },
-          { titolo: "Calore di quartiere", testo: "Chiediamo di estendere il teleriscaldamento ai quartieri, con una tariffa sociale." },
-          { titolo: "Ticosa", testo: "Rivedere il piano attuale: più verde e più servizi per la città." },
-          { titolo: "Politeama", testo: "Fermare la vendita e farne un teatro e uno spazio culturale, con un azionariato popolare come a Prato." },
-          { titolo: "Parco della Valle Cosia", testo: "Un parco che unisce Camerlata, Albate e Muggiò, progettato con università e quartieri." },
-          { titolo: "Un hub per l'innovazione", testo: "Agricoltura high tech e riciclo in un'area dismessa, con università, ComoNExT e fondi europei." },
-          { titolo: "Aree ferme, usi temporanei", testo: "Nelle aree private abbandonate, subito sport, spazi per i giovani e mercati." },
+        titolo: "Sviluppo economico",
+        slogan: "Meno dipendenza dal turismo, più lavoro di qualità.",
+        testo: "Como non può continuare a puntare tutto sul turismo, un settore che paga poco e lega la città all'andamento dei flussi turistici. Vogliamo diversificare l'economia su due fronti concreti (ricerca applicata e transizione energetica) costruendo con chi già lavora sul territorio, e ha esperienza nel settore, senza partire da zero.",
+        numeri: [
+          { valore: "104,1", testo: "l'indice di produzione dell'industria comasca nel 2025, contro il 120,8 della Lombardia: la produzione è calata dell'1% (Lombardia +1,2%). Nel I semestre 2026 il distacco resta ampio: 106,3 contro 127,2.", fonte: "CCIAA Como-Lecco, Analisi congiunturale 2025" },
+          { valore: "+6,4%", testo: "il volume d'affari dei servizi comaschi nel 2025, contro il +2,7% della Lombardia.", fonte: "CCIAA Como-Lecco, Analisi congiunturale 2025" },
+          { valore: "+4,0%", testo: "il commercio nel II trimestre 2026, contro il +2,4% della Lombardia. I servizi fanno segnare un +3,3%, con un 4,9% di aumento occupazionale: entrambi sopra la media lombarda.", fonte: "CCIAA Como-Lecco, Analisi congiunturale II trim. 2026" },
         ],
-      },
-
-      /* ============ 05 CONTI E TRASPARENZA ============ */
-      {
-        id: "conti",
-        illustrazione: "img/ill/media-perla.webp",
-        pagina: "programma-conti.html",
-        numero: "05",
-        colore: "blu",
-        titolo: "Conti chiari",
-        slogan: "Una politica che dà e che risponde",
-        claim: "Chi governa la città dà per primo.",
-        dialetto: { frase: "I danée de tücc", traduzione: "i soldi di tutti" },
-        anteprima: "Come si paga tutto questo, chi paga, e come ve lo raccontiamo.",
-
-        problema: {
-          testo: `Como ha risorse, ma non le usa. Mancano un'idea di città e la capacità di trasformare i soldi in progetti. E la politica, spesso, parla più di quanto ascolti.
-
-Per noi ogni proposta deve dire quanto costa, da dove arrivano i soldi e quando parte. E chi governa deve rendere conto, davvero.`,
-          numeri: [
-            { valore: "39,1 milioni", testo: "di avanzo libero nel bilancio del Comune: soldi disponibili che non vengono spesi.", fonte: "Comune di Como, rendiconto 2025" },
-          ],
-        },
-
+        numeriNota: "Il baricentro dell'economia comasca si sta spostando dall'industria verso il terziario.",
         proposte: [
-          { titolo: "Usare bene i soldi che ci sono", testo: "L'avanzo del Comune investito in casa, servizi ed energia, con un piano chiaro su cinque anni." },
-          { titolo: "Un ufficio per i fondi europei", testo: "Per portare a Como bandi europei e regionali, insieme a Politecnico e Insubria." },
-          { titolo: "I turisti contribuiscono di più", testo: "L'imposta di soggiorno finanzia turismo, cultura, pulizia e servizi." },
-          { titolo: "Pagare tutti per pagare meno", testo: "Più lotta all'evasione di IMU e TARI e una revisione attenta della spesa." },
-          { titolo: "Chi governa dà per primo", testo: "Un taglio progressivo alle indennità della Giunta: chi prende di più, dà di più. Quello che si risparmia va al welfare di quartiere." },
-          { titolo: "Riunioni pubbliche nei quartieri", testo: "Partendo da quelli dove si vota meno: lo stato dei progetti, i soldi spesi, poi la parola a chi c'è. Risposta scritta a ogni domanda." },
-          { titolo: "Un patto di integrità", testo: "Niente donazioni da grandi gruppi, alberghi, immobiliari, costruttori o da chi lavora con il Comune. Ogni donazione pubblicata online. Nessun incarico nelle società del Comune, durante e dopo il mandato." },
-          { titolo: "Se i soldi sono meno", testo: "Abbiamo già deciso cosa difendiamo per primo: casa, lavoro e welfare di quartiere." },
+          { testo: "**Hub con università e ComoNExT** su agritech e riciclo tessile (apertura 2030-2031)." },
+          { testo: "**Comunità energetica cittadina**: 3 MW entro fine mandato, 5 MW entro il 2035, per arrivare a circa 4.000 famiglie. Como è oggi l'unico grande comune della provincia fuori da una comunità energetica (non fa parte della CER EPC-Energie Provincia Como, che riunisce Provincia e una quarantina di comuni più piccoli). Beneficio stimato: 80-150 €/anno per nucleo famigliare per chi aderisce senza pannelli, quota d'ingresso gratuita fino a 15.000 € di ISEE." },
+          { testo: "**Gruppo d'acquisto comunale/di comunità per luce e gas**, negoziato anche con Acinque (il Comune ne possiede il 9,6%): risparmio stimato 50-150 €/anno, da sommare al beneficio della comunità energetica." },
         ],
+        finanziamo: "L'hub con fondi europei e regionali (FESR, Interreg Italia-Svizzera, Horizon Europe, LIFE) più una piccola quota comunale dall'avanzo; la comunità energetica con un investimento iniziale dall'avanzo per i tetti pubblici, poi in autofinanziamento con i ricavi; il gruppo d'acquisto non ha costi per il Comune, gestito dentro l'unità di missione (stima inséma su bilancio comunale).",
       },
     ],
+
+    quintoPilastro: {
+      titolo: "Il quinto pilastro lo decidi tu.",
+      sottotitolo: "Scrivici, o compila il form.",
+      testo: "A dicembre facciamo il primo evento dal vivo: ognuno costruisce il suo programma per Como, poi ne discutiamo inséma.",
+      bottoni: [
+        { testo: "Scrivici", link: "mailto:info@insemacomo.it" },
+        { testo: "Compila il form", link: "aiutaci.html#modulo" },
+      ],
+    },
+
+    disclaimer: "Questa è solo una bozza, in continua fase di aggiornamento. Lo sappiamo, non c'è tutto. Anzi, c'è molto che resta fuori. Le aree dismesse, la sicurezza, la mobilità. Ma il fatto che non sia qui non vuol dire che non ci interessi. Abbiamo molto da dire e da proporre anche su questi temi. Se vuoi saperne di più scrivici e se vuoi contribuire al nostro lavoro compila il form.",
   },
 
   /* ------------------------------------------------------------------ */

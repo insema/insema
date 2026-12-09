@@ -81,6 +81,7 @@
       : `<input type="${opts.type || "text"}" data-k="${k}" value="${esc(v)}" maxlength="${opts.max || 240}" placeholder="${esc(opts.ph || "")}">`;
     return `<div class="f${w}"><label>${label}</label>${input}${opts.help ? `<small>${opts.help}</small>` : ""}</div>`;
   };
+  const select = (k, label, opts, w = 1) => `<div class="f w${w}"><label>${label}</label><select data-k="${k}">${opts.map(([v, t]) => `<option value="${v}"${get(k) === v ? " selected" : ""}>${t}</option>`).join("")}</select></div>`;
   const check = (k, label, disabled = false) =>
     `<label class="check${disabled ? " off" : ""}"><input type="checkbox" data-k="${k}"${get(k) ? " checked" : ""}${disabled ? " disabled" : ""}> <span>${label}</span></label>`;
   const head = (title, pub, extra = "", del = "") => `<div class="card-head"><h3>${brand(title) || "<em>Senza titolo</em>"}</h3>${extra}<span class="pill${pub ? " ok" : ""}">${pub ? "Pubblicato" : "Bozza"}</span>${del}</div>`;
@@ -157,7 +158,8 @@
             ${field(`${k}.testata`, "Testata", { w: 2, max: 120 })}
             ${field(`${k}.titolo`, "Titolo dell'articolo", { w: 3, max: 240 })}
             ${field(`${k}.link`, "Link", { w: 3, type: "url", max: 1000 })}
-            ${field(`${k}.citazione`, "Frase da citare (facoltativa)", { w: 3, max: 300 })}
+            ${select(`${k}.tipo`, "Tipo", [["articolo", "Articolo"], ["abbonati", "Per abbonati"], ["video", "Video"], ["audio", "Audio"], ["carta", "Su carta"]])}
+            ${field(`${k}.riga`, "La nostra riga (una frase scritta da noi, non copiata dall'articolo)", { w: 3, max: 240 })}
             ${check(`${k}.pubblicato`, "Pubblica sul sito")}
           </div></div>`; }).join("");
         const com = S.comunicati.map((a, i) => { const k = `stampa.comunicati.${i}`; return `<div class="card${a.pubblicato ? " pub" : ""}">
@@ -191,7 +193,7 @@
     },
   };
   const addStampa = {
-    articoli: () => data.stampa.articoli.unshift({ id: uid(), data: today(), testata: "", titolo: "", link: "", citazione: "", pubblicato: false }),
+    articoli: () => data.stampa.articoli.unshift({ id: uid(), data: today(), testata: "", titolo: "", link: "", tipo: "articolo", riga: "", citazione: "", pubblicato: false }),
     comunicati: () => data.stampa.comunicati.unshift({ id: uid(), data: today(), titolo: "", link: "", pubblicato: false }),
     kit: () => data.stampa.kit.push({ id: uid(), titolo: "", link: "" }),
   };

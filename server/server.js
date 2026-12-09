@@ -120,11 +120,13 @@ const link = (v) => { const s = str(v, 1000); return /^(https?:\/\/|\/uploads\/|
 const date = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v) ? v : "");
 const id = (v) => (/^[a-z0-9-]{4,40}$/i.test(v) ? v : crypto.randomBytes(6).toString("hex"));
 const list = (v, fn, max = 300) => (Array.isArray(v) ? v.slice(0, max).map(fn) : []);
+const TIPI_ARTICOLO = ["articolo", "abbonati", "video", "audio", "carta"];
 function clean(c) {
   c = c && typeof c === "object" ? c : {};
   const s = c.stampa || {};
   return {
     aggiornato: new Date().toISOString(),
+    importati: list(c.importati, (x) => str(x, 80), 50).filter(Boolean),
     timeline: list(c.timeline, (m) => ({
       id: id(m.id), data: date(m.data), titolo: str(m.titolo, 140), luogo: str(m.luogo, 140),
       racconto: str(m.racconto, 600), credito: str(m.credito, 120),
@@ -139,7 +141,8 @@ function clean(c) {
     stampa: {
       articoli: list(s.articoli, (a) => ({
         id: id(a.id), data: date(a.data), testata: str(a.testata, 120), titolo: str(a.titolo, 240),
-        link: link(a.link), citazione: str(a.citazione, 300), pubblicato: !!a.pubblicato,
+        link: link(a.link), tipo: TIPI_ARTICOLO.includes(a.tipo) ? a.tipo : "articolo",
+        riga: str(a.riga, 240), citazione: str(a.citazione, 300), pubblicato: !!a.pubblicato,
       })),
       comunicati: list(s.comunicati, (a) => ({
         id: id(a.id), data: date(a.data), titolo: str(a.titolo, 240), link: link(a.link), pubblicato: !!a.pubblicato,
@@ -155,12 +158,40 @@ function publicView(c) {
     timeline: c.timeline.filter((x) => x.pubblicato).map(({ consenso, pubblicato, ...x }) => x),
     eventi: c.eventi.filter((x) => x.pubblicato).map(({ pubblicato, ...x }) => x),
     stampa: {
-      articoli: c.stampa.articoli.filter((x) => x.pubblicato).map(({ pubblicato, ...x }) => x),
+      articoli: c.stampa.articoli.filter((x) => x.pubblicato).map(({ pubblicato, citazione, ...x }) => x),
       comunicati: c.stampa.comunicati.filter((x) => x.pubblicato).map(({ pubblicato, ...x }) => x),
-      contatto: c.stampa.contatto, kit: c.stampa.kit.filter((k) => k.link),
+      contatto: c.stampa.contatto, kit: c.stampa.kit.filter((k) => k.link && !/example\.com/i.test(k.link)),
     },
   };
 }
+/* importazioni una tantum (server/import/*.json): aggiungono gli articoli
+   che mancano e completano tipo e riga di quelli già presenti (stesso link
+   o stesso titolo). Non cambiano nient'altro di quello scritto nell'admin. */
+const norm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+async function importa() {
+  const dir = path.join(__dirname, "import");
+  let files = [];
+  try { files = (await fsp.readdir(dir)).filter((f) => f.endsWith(".json")).sort(); } catch { return; }
+  let c = await loadContent();
+  const nuovo = !c;
+  if (nuovo) c = await sampleContent();
+  c = clean(c);
+  let cambiato = false;
+  for (const f of files) {
+    if (c.importati.includes(f)) continue;
+    const imp = JSON.parse(await fsp.readFile(path.join(dir, f), "utf8"));
+    for (const a of imp.articoli || []) {
+      const x = c.stampa.articoli.find((y) => (a.url && y.link === a.url) || norm(y.titolo) === norm(a.titolo));
+      if (x) { if (!x.riga) x.riga = a.riga || ""; if (!x.tipo || x.tipo === "articolo") x.tipo = a.tipo || "articolo"; }
+      else c.stampa.articoli.push({ id: crypto.randomBytes(6).toString("hex"), data: a.data, testata: a.testata, titolo: a.titolo,
+        link: a.url || "", tipo: a.tipo, riga: a.riga, citazione: "", pubblicato: !!a.pubblica });
+    }
+    c.importati.push(f); cambiato = true;
+    console.log(`[import] ${f}: rassegna stampa aggiornata`);
+  }
+  if (cambiato) await saveContent(clean(c));
+}
+
 async function saveContent(c) {
   const tmp = DATA_FILE + ".tmp";
   await fsp.writeFile(tmp, JSON.stringify(c, null, 2));
@@ -185,11 +216,20 @@ async function saveUpload(dataUrl) {
 }
 
 /* ---------- richieste ---------- */
+// versione di prova: APP_ENV=staging oppure l'indirizzo provvisorio di Railway.
+// Niente Google, e il sito mostra la fascia «Versione di prova».
+const PROVA_HOST = /\.up\.railway\.app$|^localhost$|^127\.0\.0\.1$/i;
+const isProva = (req) => process.env.APP_ENV === "staging" || PROVA_HOST.test(String(req.headers.host || "").split(":")[0]);
+
 const server = http.createServer(async (req, res) => {
+  const prova = isProva(req);
+  if (prova) res.setHeader("X-Robots-Tag", "noindex, nofollow");
   let p;
   try { p = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch { return send(res, 400, "Richiesta non valida"); }
 
   try {
+    if (prova && p === "/robots.txt") return send(res, 200, "# Versione di prova: non indicizzare\nUser-agent: *\nDisallow: /\n", TYPES[".txt"]);
+
     /* contenuti per il sito */
     if (p === "/contenuti.js") {
       const c = await loadContent();
@@ -261,4 +301,5 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => console.log(`inséma: http://localhost:${PORT}  (dati in ${DATA_DIR})`));
+importa().catch((e) => console.error("[import] non riuscito:", e.message))
+  .finally(() => server.listen(PORT, () => console.log(`inséma: http://localhost:${PORT}  (dati in ${DATA_DIR})`)));

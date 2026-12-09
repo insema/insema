@@ -52,7 +52,7 @@ main { max-width: 1060px; margin: 0 auto; padding: 32px 24px 80px; }
 .f.w3 { grid-column: span 3; } .f.w4 { grid-column: span 4; } .f.w6 { grid-column: 1 / -1; } .f.w1 { grid-column: span 1; }
 .f label { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
 .f small { font-size: .78rem; opacity: .75; }
-input[type=text], input[type=date], input[type=time], input[type=email], input[type=url], input[type=password], textarea {
+input[type=text], input[type=date], input[type=time], input[type=email], input[type=url], input[type=password], textarea, select {
   width: 100%; border: 2px solid rgba(111,15,56,.25); border-radius: 10px; padding: 9px 12px; background: #fff;
 }
 input:focus, textarea:focus { outline: 0; border-color: var(--magenta); }

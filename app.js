@@ -505,7 +505,7 @@
           <p class="ctas">${btn(B.bottone)}</p>
         </div>
         <aside class="bio-side">
-          ${B.foto ? `<img class="bio-foto" src="${B.foto}" alt="${B.fotoAlt}">` : ""}
+          ${B.foto ? `<img class="bio-foto" src="${mini(B.foto)}" alt="${B.fotoAlt}" width="800" height="1000">` : ""}
           <div class="name-box"><h2 class="h3">${B.inBreve.titolo}</h2>
             <ul class="bio-breve">${B.inBreve.punti.map((p) => `<li>${md(p)}</li>`).join("")}</ul>
           </div>
@@ -621,7 +621,9 @@
   // i contenuti arrivano da contenuti.js (sul server: generato dall'admin)
   const C = window.CONTENUTI || { timeline: [], eventi: [], stampa: { articoli: [], comunicati: [], contatto: {}, kit: [] } };
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const safe = (u) => /^(https?:\/\/|\/uploads\/|img\/|mailto:)/i.test(u || "") ? esc(u) : "";
+  const safe = (u) => /^(https?:\/\/|\/uploads\/|img\/|assets\/|mailto:)/i.test(u || "") ? esc(u) : "";
+  // anteprima leggera (800 px) per le foto preparate in assets/foto
+  const mini = (u) => /^assets\/foto\/.+\.webp$/.test(u || "") && !/-800\.webp$/.test(u) ? u.replace(/\.webp$/, "-800.webp") : u;
   const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
   const day = (d) => { const [y, m, g] = (d || "").split("-").map(Number); return y ? { g, m: MESI[m - 1], y } : null; };
   const dataLunga = (d) => { const x = day(d); return x ? `${x.g} ${x.m} ${x.y}` : ""; };
@@ -648,7 +650,7 @@
     };
     const tappa = (t, k) => {
       const foto = (t.foto || []).filter((f) => safe(f.src)), MAX = 6;
-      const ph = (f, i) => `<button class="ph${i === 0 ? " ph-cover" : ""}" data-g="${k}" data-i="${i}" aria-label="Apri la foto ${i + 1} di ${foto.length}: ${esc(f.alt || t.titolo)}"><img src="${safe(f.src)}" alt="${esc(f.alt)}"${k || i ? ' loading="lazy"' : ""}>${i === MAX - 1 && foto.length > MAX ? `<span class="ph-more">+${foto.length - MAX}</span>` : ""}</button>`;
+      const ph = (f, i) => `<button class="ph${i === 0 ? " ph-cover" : ""}" data-g="${k}" data-i="${i}" aria-label="Apri la foto ${i + 1} di ${foto.length}: ${esc(f.alt || t.titolo)}"><img src="${safe(mini(f.src))}" alt="${esc(f.alt)}"${k || i ? ' loading="lazy"' : ""}>${i === MAX - 1 && foto.length > MAX ? `<span class="ph-more">+${foto.length - MAX}</span>` : ""}</button>`;
       return `<li class="ft-tappa c${k % 5}">
         <p class="ft-tappa-data">${dataLunga(t.data)}</p>
         <article class="ft-tappa-card">
@@ -740,7 +742,7 @@
             ${ct.nome ? `<p><strong>${esc(ct.nome)}</strong></p>` : ""}
             <p><a href="mailto:${esc(email)}">${esc(email)}</a>${ct.telefono ? `<br><a href="tel:${esc(ct.telefono.replace(/[^+\d]/g, ""))}">${esc(ct.telefono)}</a>` : ""}</p>
           </div>
-          ${kit.length ? `<div class="kit"><h2 class="h3 h-navy">${X.kit.titolo}</h2><ul>${kit.map((k) => `<li><a href="${safe(k.link)}"${out(k.link)}>${esc(k.titolo)} ↓</a></li>`).join("")}</ul><p class="note">${X.kit.testo}</p></div>` : ""}
+          ${kit.length ? `<div class="kit"><h2 class="h3 h-navy">${X.kit.titolo}</h2><ul>${kit.map((k) => `<li><a href="${safe(k.link)}"${out(k.link)}${/^assets\//.test(k.link) ? " download" : ""}>${esc(k.titolo)} ↓</a></li>`).join("")}</ul><p class="note">${X.kit.testo}</p></div>` : ""}
         </div>
       </div>
     </section>`;
@@ -754,7 +756,7 @@
     return `<section class="sec s-paper sec-tight ultime-foto">
       <div class="wrap">
         <div class="uf-head"><h2 class="h2">${U.titolo}</h2>${more(U.link)}</div>
-        <div class="uf-grid">${cop.map((t) => `<a href="foto.html" class="uf"><img src="${safe(t.foto[0].src)}" alt="${esc(t.foto[0].alt || t.titolo)}" loading="lazy"><span>${esc(t.titolo)} · ${dataLunga(t.data)}</span></a>`).join("")}</div>
+        <div class="uf-grid">${cop.map((t) => `<a href="foto.html" class="uf"><img src="${safe(mini(t.foto[0].src))}" alt="${esc(t.foto[0].alt || t.titolo)}" loading="lazy"><span>${esc(t.titolo)} · ${dataLunga(t.data)}</span></a>`).join("")}</div>
       </div>
     </section>`;
   };

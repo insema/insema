@@ -1,0 +1,119 @@
+{
+ "nota": "Ripristino dei contenuti dell'admin com'erano online la mattina del 9 dicembre 2026 (copia pubblica). Le foto caricate allora sono andate perse con lo spazio non permanente: quelle dei due momenti arrivano da foto-2026-12-09.json.",
+ "ripristino": {
+  "timeline": [
+   {
+    "id": "vi2knrralqvk",
+    "data": "2026-12-03",
+    "titolo": "ape-gattoni",
+    "luogo": "Il Chioschetto Torre Gattoni",
+    "racconto": "Il 3 dicembre circa 50 persone hanno partecipato al primo aperitivo di inséma. Un momento semplice per conoscerci e stare inséma. Grazie a chi c’era: è bello vedere una comunità che cresce e che ha voglia di mettersi in gioco!",
+    "credito": "Filippo Taddei",
+    "foto": [],
+    "consenso": true,
+    "pubblicato": true
+   },
+   {
+    "id": "9hi2in08ebe9",
+    "data": "2026-12-04",
+    "titolo": "La prima conferenza stampa",
+    "luogo": "Como",
+    "racconto": "La prima conferenza stampa di inséma, ospitata da spazio ARU: presentazione pubblica del progetto, intervento di Alessandro Cecconi e spazio alle domande della stampa e della cittadinanza.",
+    "credito": "Filippo Taddei",
+    "foto": [],
+    "consenso": true,
+    "pubblicato": true
+   }
+  ],
+  "eventi": [
+   {
+    "id": "esempio-ev1",
+    "data": "2026-12-09",
+    "ora": "18:45",
+    "titolo": "Leggiamo insieme il bilancio comunale",
+    "luogo": "Via Ennodio 4, Como",
+    "descrizione": "Un’esperta di bilancio comunale ci aiuterà a capire come poter leggere quello di Como, per rendere il processo di costruzione delle proposte il più accessibile e partecipativo possibile.",
+    "link": "",
+    "immagine": "",
+    "pubblicato": true
+   }
+  ],
+  "articoli": [
+   {
+    "id": "ux1e2hrsnvan",
+    "data": "2026-12-04",
+    "testata": "La Provincia di Como",
+    "titolo": "Como sta diventando una città solo per ricchi e turisti? “Inséma” se lo domanda",
+    "link": "https://www.laprovinciadicomo.it/stories/premium/como-citta/como-insema-cesconi-candidato-sindaco-o_4008458_11/",
+    "citazione": "Nel presentare la propria proposta politica Inséma racconta di basarsi su analisi dei dati locali e sull’ascolto diretto dei residenti, raccolto nei luoghi di aggregazione e condiviso anche attraverso i canali social del movimento.",
+    "pubblicato": true
+   },
+   {
+    "id": "4kt2sc7zjb4t",
+    "data": "2026-12-04",
+    "testata": "ecoinformazioni Como",
+    "titolo": "Gli orizzonti di Inséma",
+    "link": "https://ecoinformazioni.com/2026/12/04/gli-orizzonti-di-insema/",
+    "citazione": "",
+    "pubblicato": true
+   },
+   {
+    "id": "1laypj9kgchc",
+    "data": "2026-12-04",
+    "testata": "Radio popolare",
+    "titolo": "Elezioni 2027 a Como: si candida Alessandro Cecconi, ricercatore classe 1994",
+    "link": "https://www.radiopopolare.it/puntata/popolare-clip/clip_04_12_2026_19_49",
+    "citazione": "",
+    "pubblicato": true
+   },
+   {
+    "id": "ep0u6ppcenxv",
+    "data": "2026-12-04",
+    "testata": "Espansione TV",
+    "titolo": "Comunali 2027, in corsa anche Inséma. Candidato sindaco il 32enne Alessandro Cecconi",
+    "link": "https://www.espansionetv.it/2026/12/04/comunali-2027-in-corsa-anche-insema-candidato-sindaco-il-32enne-alessandro-cecconi/",
+    "citazione": "",
+    "pubblicato": true
+   },
+   {
+    "id": "esempio-a1",
+    "data": "2026-11-05",
+    "testata": "La Provincia di Como",
+    "titolo": "Quando la politica parte dai social: “Inséma” corre verso le elezioni",
+    "link": "https://www.laprovinciadicomo.it/stories/premium/como-citta/quando-la-politica-parte-dai-social-insema-corre-verso-le-elezioni-o_3988189_11/",
+    "citazione": "Nel dialetto comasco, la parola “inséma” non ha bisogno di troppe traduzioni. Ricorda la compagnia, la famiglia. Ora però è anche il nome di un progetto politico che, partendo dai social, punta ad arrivare lì, nella “stanza dei bottoni” più chiacchierata di Como: quella del consiglio comunale.",
+    "pubblicato": true
+   },
+   {
+    "id": "esempio-a2",
+    "data": "2026-11-19",
+    "testata": "Il Settimanale",
+    "titolo": "Tutti... \"Inséma\" desiderando una città migliore",
+    "link": "",
+    "citazione": "",
+    "pubblicato": false
+   }
+  ],
+  "comunicati": [
+   {
+    "id": "esempio-c1",
+    "data": "2026-12-04",
+    "titolo": "Comunicato stampa - Nasce Inséma, la lista civica che vuole cambiare Como «senza lasciare indietro nessuno»",
+    "link": "https://1drv.ms/b/c/0ca96bcb893a32d7/IQDzXZTKsISoQJD3TUuV9lVFAe9kI2iBZRmSsIb8gcWSfJ8?e=v34wWG",
+    "pubblicato": true
+   }
+  ],
+  "contatto": {
+   "nome": "Camilla",
+   "email": "stampa@insemacomo.it",
+   "telefono": ""
+  },
+  "kit": [
+   {
+    "id": "esempio-k1",
+    "titolo": "Logo di inséma (SVG)",
+    "link": "img/logo/logo-magenta.svg"
+   }
+  ]
+ }
+}

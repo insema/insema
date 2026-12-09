@@ -1,0 +1,33 @@
+{
+  "nota": "Foto scelte per la pagina Foto (versioni web in assets/foto) e materiali stampa. Il server lo importa una volta sola: per ogni momento con la stessa data sostituisce le foto con queste; aggiunge i materiali che mancano.",
+  "momenti": [
+    {
+      "data": "2026-12-04",
+      "luogo": "Spazio Aru, via Adriano Auguadri 20, Como",
+      "foto": [
+        { "src": "assets/foto/2026-12-04-conferenza-stampa/fil_5114.webp", "alt": "Alessandro Cecconi parla seduto davanti al pubblico allo Spazio Aru, con le mani aperte" },
+        { "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4876.webp", "alt": "Alessandro risponde a una giornalista che gli tiene il microfono davanti" },
+        { "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4958.webp", "alt": "Ilaria, con una sciarpa rossa, parla al pubblico" },
+        { "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4928.webp", "alt": "Alessandro, inginocchiato, chiacchiera con una signora seduta tra il pubblico" },
+        { "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4847.webp", "alt": "Una Vespa arancione con il cartello di inséma attaccato dietro" },
+        { "src": "assets/foto/2026-12-04-conferenza-stampa/fil_5104.webp", "alt": "Il pubblico di spalle ascolta Alessandro durante la presentazione" }
+      ]
+    },
+    {
+      "data": "2026-12-03",
+      "titolo": "Al chioschetto",
+      "titoloSeUguale": "ape-gattoni",
+      "foto": [
+        { "src": "assets/foto/2026-12-03-chioschetto/fil_4720.webp", "alt": "Tante persone davanti al chioschetto illuminato dalle luci di Natale, la sera del 3 dicembre" },
+        { "src": "assets/foto/2026-12-03-chioschetto/fil_4757.webp", "alt": "Un volantino rosa di inséma su un tavolino con la tovaglia a quadri" },
+        { "src": "assets/foto/2026-12-03-chioschetto/fil_4770.webp", "alt": "Un gruppo di persone chiacchiera sotto le lucine colorate del chioschetto" },
+        { "src": "assets/foto/2026-12-03-chioschetto/fil_4773.webp", "alt": "Persone in cerchio che parlano davanti al bancone del chioschetto" },
+        { "src": "assets/foto/2026-12-03-chioschetto/fil_4802.webp", "alt": "Una mano tiene il volantino di inséma, accanto a un bicchiere di vino" }
+      ]
+    }
+  ],
+  "kit": [
+    { "titolo": "Ritratti di Alessandro Cecconi (3 foto, JPG)", "link": "assets/stampa/insema-ritratti-alessandro-cecconi.zip" },
+    { "titolo": "Foto della presentazione del 4 dicembre (6 foto, JPG)", "link": "assets/stampa/insema-presentazione-4-dicembre.zip" }
+  ]
+}

@@ -44,7 +44,7 @@ const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
-  ".png": "image/png", ".woff2": "font/woff2", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8",
+  ".png": "image/png", ".woff2": "font/woff2", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".zip": "application/zip",
   ".xml": "application/xml; charset=utf-8",
 };
 // cartelle e file del progetto che non devono mai essere serviti
@@ -116,7 +116,7 @@ async function sampleContent() {
 
 // pulizia: solo i campi previsti, solo testo, link solo http(s) o /uploads/ o img/
 const str = (v, max = 2000) => (typeof v === "string" ? v : "").slice(0, max).trim();
-const link = (v) => { const s = str(v, 1000); return /^(https?:\/\/|\/uploads\/|img\/|mailto:)/i.test(s) ? s : ""; };
+const link = (v) => { const s = str(v, 1000); return /^(https?:\/\/|\/uploads\/|img\/|assets\/|mailto:)/i.test(s) ? s : ""; };
 const date = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v) ? v : "");
 const id = (v) => (/^[a-z0-9-]{4,40}$/i.test(v) ? v : crypto.randomBytes(6).toString("hex"));
 const list = (v, fn, max = 300) => (Array.isArray(v) ? v.slice(0, max).map(fn) : []);
@@ -186,8 +186,31 @@ async function importa() {
       else c.stampa.articoli.push({ id: crypto.randomBytes(6).toString("hex"), data: a.data, testata: a.testata, titolo: a.titolo,
         link: a.url || "", tipo: a.tipo, riga: a.riga, citazione: "", pubblicato: !!a.pubblica });
     }
+    const R = imp.ripristino;
+    if (R) {
+      if (R.timeline) c.timeline = R.timeline;
+      if (R.eventi) c.eventi = R.eventi;
+      if (R.comunicati) c.stampa.comunicati = R.comunicati;
+      if (R.contatto) c.stampa.contatto = R.contatto;
+      for (const k of R.kit || []) if (!c.stampa.kit.some((y) => y.link === k.link)) c.stampa.kit.push(k);
+      for (const a of R.articoli || []) {
+        const x = c.stampa.articoli.find((y) => (a.link && y.link === a.link) || norm(y.titolo) === norm(a.titolo));
+        if (x) { if (a.link) x.link = a.link; if (a.citazione) x.citazione = a.citazione; }
+        else c.stampa.articoli.push(a);
+      }
+    }
+    for (const m of imp.momenti || []) {
+      const x = c.timeline.find((y) => y.data === m.data);
+      if (!x) continue;
+      if (m.foto) x.foto = m.foto.map((q) => ({ src: q.src, alt: q.alt || "" }));
+      if (m.luogo) x.luogo = m.luogo;
+      if (m.titolo && (!m.titoloSeUguale || x.titolo === m.titoloSeUguale)) x.titolo = m.titolo;
+    }
+    for (const k of imp.kit || []) {
+      if (!c.stampa.kit.some((y) => y.link === k.link)) c.stampa.kit.push({ id: crypto.randomBytes(6).toString("hex"), titolo: k.titolo, link: k.link });
+    }
     c.importati.push(f); cambiato = true;
-    console.log(`[import] ${f}: rassegna stampa aggiornata`);
+    console.log(`[import] ${f}: contenuti aggiornati`);
   }
   if (cambiato) await saveContent(clean(c));
 }

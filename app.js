@@ -629,7 +629,7 @@
   const dataLunga = (d) => { const x = day(d); return x ? `${x.g} ${x.m} ${x.y}` : ""; };
   const oggi = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   const byDate = (dir) => (a, b) => dir * String(a.data).localeCompare(String(b.data));
-  const out = (u) => /^https?:/i.test(u) ? ' target="_blank" rel="noopener"' : "";
+  const out = (u) => /^https?:|\.pdf$/i.test(u) ? ' target="_blank" rel="noopener"' : "";
 
   pages.foto = () => {
     const X = T.foto;

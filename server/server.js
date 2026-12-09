@@ -44,7 +44,7 @@ const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
-  ".png": "image/png", ".woff2": "font/woff2", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".zip": "application/zip",
+  ".png": "image/png", ".woff2": "font/woff2", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".zip": "application/zip", ".pdf": "application/pdf",
   ".xml": "application/xml; charset=utf-8",
 };
 // cartelle e file del progetto che non devono mai essere serviti
@@ -205,6 +205,11 @@ async function importa() {
       if (m.foto) x.foto = m.foto.map((q) => ({ src: q.src, alt: q.alt || "" }));
       if (m.luogo) x.luogo = m.luogo;
       if (m.titolo && (!m.titoloSeUguale || x.titolo === m.titoloSeUguale)) x.titolo = m.titolo;
+    }
+    for (const m of imp.comunicati || []) {
+      const x = c.stampa.comunicati.find((y) => y.data === m.data || norm(y.titolo) === norm(m.titolo));
+      if (x) { if (m.link) x.link = m.link; if (m.titolo) x.titolo = m.titolo; }
+      else c.stampa.comunicati.push({ id: crypto.randomBytes(6).toString("hex"), data: m.data, titolo: m.titolo, link: m.link || "", pubblicato: m.pubblica !== false });
     }
     for (const k of imp.kit || []) {
       if (!c.stampa.kit.some((y) => y.link === k.link)) c.stampa.kit.push({ id: crypto.randomBytes(6).toString("hex"), titolo: k.titolo, link: k.link });

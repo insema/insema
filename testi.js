@@ -82,7 +82,7 @@ window.TESTI = {
       { testo: "Manifesto", link: "manifesto.html" },
       { testo: "Programma", link: "programma.html" },
       { testo: "Il piano", link: "piano.html" },
-      { testo: "Foto", link: "foto.html" },
+      { testo: "Eventi", link: "foto.html" },
     ],
     bottoneMenu: { testo: "Unisciti ai 100", link: "aiutaci.html#modulo" },
 
@@ -249,7 +249,7 @@ window.TESTI = {
     // fascia «Le ultime foto» (le copertine vengono dalla pagina Foto)
     ultimeFoto: {
       titolo: "Le ultime foto",
-      link: { testo: "Tutte le foto →", link: "foto.html" },
+      link: { testo: "Vai agli eventi →", link: "foto.html" },
     },
 
     // fascia corta verso la pagina Stampa
@@ -729,8 +729,8 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
   /* FOTO (pagina foto.html) · le foto e gli eventi arrivano da /admin  */
   /* ------------------------------------------------------------------ */
   foto: {
-    titoloPagina: "Foto · inséma",
-    descrizione: "Le foto di inséma: i prossimi appuntamenti e quello che abbiamo fatto a Como, dalla presentazione agli incontri nei quartieri.",
+    titoloPagina: "Eventi · inséma",
+    descrizione: "Gli eventi di inséma: i prossimi appuntamenti e le foto di quello che abbiamo fatto a Como, dalla presentazione agli incontri nei quartieri.",
     hero: {
       sopratitolo: "Cosa facciamo",
       titolo: "Como, inséma.",

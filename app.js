@@ -8,6 +8,10 @@
   const body = document.body;
   const page = body.dataset.page;
 
+  // versione di prova (indirizzo provvisorio di Railway o computer locale):
+  // fascia «Versione di prova» in alto e modulo che non invia nulla
+  const PROVA = /\.up\.railway\.app$|^localhost$|^127\.0\.0\.1$/i.test((typeof location !== "undefined" && location.hostname) || "");
+
   /* ---------- helpers ---------- */
   const md = (s) => !s ? "" : String(s)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
@@ -69,7 +73,7 @@
         <p class="footer-motto">${F.motto}</p>
         <p class="footer-contacts"><a href="mailto:${S.email}">${S.email}</a><br><a href="${S.instagram}" target="_blank" rel="noopener">Instagram ${S.instagramNome}</a><br><a href="privacy.html">Privacy</a></p>
       </div>
-      <nav class="footer-nav"><a href="index.html">Home</a>${S.menu.map((m) => `<a href="${m.link}">${m.testo}</a>`).join("")}<a href="${S.bottoneMenu.link}">${S.bottoneMenu.testo}</a></nav>
+      <nav class="footer-nav"><a href="index.html">Home</a>${S.menu.map((m) => `<a href="${m.link}">${m.testo}</a>`).join("")}${(F.altriLink || []).map((m) => `<a href="${m.link}">${m.testo}</a>`).join("")}<a href="${S.bottoneMenu.link}">${S.bottoneMenu.testo}</a></nav>
       <div class="dizionario">
         <h3>${F.titoloDizionario}</h3>
         <dl>${F.dizionario.map(([d, i]) => `<div><dt>${d}</dt><dd>${i}</dd></div>`).join("")}</dl>
@@ -246,6 +250,7 @@
     ${ticker()}
     ${wallSection()}
     ${esploratori()}
+    ${fasciaStampa()}
 
     <section class="sec s-navy piano-band">
       <div class="wrap piano-band-grid">
@@ -286,6 +291,8 @@
         ${more(H.programma.link)}` : `<p class="h-hero h-plum prog-presto-home">Il programma ${T.programma.prossimamente.titolo.charAt(0).toLowerCase()}${T.programma.prossimamente.titolo.slice(1)}</p>`}
       </div>
     </section>
+
+    ${ultimeFoto()}
 
     <section class="sec s-navy">
       <div class="wrap">
@@ -329,7 +336,10 @@
         <div class="sec-head">${dial(C.squadra.dialetto, "dial-lg")}</div>
         <h2 class="h2">${C.squadra.titolo}</h2>
         <p class="lead">${md(C.squadra.testo)}</p>
-        ${more(C.squadra.link)}
+        ${C.squadra.scheda ? `<a class="persona-card" href="${C.squadra.scheda.link}">
+          <span class="kicker">${C.squadra.scheda.ruolo}</span>
+          <strong>${C.squadra.scheda.nome}</strong>
+          <span class="more">${C.squadra.scheda.leggi}</span></a>` : more(C.squadra.link)}
       </div>
     </section>
     ${ticker()}
@@ -338,7 +348,8 @@
 
     <section class="sec s-paper">
       <div class="wrap two-col">
-        <div class="prose"><h2 class="h2">${C.storia.titolo}</h2>${paras(C.storia.testo)}</div>
+        <div class="prose"><h2 class="h2">${C.storia.titolo}</h2>${paras(C.storia.testo)}
+          <img class="storia-illo illo-deco" src="img/ill/merca-blu.webp" alt="Una ragazza al mercato con un microfono parla con un'ambulante dietro al banco della frutta" loading="lazy"></div>
         <div class="name-box"><h2 class="h3">${C.nome.titolo}</h2><p>${md(C.nome.testo)}</p></div>
       </div>
     </section>
@@ -368,7 +379,8 @@
 
     ${M.cresce ? `<section class="sec s-blush">
       <div class="wrap two-col">
-        <h2 class="h2">${M.cresce.titolo}</h2>
+        <div><h2 class="h2">${M.cresce.titolo}</h2>
+          <img class="cresce-illo" src="img/ill/cittaq-vino.webp" alt="Persone di tutte le età salgono insieme una scalinata sul lago, con la scritta «Una città che cresce senza lasciare indietro nessun*»" loading="lazy"></div>
         <div class="prose">${paras(M.cresce.testo)}</div>
       </div>
     </section>` : ""}
@@ -378,7 +390,7 @@
         <ol class="valori-list">${M.valori.map((v, k) => `
           <li><span class="vnum">${two(k)}</span><h2>${v.titolo}</h2><p>${md(v.testo)}</p></li>`).join("")}
         </ol>
-        ${M.partecipazione ? `<div class="name-box pmaiuscola"><h2 class="h3">${M.partecipazione.titolo}</h2><p>${md(M.partecipazione.testo)}</p></div>` : ""}
+        ${M.partecipazione ? `<div class="name-box pmaiuscola"><h2 class="pm-titolo">${M.partecipazione.titolo}</h2><p>${md(M.partecipazione.testo)}</p></div>` : ""}
       </div>
     </section>
 
@@ -439,16 +451,24 @@
     return `
     <section class="page-hero s-blush prog-hero">
       <div class="wrap">
-        <p class="kicker kicker-navy">${P.hero.sopratitolo}</p>
-        <h1 class="h-hero h-navy">${P.hero.titolo}</h1>
+        <div class="prog-top">
+          <div>
+            <p class="kicker kicker-navy">${P.hero.sopratitolo}</p>
+            <h1 class="h-hero h-navy">${P.hero.titolo}</h1>
+          </div>
+          <img class="prog-illo illo-deco" src="img/ill/citta-vino.webp" alt="Persone che salgono insieme una scalinata sul lago di Como, aiutandosi a vicenda">
+        </div>
         <div class="prose narrow prog-intro">${paras(P.hero.testo)}</div>
-        <nav class="prog-indice" aria-label="${E.indice}">
-          ${P.temi.map((t) => `<a href="#${t.id}"><span>${t.numero}</span> ${t.titolo}</a>`).join("")}
-          <a href="#quinto-pilastro"><span>05</span> ${Q.titolo}</a>
+        <nav aria-label="${E.indice}">
+          <p class="cap-sub">${E.indice}</p>
+          <ol class="prog-indice">
+            ${P.temi.map((t) => `<li><a href="#${t.id}"><span>${t.numero}</span>${t.titolo}</a></li>`).join("")}
+            <li><a href="#quinto-pilastro"><span>05</span>${Q.titolo}</a></li>
+          </ol>
         </nav>
       </div>
     </section>
-    ${P.temi.map(capitolo).join("")}
+    ${P.temi.map(capitolo).join(`<div class="cap-sep" aria-hidden="true"><img src="img/logo/pittogramma-blu.svg" alt=""></div>`)}
 
     <section class="sec s-magenta" id="quinto-pilastro">
       <div class="wrap center">
@@ -485,8 +505,7 @@
           <p class="ctas">${btn(B.bottone)}</p>
         </div>
         <aside class="bio-side">
-          ${B.foto ? `<img class="bio-foto" src="${B.foto}" alt="${B.fotoAlt}">`
-                   : `<div class="bio-foto bio-foto-vuota" aria-hidden="true">${initials(x.nome)}</div>`}
+          ${B.foto ? `<img class="bio-foto" src="${B.foto}" alt="${B.fotoAlt}">` : ""}
           <div class="name-box"><h2 class="h3">${B.inBreve.titolo}</h2>
             <ul class="bio-breve">${B.inBreve.punti.map((p) => `<li>${md(p)}</li>`).join("")}</ul>
           </div>
@@ -583,7 +602,8 @@
           <p class="m-rule">${md(M.come.regola)}</p>
         </div>
       </div>
-      <div class="wrap center-row ctas">
+      <div class="wrap center-row ctas wa-row">
+        <img class="wa-illo illo-deco" src="img/ill/tuchetin-blu.webp" alt="Una mano tiene un telefono con la scritta «tüchetin» e i fumetti dei messaggi" loading="lazy">
         <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(M.condividi + shareUrl() + "piano.html")}">${M.bottoneCondividi}</a>
       </div>
     </section>
@@ -627,11 +647,13 @@
       </article>`;
     };
     const tappa = (t, k) => {
-      const foto = (t.foto || []).filter((f) => safe(f.src));
+      const foto = (t.foto || []).filter((f) => safe(f.src)), MAX = 6;
+      const ph = (f, i) => `<button class="ph${i === 0 ? " ph-cover" : ""}" data-g="${k}" data-i="${i}" aria-label="Apri la foto ${i + 1} di ${foto.length}: ${esc(f.alt || t.titolo)}"><img src="${safe(f.src)}" alt="${esc(f.alt)}"${k || i ? ' loading="lazy"' : ""}>${i === MAX - 1 && foto.length > MAX ? `<span class="ph-more">+${foto.length - MAX}</span>` : ""}</button>`;
       return `<li class="ft-tappa c${k % 5}">
         <p class="ft-tappa-data">${dataLunga(t.data)}</p>
         <article class="ft-tappa-card">
-          ${foto.length ? `<div class="ft-tappa-foto n${Math.min(foto.length, 4)}">${foto.slice(0, 4).map((f, i) => `<button class="ph" data-src="${safe(f.src)}" data-alt="${esc(f.alt)}" aria-label="Ingrandisci: ${esc(f.alt || t.titolo)}"><img src="${safe(f.src)}" alt="${esc(f.alt)}" loading="lazy">${i === 3 && foto.length > 4 ? `<span class="ph-more">+${foto.length - 4}</span>` : ""}</button>`).join("")}</div>` : ""}
+          ${foto.length ? `<div class="ft-tappa-foto">${foto.slice(0, MAX).map(ph).join("")}</div>
+          <script type="application/json" class="ft-galleria" data-g="${k}">${JSON.stringify(foto.map((f) => ({ src: f.src, alt: f.alt || "" }))).replace(/</g, "\\u003c")}</script>` : ""}
           <div class="ft-tappa-txt">
             <h3>${esc(t.titolo)}</h3>
             ${t.luogo ? `<p class="ft-tappa-luogo">${esc(t.luogo)}</p>` : ""}
@@ -668,32 +690,41 @@
         <div class="ctas center-row">${btn(X.chiusura.bottone, "btn-navy")}</div>
       </div>
     </section>
-    <dialog class="lightbox"><button class="lb-x" aria-label="Chiudi">×</button><img alt=""><p></p></dialog>`;
+    <dialog class="lightbox" aria-label="Foto"><button class="lb-x" aria-label="Chiudi">×</button><button class="lb-nav lb-prev" aria-label="Foto precedente">←</button><img alt=""><button class="lb-nav lb-next" aria-label="Foto successiva">→</button><p></p></dialog>`;
   };
 
   pages.stampa = () => {
-    const X = T.stampa, St = C.stampa || {};
+    const X = T.stampa, St = C.stampa || {}, A = X.articoli;
     const art = (St.articoli || []).slice().sort(byDate(-1));
     const com = (St.comunicati || []).slice().sort(byDate(-1));
     const ct = St.contatto || {};
     const kit = (St.kit || []).filter((k) => safe(k.link));
+    const email = ct.email || S.email;
+    const scheda = (a, k) => {
+      const tipo = a.tipo || "articolo", url = safe(a.link);
+      return `<article class="articolo${k >= A.visibili ? " in-piu" : ""}">
+        <p class="articolo-meta"><strong>${esc(a.testata)}</strong> · ${dataLunga(a.data)}${A.etichette[tipo] ? ` <span class="tag tag-${tipo}">${A.etichette[tipo]}</span>` : ""}</p>
+        <h3>${url ? `<a href="${url}"${out(a.link)}>${esc(a.titolo)}</a>` : esc(a.titolo)}</h3>
+        ${a.riga ? `<p class="articolo-riga">${esc(a.riga)}</p>` : ""}
+        ${url ? `<a class="more" href="${url}"${out(a.link)}>${A.link[tipo] || A.link.articolo}</a>` : ""}
+      </article>`;
+    };
     return `
     <section class="page-hero s-cream">
-      <div class="wrap">
-        <p class="kicker">${X.hero.sopratitolo}</p>
-        <h1 class="h-hero h-navy">${X.hero.titolo}</h1>
-        <p class="lead">${md(X.hero.testo)}</p>
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">${X.hero.sopratitolo}</p>
+          <h1 class="h-hero h-navy">${X.hero.titolo}</h1>
+          <p class="lead">${md(X.hero.testo)}</p>
+        </div>
+        <img class="hero-illo illo-deco" src="img/ill/media-blu.webp" alt="Mani che tengono un microfono, un giornale e un telefono">
       </div>
     </section>
     <section class="sec s-paper">
       <div class="wrap">
-        <h2 class="h2">${X.articoli.titolo}</h2>
-        ${art.length ? `<div class="articoli">${art.map((a) => `<article class="articolo">
-          <p class="articolo-meta"><strong>${esc(a.testata)}</strong> · ${dataLunga(a.data)}</p>
-          <h3>${esc(a.titolo)}</h3>
-          ${a.citazione ? `<blockquote>${esc(a.citazione)}</blockquote>` : ""}
-          ${safe(a.link) ? `<a class="more" href="${safe(a.link)}"${out(a.link)}>${X.articoli.leggi}</a>` : ""}
-        </article>`).join("")}</div>` : `<p class="lead">${X.articoli.vuoto}</p>`}
+        <h2 class="h2">${A.titolo}</h2>
+        ${art.length ? `<div class="articoli" id="articoli">${art.map(scheda).join("")}</div>
+        ${art.length > A.visibili ? `<p class="center-row ctas"><button class="btn btn-ghost" id="mostra-tutti" aria-controls="articoli">${A.mostraTutti} (${art.length})</button></p>` : ""}` : `<p class="lead">${A.vuoto}</p>`}
       </div>
     </section>
     <section class="sec s-blush">
@@ -707,10 +738,34 @@
             <h2 class="h3">${X.contatto.titolo}</h2>
             <p>${X.contatto.testo}</p>
             ${ct.nome ? `<p><strong>${esc(ct.nome)}</strong></p>` : ""}
-            <p>${ct.email ? `<a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a>` : `<a href="mailto:${S.email}">${S.email}</a>`}${ct.telefono ? `<br><a href="tel:${esc(ct.telefono.replace(/[^+\d]/g, ""))}">${esc(ct.telefono)}</a>` : ""}</p>
+            <p><a href="mailto:${esc(email)}">${esc(email)}</a>${ct.telefono ? `<br><a href="tel:${esc(ct.telefono.replace(/[^+\d]/g, ""))}">${esc(ct.telefono)}</a>` : ""}</p>
           </div>
-          ${kit.length ? `<div class="kit"><h2 class="h3 h-navy">${X.kit.titolo}</h2><p>${X.kit.testo}</p><ul>${kit.map((k) => `<li><a href="${safe(k.link)}"${out(k.link)} download>${esc(k.titolo)} ↓</a></li>`).join("")}</ul></div>` : ""}
+          ${kit.length ? `<div class="kit"><h2 class="h3 h-navy">${X.kit.titolo}</h2><ul>${kit.map((k) => `<li><a href="${safe(k.link)}"${out(k.link)}>${esc(k.titolo)} ↓</a></li>`).join("")}</ul><p class="note">${X.kit.testo}</p></div>` : ""}
         </div>
+      </div>
+    </section>`;
+  };
+
+  /* fasce della home che leggono i contenuti dell'admin (solo se ci sono) */
+  const ultimeFoto = () => {
+    const U = T.home.ultimeFoto;
+    const cop = (C.timeline || []).filter((t) => t.foto && t.foto[0] && safe(t.foto[0].src)).sort(byDate(-1)).slice(0, 3);
+    if (!U || !cop.length) return "";
+    return `<section class="sec s-paper sec-tight ultime-foto">
+      <div class="wrap">
+        <div class="uf-head"><h2 class="h2">${U.titolo}</h2>${more(U.link)}</div>
+        <div class="uf-grid">${cop.map((t) => `<a href="foto.html" class="uf"><img src="${safe(t.foto[0].src)}" alt="${esc(t.foto[0].alt || t.titolo)}" loading="lazy"><span>${esc(t.titolo)} · ${dataLunga(t.data)}</span></a>`).join("")}</div>
+      </div>
+    </section>`;
+  };
+  const fasciaStampa = () => {
+    const X = T.home.stampa;
+    if (!X) return "";
+    return `<section class="sec s-cream sec-tight fascia-stampa">
+      <div class="wrap">
+        <p class="kicker">${X.sopratitolo}</p>
+        <p class="testate">${X.testate.map((t) => `<span>${t}</span>`).join("")}</p>
+        ${more(X.link)}
       </div>
     </section>`;
   };
@@ -833,18 +888,31 @@
   if (meta) meta.content = (info && info.descrizione) || S.descrizione;
 
   const bar = page === "aiutaci" ? "" : `<a class="mobile-bar" href="aiutaci.html#modulo"><span>${FO.attuali}/${FO.obiettivo}</span>${FO.barraMobile}</a>`;
-  document.getElementById("app").innerHTML = header() + `<main>${(pages[page] || pages.home)()}</main>` + footer() + bar;
+  document.getElementById("app").innerHTML = (PROVA ? `<div class="prova-bar">Versione di prova · non è il sito pubblico</div>` : "") + header() + `<main>${(pages[page] || pages.home)()}</main>` + footer() + bar;
   if (bar) body.classList.add("has-bar");
   brand(document.getElementById("app"));
 
   /* foto: ingrandimento */
+  // Stampa: «Mostra tutti» gli articoli
+  const mt = document.getElementById("mostra-tutti");
+  if (mt) mt.addEventListener("click", () => { document.getElementById("articoli").classList.add("tutti"); mt.parentNode.remove(); });
+
+  // lightbox: tutte le foto della tappa, con frecce (anche da tastiera) ed Esc per chiudere
   const lb = document.querySelector(".lightbox");
   if (lb) {
+    const gal = {}; document.querySelectorAll(".ft-galleria").forEach((x) => { try { gal[x.dataset.g] = JSON.parse(x.textContent); } catch (_) {} });
+    let cur = [], at = 0;
+    const show = () => { const f = cur[at]; if (!f) return; const im = lb.querySelector("img"); im.src = f.src; im.alt = f.alt; lb.querySelector("p").textContent = `${f.alt ? f.alt + " · " : ""}${at + 1}/${cur.length}`; lb.classList.toggle("lb-one", cur.length < 2); };
+    const go = (d) => { at = (at + d + cur.length) % cur.length; show(); };
     document.querySelectorAll(".ft-tappa-foto .ph").forEach((b) => b.addEventListener("click", () => {
-      lb.querySelector("img").src = b.dataset.src; lb.querySelector("img").alt = b.dataset.alt;
-      lb.querySelector("p").textContent = b.dataset.alt; lb.showModal();
+      cur = gal[b.dataset.g] || []; at = +b.dataset.i; show(); lb.showModal();
     }));
-    lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb-x")) lb.close(); });
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb || e.target.classList.contains("lb-x")) lb.close();
+      else if (e.target.classList.contains("lb-prev")) go(-1);
+      else if (e.target.classList.contains("lb-next")) go(1);
+    });
+    lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
   }
 
   /* menu mobile */
@@ -878,6 +946,7 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (PROVA) { show("Versione di prova: il modulo funziona, ma non invia nulla al Google Form.", false); return; }
       const d = new FormData(form);
       const gruppi = d.getAll("gruppi");
       const G = S.googleForm;

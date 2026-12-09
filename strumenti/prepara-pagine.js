@@ -28,8 +28,9 @@ global.window = {};
 require(path.join(ROOT, "testi.js"));
 const T = window.TESTI;
 
-// solo le pagine disegnate da app.js; Foto e Stampa (contenuti.js) cambiano dall'admin e restano disegnate nel browser
-const pagine = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html") && leggi(f).includes('<div id="app">') && !leggi(f).includes("contenuti.js")).sort((a, b) =>
+// le pagine disegnate da app.js. Foto e Stampa cambiano dall'admin: di quelle
+// si aggiornano titolo e descrizione, ma il contenuto lo disegna il browser.
+const pagine = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html") && leggi(f).includes('<div id="app">')).sort((a, b) =>
   a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b));
 
 /* Esegue testi.js e app.js con un finto browser minimo e restituisce
@@ -72,11 +73,12 @@ const setMeta = (html, re, nuovo) => (re.test(html) ? html.replace(re, nuovo) : 
   for (const f of pagine) {
     const sorgente = leggi(f);
     const r = disegna(f, sorgente);
-    if (r.app.length < 500) throw new Error(`${f}: la pagina non si è disegnata`);
+    const dinamica = /data-page="(foto|stampa)"/.test(sorgente);
+    if (!dinamica && r.app.length < 500) throw new Error(`${f}: la pagina non si è disegnata`);
     const titolo = unesc(r.titolo), descr = r.descr;
 
     let html = sorgente;
-    html = html.replace(/(<div id="app">)[\s\S]*?(<\/div>\s*<noscript>)/, () => `<div id="app">${r.app}</div>\n<noscript>`);
+    if (!dinamica) html = html.replace(/(<div id="app">)[\s\S]*?(<\/div>\s*<noscript>)/, () => `<div id="app">${r.app}</div>\n<noscript>`);
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(titolo)}</title>`);
     html = setMeta(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(descr)}">`);
     html = setMeta(html, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(titolo)}">`);

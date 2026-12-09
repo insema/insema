@@ -82,6 +82,7 @@ window.TESTI = {
       { testo: "Manifesto", link: "manifesto.html" },
       { testo: "Programma", link: "programma.html" },
       { testo: "Il piano", link: "piano.html" },
+      { testo: "Foto", link: "foto.html" },
     ],
     bottoneMenu: { testo: "Unisciti ai 100", link: "aiutaci.html#modulo" },
 
@@ -90,6 +91,8 @@ window.TESTI = {
 
     footer: {
       motto: "Una Como che cresce senza lasciare indietro nessuno.",
+      // link in più nel fondo pagina, dopo le voci del menu
+      altriLink: [{ testo: "Stampa", link: "stampa.html" }],
       titoloDizionario: "Piccolo dizionario comasco",
       // dialetto → italiano
       dizionario: [
@@ -243,6 +246,19 @@ window.TESTI = {
       link: { testo: "Leggi il programma →", link: "programma.html" },
     },
 
+    // fascia «Le ultime foto» (le copertine vengono dalla pagina Foto)
+    ultimeFoto: {
+      titolo: "Le ultime foto",
+      link: { testo: "Tutte le foto →", link: "foto.html" },
+    },
+
+    // fascia corta verso la pagina Stampa
+    stampa: {
+      sopratitolo: "Dicono di noi",
+      testate: ["La Provincia", "ComoZero", "Comonews", "CiaoComo", "QuiComo", "Espansione TV", "Radio Popolare", "Il Settimanale", "Ecoinformazioni"],
+      link: { testo: "Vai alla pagina Stampa →", link: "stampa.html" },
+    },
+
     perche: {
       titolo: "Perché possiamo farcela",
       punti: [
@@ -282,6 +298,8 @@ window.TESTI = {
       titolo: "La squadra",
       testo: "La presenteremo presto. Per ora possiamo dirti una cosa: **Alessandro Cecconi** sarà il nostro candidato sindaco.",
       link: { testo: "Leggi la storia di Alessandro →", link: "alessandro.html" },
+      // scheda di Alessandro sotto il testo
+      scheda: { nome: "Alessandro Cecconi", ruolo: "Candidato sindaco", leggi: "Leggi la sua storia →", link: "alessandro.html" },
     },
 
     // I promotori: non compaiono più come schede, ma restano contati
@@ -386,7 +404,7 @@ Noi non ci rassegniamo. Un mese dopo il primo post ci siamo trovati per la prima
 
     // Blocco subito dopo l'apertura, prima delle cinque parole
     cresce: {
-      titolo: "Una Como che cresce senza lasciare indietro nessuno",
+      titolo: "Una Como che cresce senza lasciare indietro nessun*",
       testo: `Comunità non è solo una parola, è un intreccio di persone, relazioni e storie. Una comunità si prende cura di chi ne fa parte e non lascia nessuno fuori. Questo è quello che vogliamo per la Como di domani.
 
 Una città che genera sviluppo, che attrae investimenti, e che, allo stesso tempo, distribuisce il benessere che genera. Una città in cui solo pochi godono della ricchezza e del benessere non è solo una città ingiusta, è anche una città più pericolosa, più sporca, con scuole e altri servizi essenziali più scadenti.`,
@@ -417,7 +435,7 @@ Una città che genera sviluppo, che attrae investimenti, e che, allo stesso temp
 
     // Dopo le cinque parole, prima di «Come parliamo» (non è una sesta parola)
     partecipazione: {
-      titolo: "La politica con la P maiuscola",
+      titolo: "La politica con la «P» maiuscola",
       testo: "Crediamo che la partecipazione sia la chiave per il futuro di Como. Bisogna mettere le persone al centro dei processi decisionali e al centro della vita politica della città. Questa è per noi la politica con la P maiuscola.",
     },
 
@@ -457,7 +475,7 @@ Una città che genera sviluppo, che attrae investimenti, e che, allo stesso temp
 
     hero: {
       sopratitolo: "Il programma",
-      titolo: "Una città che cresce senza lasciare indietro nessuno.",
+      titolo: "Una città che cresce senza lasciare indietro nessun*",
       testo: `La Como che abbiamo in mente e che vogliamo costruire tutte e tutti insieme è una città pronta alle sfide del futuro, in grado di trasformare le difficoltà in opportunità. Una città in cui il benessere è condiviso e le decisioni sono partecipate. Una città stimolante. Dove c'è spazio per il verde e per il lavoro. Una città in cui le persone vogliono vivere.
 
 Lo sappiamo: non sarà facile. Como, oggi, è lontana dall'essere questa città. D'altronde, è proprio per questo che abbiamo deciso di metterci in gioco, tutte e tutti inséma.
@@ -711,6 +729,7 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
   /* ------------------------------------------------------------------ */
   foto: {
     titoloPagina: "Foto · inséma",
+    descrizione: "Le foto di inséma: i prossimi appuntamenti e quello che abbiamo fatto a Como, dalla presentazione agli incontri nei quartieri.",
     hero: {
       sopratitolo: "Cosa facciamo",
       titolo: "Como, inséma.",
@@ -738,15 +757,24 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
   /* ------------------------------------------------------------------ */
   stampa: {
     titoloPagina: "Stampa · inséma",
+    descrizione: "inséma sui giornali, in tv e alla radio: gli articoli su di noi, i nostri comunicati, i contatti e i materiali per la stampa.",
     hero: {
-      sopratitolo: "Area stampa",
-      titolo: "Dicono di noi.",
-      testo: "Articoli, comunicati e materiali per chi racconta inséma.",
+      sopratitolo: "Stampa",
+      titolo: "Ne parlano a Como.",
+      testo: "In pochi giorni inséma è finita sui giornali, in tv e alla radio. Qui trovi gli articoli, i nostri comunicati e i materiali per chi scrive di noi.",
     },
-    articoli: { titolo: "Dicono di noi", leggi: "Leggi l'articolo →", vuoto: "Ancora nessun articolo." },
+    articoli: {
+      titolo: "Dicono di noi",
+      vuoto: "Ancora nessun articolo.",
+      mostraTutti: "Mostra tutti",
+      visibili: 6,          // quanti articoli si vedono prima di «Mostra tutti»
+      etichette: { abbonati: "Per abbonati", video: "Video", audio: "Audio", carta: "Su carta" },
+      link: { articolo: "Leggi l'articolo →", abbonati: "Leggi l'articolo →", video: "Guarda →", audio: "Ascolta →", carta: "Vedi la pagina →" },
+    },
     comunicati: { titolo: "I nostri comunicati", apri: "Apri →", vuoto: "Ancora nessun comunicato." },
-    contatto: { titolo: "Contatti per la stampa", testo: "Per interviste, informazioni e materiali scrivici." },
-    kit: { titolo: "Kit stampa", testo: "Logo, presentazioni e foto da usare liberamente, citando inséma." },
+    // l'indirizzo email si cambia dall'admin (Stampa → Contatto stampa)
+    contatto: { titolo: "A chi scrivere", testo: "Per interviste, dati e materiali scrivici: rispondiamo in giornata." },
+    kit: { titolo: "Materiali", testo: "Le foto sono di Filippo Taddei: citatelo quando le usate." },
   },
 
   /* ------------------------------------------------------------------ */

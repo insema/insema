@@ -911,7 +911,7 @@
   if (lb) {
     const gal = {}; document.querySelectorAll(".ft-galleria").forEach((x) => { try { gal[x.dataset.g] = JSON.parse(x.textContent); } catch (_) {} });
     let cur = [], at = 0;
-    const show = () => { const f = cur[at]; if (!f) return; const im = lb.querySelector("img"); im.src = f.src; im.alt = f.alt; lb.querySelector("p").textContent = `${f.alt ? f.alt + " · " : ""}${at + 1}/${cur.length}`; lb.classList.toggle("lb-one", cur.length < 2); };
+    const show = () => { const f = cur[at]; if (!f) return; const im = lb.querySelector("img"); im.src = f.src; im.alt = f.alt; lb.querySelector("p").textContent = `${at + 1}/${cur.length}`; lb.classList.toggle("lb-one", cur.length < 2); };
     const go = (d) => { at = (at + d + cur.length) % cur.length; show(); };
     document.querySelectorAll(".ft-tappa-foto .ph").forEach((b) => b.addEventListener("click", () => {
       cur = gal[b.dataset.g] || []; at = +b.dataset.i; show(); lb.showModal();
@@ -922,6 +922,10 @@
       else if (e.target.classList.contains("lb-next")) go(1);
     });
     lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+    // su telefono: scorri col dito per cambiare foto
+    let x0 = null;
+    lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40 && cur.length > 1) go(dx < 0 ? 1 : -1); });
   }
 
   /* menu mobile */

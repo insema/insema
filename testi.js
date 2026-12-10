@@ -583,7 +583,7 @@ Sappiamo che sarà un percorso lungo e tortuoso, che dovrà durare anni. Siamo a
         ],
         numeriNota: "Il baricentro dell'economia comasca si sta spostando dall'industria verso il terziario.",
         proposte: [
-          { testo: "**Hub con università e ComoNExT** su agritech e riciclo tessile (apertura 2030-2031)." },
+          { testo: "**Hub con università** su agritech e riciclo tessile, coinvolgendo realtà già presenti sul territorio (apertura 2030-2031)." },
           { testo: "**Comunità energetica cittadina**: 3 MW entro fine mandato, 5 MW entro il 2035, per arrivare a circa 4.000 famiglie. Como è oggi l'unico grande comune della provincia fuori da una comunità energetica (non fa parte della CER EPC-Energie Provincia Como, che riunisce Provincia e una quarantina di comuni più piccoli). Beneficio stimato: 80-150 €/anno per nucleo famigliare per chi aderisce senza pannelli, quota d'ingresso gratuita fino a 15.000 € di ISEE." },
           { testo: "**Gruppo d'acquisto comunale/di comunità per luce e gas**, negoziato anche con Acinque (il Comune ne possiede il 9,6%): risparmio stimato 50-150 €/anno, da sommare al beneficio della comunità energetica." },
         ],

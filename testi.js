@@ -405,7 +405,7 @@ Noi non ci rassegniamo. Un mese dopo il primo post ci siamo trovati per la prima
 
     // Blocco dopo le cinque parole (le nostre parole d'ordine)
     cresce: {
-      titolo: "Una Como che cresce senza lasciare indietro nessun*",
+      titolo: "Una Como che cresce<span class=\"slogan-2\">*senza lasciare indietro nessuno</span>",
       testo: `Comunità non è solo una parola, è un intreccio di persone, relazioni e storie. Una comunità si prende cura di chi ne fa parte e non lascia nessuno fuori. Questo è quello che vogliamo per la Como di domani.
 
 Una città che genera sviluppo, che attrae investimenti, e che, allo stesso tempo, distribuisce il benessere che genera. Una città in cui solo pochi godono della ricchezza e del benessere non è solo una città ingiusta, è anche una città più pericolosa, più sporca, con scuole e altri servizi essenziali più scadenti.`,
@@ -478,7 +478,7 @@ Una città che genera sviluppo, che attrae investimenti, e che, allo stesso temp
 
     hero: {
       sopratitolo: "Il programma",
-      titolo: "Una città che cresce senza lasciare indietro nessun*",
+      titolo: "Una Como che cresce<span class=\"slogan-2\">*senza lasciare indietro nessuno</span>",
       testo: `La Como che abbiamo in mente e che vogliamo costruire tutte e tutti insieme è una città pronta alle sfide del futuro, in grado di trasformare le difficoltà in opportunità. Una città in cui il benessere è condiviso e le decisioni sono partecipate. Una città stimolante. Dove c'è spazio per il verde e per il lavoro. Una città in cui le persone vogliono vivere.
 
 Lo sappiamo: non sarà facile. Como, oggi, è lontana dall'essere questa città. D'altronde, è proprio per questo che abbiamo deciso di metterci in gioco, tutte e tutti inséma.

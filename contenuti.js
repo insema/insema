@@ -2,7 +2,7 @@
    inséma · CONTENUTI delle pagine Eventi e Stampa
    ---------------------------------------------------------------------
    Copia dei contenuti inseriti nell'admin (versione di prova su Railway),
-   presa il 10 dicembre 2026. Sul sito pubblico (GitHub Pages) non c'è
+   presa il 10 dicembre 2026 (pomeriggio). Sul sito pubblico (GitHub Pages) non c'è
    l'admin: per aggiornare queste pagine si rifà la copia da
    https://insema-production.up.railway.app/contenuti.js
    ===================================================================== */
@@ -51,24 +51,36 @@ window.CONTENUTI = {
           "alt": "Alessandro Cecconi parla seduto davanti al pubblico allo Spazio Aru, con le mani aperte"
         },
         {
-          "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4876.webp",
-          "alt": "Alessandro risponde a una giornalista che gli tiene il microfono davanti"
+          "src": "assets/foto/2026-12-04-conferenza-stampa/team-f87583323c0b.webp",
+          "alt": "Il comunicato stampa ufficiale"
         },
         {
-          "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4958.webp",
-          "alt": "Ilaria, con una sciarpa rossa, parla al pubblico"
+          "src": "assets/foto/2026-12-04-conferenza-stampa/team-a82678fd6c35.webp",
+          "alt": "Camilla, con una sciarpa fucsia, presenta il programma della mattinata"
+        },
+        {
+          "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4876.webp",
+          "alt": "Alessandro risponde a una giornalista"
         },
         {
           "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4928.webp",
-          "alt": "Alessandro, inginocchiato, chiacchiera con una signora seduta tra il pubblico"
+          "alt": "Alessandro, inginocchiato, chiacchiera con il pubblico"
         },
         {
           "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4847.webp",
-          "alt": "Una Vespa arancione con il cartello di inséma attaccato dietro"
+          "alt": "Una Vespa arancione indica l'ingresso di spazio ARU"
         },
         {
           "src": "assets/foto/2026-12-04-conferenza-stampa/fil_5104.webp",
           "alt": "Il pubblico di spalle ascolta Alessandro durante la presentazione"
+        },
+        {
+          "src": "assets/foto/2026-12-04-conferenza-stampa/team-250603abee7c.webp",
+          "alt": "Il comunicato ufficale tra le mani di una cittadina"
+        },
+        {
+          "src": "assets/foto/2026-12-04-conferenza-stampa/team-88e12e22f602.webp",
+          "alt": "La conferenza in diretta sulla instagram"
         }
       ]
     }
@@ -133,7 +145,7 @@ window.CONTENUTI = {
         "riga": "Il primo articolo in assoluto: un progetto partito dai social per arrivare in consiglio comunale."
       },
       {
-        "id": "065e10abc57f",
+        "id": "7abc6f96f8a7",
         "data": "2026-12-04",
         "testata": "Comonews",
         "titolo": "inséma si presenta ai comaschi. Cecconi: «Crescere senza lasciare indietro nessuno»",
@@ -142,7 +154,7 @@ window.CONTENUTI = {
         "riga": "La presentazione allo Spazio Aru: Alessandro e Ilaria raccontano da dove nasce il progetto."
       },
       {
-        "id": "737a9699f729",
+        "id": "43c0d029e158",
         "data": "2026-12-04",
         "testata": "ComoZero",
         "titolo": "Como e le elezioni del 2027, debutta la lista civica «Inséma»: «Vivere in città deve tornare una possibilità, non un lusso»",
@@ -151,7 +163,7 @@ window.CONTENUTI = {
         "riga": "La casa al centro: abitare a Como deve tornare alla portata di tutt*."
       },
       {
-        "id": "79d96353a588",
+        "id": "bcc616e5ad9e",
         "data": "2026-12-04",
         "testata": "CiaoComo",
         "titolo": "Elezioni Comunali 2027, nasce la lista civica Inséma: Alessandro Cecconi candidato sindaco di Como",
@@ -160,7 +172,7 @@ window.CONTENUTI = {
         "riga": "Chi è Alessandro, da Cantù alle università svizzere, e le priorità della lista."
       },
       {
-        "id": "103607e7ba62",
+        "id": "b6e0e59b9a8a",
         "data": "2026-12-02",
         "testata": "Comonews",
         "titolo": "Alessandro Cecconi candidato sindaco di Como per inséma, una nuova lista civica",
@@ -169,7 +181,7 @@ window.CONTENUTI = {
         "riga": "L'annuncio della candidatura e del metodo, in attesa della presentazione."
       },
       {
-        "id": "af4a0b63fec9",
+        "id": "7016d8c9d799",
         "data": "2026-12-01",
         "testata": "ComoZero",
         "titolo": "Como, ecco un nuovo candidato sindaco: è Alessandro Cecconi della lista «Insèma»",
@@ -178,7 +190,7 @@ window.CONTENUTI = {
         "riga": "Il primo ritratto: il nome, lo slogan e le persone del gruppo."
       },
       {
-        "id": "eb27a495cd82",
+        "id": "6847517452af",
         "data": "2026-12-01",
         "testata": "La Provincia",
         "titolo": "Un altro candidato sindaco a Como: è Cecconi con «Inséma». «Ci ispiriamo a Mamdani»",
@@ -187,7 +199,7 @@ window.CONTENUTI = {
         "riga": "I nostri temi: giovani che se ne vanno, casa, turismo, e una campagna fatta di volontari."
       },
       {
-        "id": "f94dca1f8e04",
+        "id": "7b8d871f8441",
         "data": "2026-12-01",
         "testata": "Espansione TV",
         "titolo": "Elezioni Como 2027, spuntano due nuovi nomi: Alessandro Cecconi con «Inséma» e Adam Clark dalla California",
@@ -196,7 +208,7 @@ window.CONTENUTI = {
         "riga": "La notizia della candidatura, tra i nuovi nomi della corsa a sindaco."
       },
       {
-        "id": "4737a9f931c0",
+        "id": "268e6f1ac4d5",
         "data": "2026-12-01",
         "testata": "QuiComo",
         "titolo": "Elezioni Como 2027, nasce la lista civica Inséma: sostiene Alessandro Cecconi come candidato sindaco",
@@ -225,12 +237,12 @@ window.CONTENUTI = {
         "link": "img/logo/logo-magenta.svg"
       },
       {
-        "id": "9e55e92d4c2f",
+        "id": "b10230317814",
         "titolo": "Ritratti di Alessandro Cecconi (3 foto, JPG)",
         "link": "assets/stampa/insema-ritratti-alessandro-cecconi.zip"
       },
       {
-        "id": "9c163425210c",
+        "id": "92ae58059a77",
         "titolo": "Foto della presentazione del 4 dicembre (6 foto, JPG)",
         "link": "assets/stampa/insema-presentazione-4-dicembre.zip"
       }

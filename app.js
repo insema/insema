@@ -911,7 +911,7 @@
   if (lb) {
     const gal = {}; document.querySelectorAll(".ft-galleria").forEach((x) => { try { gal[x.dataset.g] = JSON.parse(x.textContent); } catch (_) {} });
     let cur = [], at = 0;
-    const show = () => { const f = cur[at]; if (!f) return; const im = lb.querySelector("img"); im.src = f.src; im.alt = f.alt; lb.querySelector("p").textContent = `${f.alt ? f.alt + " · " : ""}${at + 1}/${cur.length}`; lb.classList.toggle("lb-one", cur.length < 2); };
+    const show = () => { const f = cur[at]; if (!f) return; const im = lb.querySelector("img"); im.src = f.src; im.alt = f.alt; lb.querySelector("p").textContent = `${at + 1}/${cur.length}`; lb.classList.toggle("lb-one", cur.length < 2); };
     const go = (d) => { at = (at + d + cur.length) % cur.length; show(); };
     document.querySelectorAll(".ft-tappa-foto .ph").forEach((b) => b.addEventListener("click", () => {
       cur = gal[b.dataset.g] || []; at = +b.dataset.i; show(); lb.showModal();

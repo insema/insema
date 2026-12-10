@@ -922,6 +922,10 @@
       else if (e.target.classList.contains("lb-next")) go(1);
     });
     lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+    // su telefono: scorri col dito per cambiare foto
+    let x0 = null;
+    lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40 && cur.length > 1) go(dx < 0 ? 1 : -1); });
   }
 
   /* menu mobile */

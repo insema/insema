@@ -389,7 +389,7 @@
     ${M.cresce ? `<section class="sec s-blush">
       <div class="wrap two-col">
         <div><h2 class="h2">${M.cresce.titolo}</h2>
-          <img class="cresce-illo" src="img/ill/cittaq-vino.webp" alt="Persone di tutte le età salgono insieme una scalinata sul lago, con la scritta «Una città che cresce senza lasciare indietro nessun*»" loading="lazy"></div>
+          <img class="cresce-illo" src="img/ill/cittaq-vino.webp" alt="Persone di tutte le età salgono insieme una scalinata sul lago, con la scritta «Una città che cresce senza lasciare indietro nessuno»" loading="lazy"></div>
         <div class="prose">${paras(M.cresce.testo)}</div>
       </div>
     </section>` : ""}

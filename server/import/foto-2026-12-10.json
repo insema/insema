@@ -1,0 +1,46 @@
+{
+  "nota": "Ripristino delle modifiche fatte dal team nell'admin il 10/12 (foto caricate copiate in assets/)",
+  "momenti": [
+    {
+      "data": "2026-12-04",
+      "foto": [
+        {
+          "src": "assets/foto/2026-12-04-conferenza-stampa/fil_5114.webp",
+          "alt": "Alessandro Cecconi parla seduto davanti al pubblico allo Spazio Aru, con le mani aperte"
+        },
+        {
+          "src": "assets/foto/2026-12-04-conferenza-stampa/team-f87583323c0b.webp",
+          "alt": "Il comunicato stampa ufficiale"
+        },
+        {
+          "src": "assets/foto/2026-12-04-conferenza-stampa/team-a82678fd6c35.webp",
+          "alt": "Camilla, con una sciarpa fucsia, presenta il programma della mattinata"
+        },
+        {
+          "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4876.webp",
+          "alt": "Alessandro risponde a una giornalista"
+        },
+        {
+          "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4928.webp",
+          "alt": "Alessandro, inginocchiato, chiacchiera con il pubblico"
+        },
+        {
+          "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4847.webp",
+          "alt": "Una Vespa arancione indica l'ingresso di spazio ARU"
+        },
+        {
+          "src": "assets/foto/2026-12-04-conferenza-stampa/fil_5104.webp",
+          "alt": "Il pubblico di spalle ascolta Alessandro durante la presentazione"
+        },
+        {
+          "src": "assets/foto/2026-12-04-conferenza-stampa/team-250603abee7c.webp",
+          "alt": "Il comunicato ufficale tra le mani di una cittadina"
+        },
+        {
+          "src": "assets/foto/2026-12-04-conferenza-stampa/team-88e12e22f602.webp",
+          "alt": "La conferenza in diretta sulla instagram"
+        }
+      ]
+    }
+  ]
+}

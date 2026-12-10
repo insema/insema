@@ -332,7 +332,7 @@ Poi, come tante ragazze e tanti ragazzi, me ne sono andato. E, come succede a qu
 
 Como è una delle poche città in cui mi sento davvero a casa, perché ogni angolo mi ricorda qualcosa di quando ero ragazzo. È un po' paradossale essere qui oggi a candidarmi a sindaco, io che ho sempre pensato che da Como me ne sarei andato per sempre. Mi sbagliavo.
 
-Da dodici anni la mia vita è l’università: ho cominciato da studente e sono diventato ricercatore in filosofia. Ho studiato e lavorato tra Venezia, Lugano e Ginevra, presentato le mie ricerche a conferenze internazionali in tutta Europa e pubblicato su riviste molto autorevoli del settore. Il mio lavoro consiste nell’affrontare problemi complessi, smontarli pezzo per pezzo e rimetterli insieme per capire come risolverli. Oggi ho deciso di mettere queste competenze al servizio della mia città.
+Da dodici anni la mia vita è l’università: ho cominciato da studente e sono diventato ricercatore in filosofia. Ho studiato e lavorato tra Venezia, Lugano e Ginevra, presentato le mie ricerche a conferenze internazionali in tutta Europa e pubblicato su riviste molto autorevoli del settore.
 
 Non voglio annoiarvi oltre con il mio lavoro, quindi ve lo dico in breve: affronto problemi complessi, li smonto pezzo per pezzo e poi li rimetto insieme per capire come risolverli. Oggi ho deciso di mettere queste competenze al servizio della mia città.
 
@@ -403,7 +403,7 @@ Noi non ci rassegniamo. Un mese dopo il primo post ci siamo trovati per la prima
       testo: "Cinque parole per dire chi siamo e come vogliamo governare Como.",
     },
 
-    // Blocco subito dopo l'apertura, prima delle cinque parole
+    // Blocco dopo le cinque parole (le nostre parole d'ordine)
     cresce: {
       titolo: "Una Como che cresce senza lasciare indietro nessun*",
       testo: `Comunità non è solo una parola, è un intreccio di persone, relazioni e storie. Una comunità si prende cura di chi ne fa parte e non lascia nessuno fuori. Questo è quello che vogliamo per la Como di domani.
@@ -437,7 +437,7 @@ Una città che genera sviluppo, che attrae investimenti, e che, allo stesso temp
     // Dopo le cinque parole, prima di «Come parliamo» (non è una sesta parola)
     partecipazione: {
       titolo: "La politica con la «P» maiuscola",
-      testo: "Crediamo che la partecipazione sia la chiave per il futuro di Como. Bisogna mettere le persone al centro dei processi decisionali e al centro della vita politica della città. Questa è per noi la politica con la P maiuscola.",
+      testo: "La democrazia per noi significa responsabilità, e chi viene eletto «vince» la responsabilità di governare a nome e beneficio di tutti i cittadini, non solo di chi ha votato per lei o per lui. Crediamo che il futuro di Como debba essere costruito attraverso il coinvolgimento delle persone che la abitano. Si può e si deve generare cambiamento in città — dalle grandi aree dismesse, al sistema economico, alla mobilità — attraverso un processo inclusivo e partecipativo di tutte le realtà che compongono il tessuto urbano. Un'amministrazione può e deve ascoltare, proporre, discutere e concertare, ma per cambiare, lo diciamo spesso perché ci crediamo, serve una comunità attiva e consapevole.",
     },
 
     stile: {
@@ -454,6 +454,8 @@ Una città che genera sviluppo, che attrae investimenti, e che, allo stesso temp
     chiusura: {
       titolo: "Una Como per chi la vive",
       titolo2: "con chi la vive",
+      // Bozza: da confermare con il team
+      testo: "Como è di chi ci abita, ci lavora, ci studia e la attraversa ogni giorno. Per questo le decisioni non si prendono in una stanza chiusa: si costruiscono inséma, quartiere per quartiere, con le persone che la città la vivono davvero.",
     },
   },
 

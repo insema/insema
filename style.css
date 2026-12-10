@@ -784,3 +784,25 @@ noscript { display: block; padding: 40px; text-align: center; }
 .uf span { display: block; margin-top: 8px; font-weight: 700; font-size: .9rem; }
 @media (max-width: 700px) { .uf-grid { grid-template-columns: 1fr; } }
 .ft-tappa-foto .ph-cover img { object-position: 50% 22%; }
+
+/* ---- terzo giro (10/12) ---- */
+/* Eventi: copertina + una fila di miniature, niente caselle vuote */
+.ft-tappa-foto { grid-template-columns: repeat(var(--t, 3), 1fr); background: transparent; }
+.ft-tappa-foto .ph { aspect-ratio: 4 / 3; }
+.ft-tappa-foto .ph-cover { aspect-ratio: 3 / 2; }
+.ft-tappa-card { align-items: start; }
+.ft-tappa-txt { align-self: center; }
+.ph-more { font-size: 1.6rem; }
+
+/* Programma: numeri più grandi, cifra in Roboto Black e unità più piccola */
+.stats-prog { gap: 28px; }
+.stats-prog .stat strong { font-family: var(--f-body); font-weight: 900; font-size: clamp(3rem, 6.4vw, 5rem); line-height: 1; letter-spacing: -.045em; font-variant-numeric: lining-nums tabular-nums; margin-bottom: 14px; }
+.stats-prog .stat .unita { font-family: var(--f-body); font-weight: 700; font-size: .34em; letter-spacing: 0; margin-left: .1em; text-transform: uppercase; vertical-align: .25em; white-space: nowrap; }
+.stats-prog .stat p { font-size: 1.02rem; }
+
+/* Manifesto: frase sotto «Una Como per chi la vive» */
+.chiusura-testo { max-width: 640px; margin: 28px auto 0; color: var(--cream); }
+/* Manifesto: «P» maiuscola ora è un testo lungo, va dritto e più largo */
+.pmaiuscola { transform: none; max-width: 860px; margin: 0 auto; padding: 40px 44px; }
+.pmaiuscola p { font-size: 1.12rem; line-height: 1.6; }
+@media (max-width: 700px) { .pmaiuscola { padding: 28px 24px; } }

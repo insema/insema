@@ -28,7 +28,8 @@
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const two = (k) => String(k + 1).padStart(2, "0");
 
-  const stat = (n) => `<div class="stat"><strong>${n.valore}</strong><p>${md(n.testo)}</p>${n.fonte ? `<small>${n.fonte}</small>` : ""}</div>`;
+  const cifra = (v) => { const m = /^([\d.,]+%?)\s*(.*)$/.exec(String(v)); return m ? `<span class="cifra">${m[1]}</span>${m[2] ? ` <span class="unita">${m[2]}</span>` : ""}` : v; };
+  const stat = (n) => `<div class="stat"><strong>${cifra(n.valore)}</strong><p>${md(n.testo)}</p>${n.fonte ? `<small>${n.fonte}</small>` : ""}</div>`;
 
 
   /* il nome si scrive sempre «inséma», tutto minuscolo, anche nei titoli in maiuscolo */
@@ -377,6 +378,14 @@
       </div>
     </section>
 
+    <section class="sec s-paper">
+      <div class="wrap">
+        <ol class="valori-list">${M.valori.map((v, k) => `
+          <li><span class="vnum">${two(k)}</span><h2>${v.titolo}</h2><p>${md(v.testo)}</p></li>`).join("")}
+        </ol>
+      </div>
+    </section>
+
     ${M.cresce ? `<section class="sec s-blush">
       <div class="wrap two-col">
         <div><h2 class="h2">${M.cresce.titolo}</h2>
@@ -385,14 +394,11 @@
       </div>
     </section>` : ""}
 
-    <section class="sec s-paper">
+    ${M.partecipazione ? `<section class="sec s-paper">
       <div class="wrap">
-        <ol class="valori-list">${M.valori.map((v, k) => `
-          <li><span class="vnum">${two(k)}</span><h2>${v.titolo}</h2><p>${md(v.testo)}</p></li>`).join("")}
-        </ol>
-        ${M.partecipazione ? `<div class="name-box pmaiuscola"><h2 class="pm-titolo">${M.partecipazione.titolo}</h2><p>${md(M.partecipazione.testo)}</p></div>` : ""}
+        <div class="name-box pmaiuscola"><h2 class="pm-titolo">${M.partecipazione.titolo}</h2><p>${md(M.partecipazione.testo)}</p></div>
       </div>
-    </section>
+    </section>` : ""}
 
     <section class="sec s-navy">
       <div class="wrap">
@@ -408,6 +414,7 @@
       <div class="wrap center">
         <p class="h-hero h-cream">${M.chiusura.titolo}</p>
         <p class="h-hero h-plum">${M.chiusura.titolo2}</p>
+        ${M.chiusura.testo ? `<p class="lead chiusura-testo">${md(M.chiusura.testo)}</p>` : ""}
       </div>
     </section>`;
   };
@@ -441,7 +448,7 @@
         <p class="cap-slogan">${md(t.slogan)}</p>
         <div class="prose narrow">${paras(t.testo)}</div>
         ${t.numeri && t.numeri.length ? `<h3 class="cap-sub">${E.numeri}</h3>
-        <div class="stats stats-${Math.min(t.numeri.length, 3)}">${t.numeri.map(stat).join("")}</div>
+        <div class="stats stats-prog stats-${Math.min(t.numeri.length, 3)}">${t.numeri.map(stat).join("")}</div>
         ${t.numeriNota ? `<p class="cap-nota">${md(t.numeriNota)}</p>` : ""}` : ""}
         <h3 class="cap-sub">${E.proposte}</h3>
         <ul class="cap-prop">${t.proposte.map((p) => `<li><p>${md(p.testo)}</p>${p.fonte ? `<small>${md(p.fonte)}</small>` : ""}</li>`).join("")}</ul>
@@ -649,12 +656,12 @@
       </article>`;
     };
     const tappa = (t, k) => {
-      const foto = (t.foto || []).filter((f) => safe(f.src)), MAX = 6;
+      const foto = (t.foto || []).filter((f) => safe(f.src)), MAX = 4;
       const ph = (f, i) => `<button class="ph${i === 0 ? " ph-cover" : ""}" data-g="${k}" data-i="${i}" aria-label="Apri la foto ${i + 1} di ${foto.length}: ${esc(f.alt || t.titolo)}"><img src="${safe(mini(f.src))}" alt="${esc(f.alt)}"${k || i ? ' loading="lazy"' : ""}>${i === MAX - 1 && foto.length > MAX ? `<span class="ph-more">+${foto.length - MAX}</span>` : ""}</button>`;
       return `<li class="ft-tappa c${k % 5}">
         <p class="ft-tappa-data">${dataLunga(t.data)}</p>
         <article class="ft-tappa-card">
-          ${foto.length ? `<div class="ft-tappa-foto">${foto.slice(0, MAX).map(ph).join("")}</div>
+          ${foto.length ? `<div class="ft-tappa-foto" style="--t:${Math.max(1, Math.min(foto.length, MAX) - 1)}">${foto.slice(0, MAX).map(ph).join("")}</div>
           <script type="application/json" class="ft-galleria" data-g="${k}">${JSON.stringify(foto.map((f) => ({ src: f.src, alt: f.alt || "" }))).replace(/</g, "\\u003c")}</script>` : ""}
           <div class="ft-tappa-txt">
             <h3>${esc(t.titolo)}</h3>

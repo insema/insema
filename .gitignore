@@ -6,3 +6,10 @@ node_modules/
 
 materiali-originali/
 backup-contenuti/
+CLAUDE.md
+# pixi (solo in locale, per il server di prova)
+.pixi
+.pixi.nosync/
+pixi.toml
+pixi.lock
+.gitattributes

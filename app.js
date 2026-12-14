@@ -28,7 +28,9 @@
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const two = (k) => String(k + 1).padStart(2, "0");
 
-  const cifra = (v) => { const m = /^([\d.,]+%?)\s*(.*)$/.exec(String(v)); return m ? `<span class="cifra">${m[1]}</span>${m[2] ? ` <span class="unita">${m[2]}</span>` : ""}` : v; };
+  // «3.320 €/mq» → cifra grande + unità piccola; una parola davanti («Quasi 12%») resta piccola come l'unità;
+  // i segni +, −, ~ restano attaccati alla cifra
+  const cifra = (v) => { const m = /^([A-Za-zÀ-ÿ]+\s+)?([+−~-]?[\d.,]+%?)\s*(.*)$/.exec(String(v)); return m ? `${m[1] ? `<span class="pre">${m[1].trim()}</span> ` : ""}<span class="cifra">${m[2]}</span>${m[3] ? ` <span class="unita">${m[3]}</span>` : ""}` : v; };
   const stat = (n) => `<div class="stat"><strong>${cifra(n.valore)}</strong><p>${md(n.testo)}</p>${n.fonte ? `<small>${n.fonte}</small>` : ""}</div>`;
 
 
@@ -475,7 +477,7 @@
         </nav>
       </div>
     </section>
-    ${P.temi.map(capitolo).join(`<div class="cap-sep" aria-hidden="true"><img src="img/logo/pittogramma-blu.svg" alt=""></div>`)}
+    ${P.temi.map(capitolo).join("")}
 
     <section class="sec s-magenta" id="quinto-pilastro">
       <div class="wrap center">

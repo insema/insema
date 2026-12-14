@@ -2,12 +2,38 @@
    inséma · CONTENUTI delle pagine Eventi e Stampa
    ---------------------------------------------------------------------
    Copia dei contenuti inseriti nell'admin (versione di prova su Railway),
-   presa il 10 dicembre 2026 (pomeriggio). Sul sito pubblico (GitHub Pages) non c'è
+   presa il 14 dicembre 2026. Sul sito pubblico (GitHub Pages) non c'è
    l'admin: per aggiornare queste pagine si rifà la copia da
    https://insema-production.up.railway.app/contenuti.js
    ===================================================================== */
 window.CONTENUTI = {
   "timeline": [
+    {
+      "id": "3ntttll0z67x",
+      "data": "2026-12-09",
+      "titolo": "Incontro con lettura bilancio",
+      "luogo": "Rebbio, Como",
+      "racconto": "Mercoledì 9 dicembre una quarantina persone hanno partecipato insieme a noi alla riunione di inséma a Rebbio. Un'esperta di bilancio comunale ci ha aiutato a capire come leggere quello di Como, per rendere il processo di costruzione delle proposte il più accessibile e partecipativo possibile. È bello vedere una comunità che cresce e partecipa!",
+      "credito": "Filippo Taddei",
+      "foto": [
+        {
+          "src": "assets/foto/2026-12-09-bilancio/team-52e27d743ab5.webp",
+          "alt": ""
+        },
+        {
+          "src": "assets/foto/2026-12-09-bilancio/team-f3ade1dc5f06.webp",
+          "alt": ""
+        },
+        {
+          "src": "assets/foto/2026-12-09-bilancio/team-3de17cc9aa7a.webp",
+          "alt": ""
+        },
+        {
+          "src": "assets/foto/2026-12-09-bilancio/team-fc6359031113.webp",
+          "alt": ""
+        }
+      ]
+    },
     {
       "id": "vi2knrralqvk",
       "data": "2026-12-03",
@@ -87,12 +113,12 @@ window.CONTENUTI = {
   ],
   "eventi": [
     {
-      "id": "esempio-ev1",
-      "data": "2026-12-09",
-      "ora": "18:45",
-      "titolo": "Leggiamo insieme il bilancio comunale",
-      "luogo": "Via Ennodio 4, Como",
-      "descrizione": "Un’esperta di bilancio comunale ci aiuterà a capire come poter leggere quello di Como, per rendere il processo di costruzione delle proposte il più accessibile e partecipativo possibile.",
+      "id": "nx4nzqna9ljg",
+      "data": "2026-12-17",
+      "ora": "20:45",
+      "titolo": "Conversazione sul bilancio comunale",
+      "luogo": "Spazio Selva – Via Milano 56",
+      "descrizione": "Ciao a tutte e tutti!\n\nVi invitiamo ad un nuovo appuntamento di inséma:\n\nGiovedì 17 Dicembre, ore 20:45\nSpazio Selva – Via Milano 56, Como\n\nIn dialogo con un'esperta di bilancio comunale capiremo come leggerlo, per rendere il processo di costruzione delle idee il più accessibile e partecipativo possibile.\n\nL’incontro sarà dedicato in particolar modo agli abitanti di Como Borghi, con l’obiettivo di raccogliere le esigenze del quartiere e le proposte per il suo futuro.\n\nVi aspettiamo!",
       "link": "",
       "immagine": ""
     }
@@ -145,7 +171,7 @@ window.CONTENUTI = {
         "riga": "Il primo articolo in assoluto: un progetto partito dai social per arrivare in consiglio comunale."
       },
       {
-        "id": "7abc6f96f8a7",
+        "id": "624504305ecf",
         "data": "2026-12-04",
         "testata": "Comonews",
         "titolo": "inséma si presenta ai comaschi. Cecconi: «Crescere senza lasciare indietro nessuno»",
@@ -154,7 +180,7 @@ window.CONTENUTI = {
         "riga": "La presentazione allo Spazio Aru: Alessandro e Ilaria raccontano da dove nasce il progetto."
       },
       {
-        "id": "43c0d029e158",
+        "id": "79fed5180ccc",
         "data": "2026-12-04",
         "testata": "ComoZero",
         "titolo": "Como e le elezioni del 2027, debutta la lista civica «Inséma»: «Vivere in città deve tornare una possibilità, non un lusso»",
@@ -163,7 +189,7 @@ window.CONTENUTI = {
         "riga": "La casa al centro: abitare a Como deve tornare alla portata di tutt*."
       },
       {
-        "id": "bcc616e5ad9e",
+        "id": "efc83b705661",
         "data": "2026-12-04",
         "testata": "CiaoComo",
         "titolo": "Elezioni Comunali 2027, nasce la lista civica Inséma: Alessandro Cecconi candidato sindaco di Como",
@@ -172,7 +198,7 @@ window.CONTENUTI = {
         "riga": "Chi è Alessandro, da Cantù alle università svizzere, e le priorità della lista."
       },
       {
-        "id": "b6e0e59b9a8a",
+        "id": "22d25e2af3ad",
         "data": "2026-12-02",
         "testata": "Comonews",
         "titolo": "Alessandro Cecconi candidato sindaco di Como per inséma, una nuova lista civica",
@@ -181,7 +207,7 @@ window.CONTENUTI = {
         "riga": "L'annuncio della candidatura e del metodo, in attesa della presentazione."
       },
       {
-        "id": "7016d8c9d799",
+        "id": "7e37e899c161",
         "data": "2026-12-01",
         "testata": "ComoZero",
         "titolo": "Como, ecco un nuovo candidato sindaco: è Alessandro Cecconi della lista «Insèma»",
@@ -190,7 +216,7 @@ window.CONTENUTI = {
         "riga": "Il primo ritratto: il nome, lo slogan e le persone del gruppo."
       },
       {
-        "id": "6847517452af",
+        "id": "1dafdf1f5235",
         "data": "2026-12-01",
         "testata": "La Provincia",
         "titolo": "Un altro candidato sindaco a Como: è Cecconi con «Inséma». «Ci ispiriamo a Mamdani»",
@@ -199,7 +225,7 @@ window.CONTENUTI = {
         "riga": "I nostri temi: giovani che se ne vanno, casa, turismo, e una campagna fatta di volontari."
       },
       {
-        "id": "7b8d871f8441",
+        "id": "9c384a001d02",
         "data": "2026-12-01",
         "testata": "Espansione TV",
         "titolo": "Elezioni Como 2027, spuntano due nuovi nomi: Alessandro Cecconi con «Inséma» e Adam Clark dalla California",
@@ -208,7 +234,7 @@ window.CONTENUTI = {
         "riga": "La notizia della candidatura, tra i nuovi nomi della corsa a sindaco."
       },
       {
-        "id": "268e6f1ac4d5",
+        "id": "8e53c6131693",
         "data": "2026-12-01",
         "testata": "QuiComo",
         "titolo": "Elezioni Como 2027, nasce la lista civica Inséma: sostiene Alessandro Cecconi come candidato sindaco",
@@ -237,12 +263,12 @@ window.CONTENUTI = {
         "link": "img/logo/logo-magenta.svg"
       },
       {
-        "id": "b10230317814",
+        "id": "af85d59e0dbe",
         "titolo": "Ritratti di Alessandro Cecconi (3 foto, JPG)",
         "link": "assets/stampa/insema-ritratti-alessandro-cecconi.zip"
       },
       {
-        "id": "92ae58059a77",
+        "id": "821f1a95aa84",
         "titolo": "Foto della presentazione del 4 dicembre (6 foto, JPG)",
         "link": "assets/stampa/insema-presentazione-4-dicembre.zip"
       }

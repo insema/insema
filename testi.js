@@ -115,7 +115,7 @@ window.TESTI = {
     obiettivo: 100,
 
     // >>> AGGIORNATE QUESTO NUMERO A MANO ogni volta che entra qualcuno <<<
-    attuali: 17,
+    attuali: 24,
 
     scadenza: "2026-12-31",          // formato anno-mese-giorno
     scadenzaTesto: "entro il 31 dicembre",
@@ -187,7 +187,7 @@ window.TESTI = {
     obiettivo: 1000,
 
     // >>> AGGIORNATE QUESTO NUMERO A MANO <<<
-    attuali: 55,
+    attuali: 73,
 
     sopratitolo: "Tappa 2 del piano",
     titolo: "1.000 esploratori",

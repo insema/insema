@@ -824,3 +824,6 @@ noscript { display: block; padding: 40px; text-align: center; }
 body:has(.lightbox[open]) { overflow: hidden; }
 /* slogan su due righe: «Una Como che cresce» / «*senza lasciare indietro nessuno» */
 .slogan-2 { display: block; font-size: .5em; line-height: 1.1; color: var(--magenta); margin-top: .35em; }
+
+/* Eventi: la descrizione scritta nell'admin mantiene gli a capo */
+.evento-txt p { white-space: pre-line; }

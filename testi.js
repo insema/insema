@@ -843,7 +843,7 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
 
     modulo: {
       titolo: "Diventa uno dei 100",
-      sottotitolo: "Ci vogliono due minuti. Entro 48 ore ti scriviamo su WhatsApp per conoscerci.",
+      sottotitolo: "Ci vogliono due minuti. Poi ti scriviamo su WhatsApp per conoscerci.",
       nome: "Nome e cognome *",
       email: "Email",
       telefono: "Telefono / WhatsApp *",
@@ -890,7 +890,7 @@ La maggioranza della città non sceglie nessuno. È lì che possiamo fare la dif
       privacyForm: "Ho almeno 18 anni, ho letto l'informativa privacy (insemacomo.it/privacy.html) e acconsento esplicitamente al trattamento dei miei dati, compresi quelli che rivelano il mio interesse per un movimento politico, per essere ricontattat* da inséma.",
       bottone: "Invia",
       invio: "Invio in corso…",
-      grazie: "Ci sei! Entro 48 ore ti scriviamo su WhatsApp. Benvenuto/a in inséma. ✦",
+      grazie: "Ci sei! Presto ti scriviamo su WhatsApp. Benvenuto/a in inséma. ✦",
       linkGoogle: "Problemi con il modulo? [Compilalo su Google Form](https://docs.google.com/forms/d/e/1FAIpQLSd6VHLFVD1uKX4RG5EZM5__KqEbWXgp0ICdydTYcFML3_R7hA/viewform)",
       grazieMail: "Si sta aprendo la tua app di posta con il messaggio già scritto: premi «Invia» e ci siamo.",
       errore: "Qualcosa non ha funzionato. Scrivici a",

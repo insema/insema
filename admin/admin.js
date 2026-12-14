@@ -10,6 +10,10 @@
   const brand = (s) => esc(s).replace(/inséma/gi, '<span class="nome">inséma</span>');
 
   let data = null, tab = "timeline", dirty = false, saving = false;
+  // tasto «Pubblica su insemacomo.it»: stato dal server
+  let pub = { configurato: false, quando: null, daPubblicare: false }, pubblicando = false;
+  const quandoIt = (iso) => new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  async function statoPub() { try { pub = await api("/api/pubblica"); } catch (_) {} }
 
   async function api(path, opts = {}) {
     const r = await fetch(path, { credentials: "same-origin", headers: { "Content-Type": "application/json" }, ...opts });
@@ -40,15 +44,26 @@
   }
 
   async function load() {
-    try { data = await api("/api/contenuti"); dirty = false; render(); }
+    try { data = await api("/api/contenuti"); dirty = false; await statoPub(); render(); }
     catch (e) { if (e.message !== "auth") login(e.message); }
   }
 
   async function save() {
     if (saving) return; saving = true; render();
-    try { data = await api("/api/contenuti", { method: "PUT", body: JSON.stringify(data) }); dirty = false; toast("Salvato ✓"); }
+    try { data = await api("/api/contenuti", { method: "PUT", body: JSON.stringify(data) }); dirty = false; await statoPub(); toast(pub.configurato ? "Salvato ✓ Ora puoi pubblicarlo su insemacomo.it" : "Salvato ✓"); }
     catch (e) { if (e.message !== "auth") toast(e.message, true); }
     saving = false; render();
+  }
+
+  async function pubblica() {
+    if (dirty) { toast("Prima salva le modifiche.", true); return; }
+    if (!confirm("Pubblico su insemacomo.it i contenuti salvati? Saranno visibili a tutti entro pochi minuti.")) return;
+    pubblicando = true; render();
+    try {
+      const r = await api("/api/pubblica", { method: "POST" });
+      pub = r; toast(r.cambiato ? "Pubblicato ✓ Su insemacomo.it entro pochi minuti" : "Era già tutto pubblicato ✓");
+    } catch (e) { if (e.message !== "auth") toast(e.message, true); }
+    pubblicando = false; render();
   }
 
   /* ---------- foto: ridimensiona nel browser (max 1600 px, toglie i dati GPS) ---------- */
@@ -209,6 +224,10 @@
         <span class="spacer"></span>
         <span class="stato${dirty ? " sporco" : ""}">${saving ? "Salvo…" : dirty ? "Modifiche non salvate" : "Tutto salvato"}</span>
         <button class="btn" data-save ${!dirty || saving ? "disabled" : ""}>Salva</button>
+        <span class="pub-box">
+          <button class="btn btn-pub" data-pub ${!pub.configurato || dirty || saving || pubblicando ? "disabled" : ""} title="${!pub.configurato ? "Manca la chiave GitHub nelle variabili di Railway" : dirty ? "Prima salva le modifiche" : "Manda i contenuti salvati sul sito pubblico"}">${pubblicando ? "Pubblico…" : "Pubblica su insemacomo.it"}</button>
+          <small class="pub-stato${pub.daPubblicare ? " da" : ""}">${!pub.configurato ? "Pubblicazione non ancora attiva" : pub.daPubblicare ? "Ci sono modifiche non ancora pubblicate" : pub.quando ? `Online dal ${esc(quandoIt(pub.quando))}` : ""}</small>
+        </span>
         <a class="btn btn-ghost btn-small" href="/${tab === "stampa" ? "stampa" : "foto"}.html" target="_blank" rel="noopener">Vedi la pagina ↗</a>
         <button class="btn btn-ghost btn-small" data-logout>Esci</button>
       </header>
@@ -240,6 +259,7 @@
     const d = b.dataset;
     if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); }
     else if (d.save != null) save();
+    else if (d.pub != null) pubblica();
     else if (d.logout != null) {
       if (dirty && !confirm("Ci sono modifiche non salvate. Uscire lo stesso?")) return;
       api("/api/logout", { method: "POST" }).finally(() => login());

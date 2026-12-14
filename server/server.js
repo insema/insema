@@ -13,6 +13,11 @@
      ADMIN_PASSWORD  password dell'admin (obbligatoria per usare /admin)
      SESSION_SECRET  stringa lunga e casuale per firmare l'accesso
      DATA_DIR        cartella dei dati: su Railway il Volume, es. /data
+     GITHUB_TOKEN    chiave GitHub (fine-grained, solo il repository del sito,
+                     permesso «Contents: read and write») per il tasto
+                     «Pubblica su insemacomo.it» dell'admin
+     GITHUB_REPO     facoltativo, predefinito insema/insema
+     GITHUB_BRANCH   facoltativo, predefinito main
      PORT            la imposta Railway da sola
    ===================================================================== */
 "use strict";
@@ -230,6 +235,81 @@ async function saveContent(c) {
   await Promise.all(old.map((f) => fsp.unlink(path.join(BACKUPS, f)).catch(() => {})));
 }
 
+/* ---------- tasto «Pubblica su insemacomo.it» ----------
+   Il sito pubblico è su GitHub Pages e non ha l'admin: questo manda su
+   GitHub (ramo main) contenuti.js e le foto caricate che servono, in un
+   solo commit. Tocca solo contenuti.js e assets/uploads/. */
+const GH_TOKEN = process.env.GITHUB_TOKEN || "";
+const GH_REPO = process.env.GITHUB_REPO || "insema/insema";
+const GH_BRANCH = process.env.GITHUB_BRANCH || "main";
+const PUB_FILE = path.join(DATA_DIR, "pubblicazione.json");
+const hash = (s) => crypto.createHash("sha256").update(s).digest("hex");
+// i contenuti come li vede il sito pubblico: /uploads/x.jpg → assets/uploads/x.jpg
+function perIlSito(c) {
+  const nomi = new Set();
+  const txt = JSON.stringify(publicView(c)).replace(/"\/uploads\/([\w-]+\.(?:jpg|png|webp))"/g, (_, n) => { nomi.add(n); return `"assets/uploads/${n}"`; });
+  return { v: JSON.parse(txt), nomi: [...nomi], firma: hash(txt) };
+}
+async function statoPubblicazione() {
+  let ultima = null; try { ultima = JSON.parse(await fsp.readFile(PUB_FILE, "utf8")); } catch {}
+  const c = await loadContent();
+  const firma = c ? perIlSito(c).firma : "";
+  return { configurato: !!GH_TOKEN, quando: ultima ? ultima.quando : null, daPubblicare: !!c && (!ultima || ultima.firma !== firma) };
+}
+async function gh(method, url, body) {
+  const r = await fetch(`${process.env.GITHUB_API || "https://api.github.com"}/repos/${GH_REPO}${url}`, {
+    method, body: body ? JSON.stringify(body) : undefined,
+    headers: { Authorization: `Bearer ${GH_TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "insema-admin", ...(body ? { "Content-Type": "application/json" } : {}) },
+  });
+  if (r.status === 404 && method === "GET") return null;
+  const out = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    console.error(`[pubblica] GitHub ${method} ${url}: ${r.status} ${out.message || ""}`);
+    throw new Error(r.status === 401 || r.status === 403 ? "La chiave GitHub non è valida o non ha i permessi giusti." : `GitHub ha risposto con un errore (${r.status}).`);
+  }
+  return out;
+}
+let pubInCorso = false;
+async function pubblica() {
+  if (!GH_TOKEN) throw new Error("Manca la chiave GitHub (GITHUB_TOKEN) nelle variabili di Railway.");
+  if (pubInCorso) throw new Error("Sto già pubblicando: aspetta qualche secondo.");
+  pubInCorso = true;
+  try {
+    const c = await loadContent();
+    if (!c) throw new Error("Non ci sono contenuti da pubblicare.");
+    const { v, nomi, firma } = perIlSito(c);
+    const testo = `/* =====================================================================
+   inséma · CONTENUTI delle pagine Eventi e Stampa
+   ---------------------------------------------------------------------
+   Scritto dal tasto «Pubblica su insemacomo.it» dell'admin il ${new Date().toLocaleString("it-IT", { timeZone: "Europe/Rome" })}.
+   Non modificatelo a mano: si cambia dall'admin e si ripubblica.
+   ===================================================================== */
+window.CONTENUTI = ${JSON.stringify(v, null, 2).replace(/</g, "\\u003c")};
+`;
+    const ref = await gh("GET", `/git/ref/heads/${GH_BRANCH}`);
+    const base = await gh("GET", `/git/commits/${ref.object.sha}`);
+    const giaSu = new Set(((await gh("GET", `/contents/assets/uploads?ref=${GH_BRANCH}`)) || []).map((f) => f.name));
+    const ora = await gh("GET", `/contents/contenuti.js?ref=${GH_BRANCH}`);
+    const nuove = nomi.filter((n) => !giaSu.has(n));
+    const uguale = ora && Buffer.from(ora.content, "base64").toString("utf8").replace(/^[\s\S]*?window\.CONTENUTI/, "") === testo.replace(/^[\s\S]*?window\.CONTENUTI/, "");
+    if (!uguale || nuove.length) {
+      const tree = [{ path: "contenuti.js", mode: "100644", type: "blob", content: testo }];
+      for (const n of nuove) {
+        const buf = await fsp.readFile(path.join(UPLOADS, n)).catch(() => { throw new Error(`Manca la foto ${n} sul server.`); });
+        const blob = await gh("POST", "/git/blobs", { content: buf.toString("base64"), encoding: "base64" });
+        tree.push({ path: `assets/uploads/${n}`, mode: "100644", type: "blob", sha: blob.sha });
+      }
+      const t = await gh("POST", "/git/trees", { base_tree: base.tree.sha, tree });
+      const commit = await gh("POST", "/git/commits", { message: `Eventi e Stampa: contenuti pubblicati dall'admin${nuove.length ? ` (${nuove.length} ${nuove.length === 1 ? "foto nuova" : "foto nuove"})` : ""}`, tree: t.sha, parents: [ref.object.sha] });
+      await gh("PATCH", `/git/refs/heads/${GH_BRANCH}`, { sha: commit.sha });
+      console.log(`[pubblica] commit ${commit.sha.slice(0, 7)}, ${nuove.length} foto nuove`);
+    }
+    const quando = new Date().toISOString();
+    await fsp.writeFile(PUB_FILE, JSON.stringify({ quando, firma }));
+    return { quando, cambiato: !uguale || nuove.length > 0 };
+  } finally { pubInCorso = false; }
+}
+
 /* ---------- foto caricate ---------- */
 const IMG = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp" };
 const MAGIC = { ".jpg": [0xff, 0xd8, 0xff], ".png": [0x89, 0x50, 0x4e, 0x47], ".webp": [0x52, 0x49, 0x46, 0x46] };
@@ -304,6 +384,11 @@ const server = http.createServer(async (req, res) => {
         const c = clean(JSON.parse(await readBody(req, MAX_JSON)));
         await saveContent(c);
         return json(res, 200, c);
+      }
+      if (p === "/api/pubblica" && req.method === "GET") return json(res, 200, await statoPubblicazione());
+      if (p === "/api/pubblica" && req.method === "POST") {
+        try { return json(res, 200, { ...(await pubblica()), ...(await statoPubblicazione()) }); }
+        catch (e) { return json(res, 502, { errore: e.message }); }
       }
       if (p === "/api/foto" && req.method === "POST") {
         if (!isJson(req)) return json(res, 415, { errore: "Formato non valido." });

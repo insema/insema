@@ -84,3 +84,9 @@ textarea { min-height: 76px; resize: vertical; }
   .grid { grid-template-columns: 1fr 1fr; }
   .f, .f.w3, .f.w4, .f.w1 { grid-column: 1 / -1; }
 }
+
+/* tasto «Pubblica su insemacomo.it» */
+.pub-box { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.btn-pub { background: var(--yellow); color: var(--plum); }
+.pub-stato { font-size: .75rem; opacity: .85; }
+.pub-stato.da { color: var(--yellow); font-weight: 700; opacity: 1; }

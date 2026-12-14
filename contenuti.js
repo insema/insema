@@ -86,15 +86,15 @@ window.CONTENUTI = {
         },
         {
           "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4876.webp",
-          "alt": "Alessandro risponde a una giornalista"
+          "alt": ""
         },
         {
           "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4928.webp",
-          "alt": "Alessandro, inginocchiato, chiacchiera con il pubblico"
+          "alt": ""
         },
         {
           "src": "assets/foto/2026-12-04-conferenza-stampa/fil_4847.webp",
-          "alt": "Una Vespa arancione indica l'ingresso di spazio ARU"
+          "alt": ""
         },
         {
           "src": "assets/foto/2026-12-04-conferenza-stampa/fil_5104.webp",

@@ -243,7 +243,7 @@
           <div class="ctas">${btn(FO.bottone)}${btn(FO.bottone2, "btn-ghost")}</div>
         </div>
         <div class="hero-side">
-          <img class="hero-illo" src="img/ill/citta-vino.webp" alt="Persone che salgono insieme una scalinata sul lago di Como">
+          <img class="hero-illo" src="img/ill/citta-vino.webp" alt="">
           ${counter()}
         </div>
       </div>
@@ -327,7 +327,7 @@
             <p class="h-hero pink">${C.hero.titolo2}</p>
             <div class="ctas">${btn(C.hero.bottone)}</div>
           </div>
-          <img class="hero-illo" src="img/ill/persone-blu.webp" alt="Persone che guardano insieme la mappa di Como">
+          <img class="hero-illo" src="img/ill/persone-blu.webp" alt="">
         </div>
       </div>
     </section>
@@ -350,7 +350,7 @@
     <section class="sec s-paper">
       <div class="wrap two-col">
         <div class="prose"><h2 class="h2">${C.storia.titolo}</h2>${paras(C.storia.testo)}
-          <img class="storia-illo illo-deco" src="img/ill/merca-blu.webp" alt="Una ragazza al mercato con un microfono parla con un'ambulante dietro al banco della frutta" loading="lazy"></div>
+          <img class="storia-illo illo-deco" src="img/ill/merca-blu.webp" alt="" loading="lazy"></div>
         <div class="name-box"><h2 class="h3">${C.nome.titolo}</h2><p>${md(C.nome.testo)}</p></div>
       </div>
     </section>
@@ -389,7 +389,7 @@
     ${M.cresce ? `<section class="sec s-blush">
       <div class="wrap two-col">
         <div><h2 class="h2">${M.cresce.titolo}</h2>
-          <img class="cresce-illo" src="img/ill/cittaq-vino.webp" alt="Persone di tutte le età salgono insieme una scalinata sul lago, con la scritta «Una città che cresce senza lasciare indietro nessuno»" loading="lazy"></div>
+          <img class="cresce-illo" src="img/ill/cittaq-vino.webp" alt="" loading="lazy"></div>
         <div class="prose">${paras(M.cresce.testo)}</div>
       </div>
     </section>` : ""}
@@ -463,7 +463,7 @@
             <p class="kicker kicker-navy">${P.hero.sopratitolo}</p>
             <h1 class="h-hero h-navy">${P.hero.titolo}</h1>
           </div>
-          <img class="prog-illo illo-deco" src="img/ill/citta-vino.webp" alt="Persone che salgono insieme una scalinata sul lago di Como, aiutandosi a vicenda">
+          <img class="prog-illo illo-deco" src="img/ill/citta-vino.webp" alt="">
         </div>
         <div class="prose narrow prog-intro">${paras(P.hero.testo)}</div>
         <nav aria-label="${E.indice}">
@@ -536,7 +536,7 @@
           <p class="lead">${md(P.hero.testo)}</p>
           <div class="ctas">${btn(P.hero.bottone)}${btn(P.hero.bottone2, "btn-ghost")}</div>
         </div>
-        <img class="hero-illo piano-illo" src="img/ill/luna-vino.webp?v=202611231934" alt="La luna con la bandiera di inséma sopra Brunate, la funicolare e il lago di Como">
+        <img class="hero-illo piano-illo" src="img/ill/luna-vino.webp?v=202611231934" alt="">
       </div>
     </section>
 
@@ -610,7 +610,7 @@
         </div>
       </div>
       <div class="wrap center-row ctas wa-row">
-        <img class="wa-illo illo-deco" src="img/ill/tuchetin-blu.webp" alt="Una mano tiene un telefono con la scritta «tüchetin» e i fumetti dei messaggi" loading="lazy">
+        <img class="wa-illo illo-deco" src="img/ill/tuchetin-blu.webp" alt="" loading="lazy">
         <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(M.condividi + shareUrl() + "piano.html")}">${M.bottoneCondividi}</a>
       </div>
     </section>
@@ -726,7 +726,7 @@
           <h1 class="h-hero h-navy">${X.hero.titolo}</h1>
           <p class="lead">${md(X.hero.testo)}</p>
         </div>
-        <img class="hero-illo illo-deco" src="img/ill/media-blu.webp" alt="Mani che tengono un microfono, un giornale e un telefono">
+        <img class="hero-illo illo-deco" src="img/ill/media-blu.webp" alt="">
       </div>
     </section>
     <section class="sec s-paper">
@@ -808,7 +808,7 @@
             <p class="lead">${md(A.hero.testo)}</p>
             ${counter("counter-dark")}
           </div>
-          <img class="hero-illo" src="img/ill/mani-perla.webp" alt="Tante mani una sull'altra">
+          <img class="hero-illo" src="img/ill/mani-perla.webp" alt="">
         </div>
       </div>
     </section>

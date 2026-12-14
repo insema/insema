@@ -325,7 +325,7 @@ window.TESTI = {
             // es. "img/persone/alessandro-cecconi-candidato-sindaco-como.jpg"
             // TODO Isacco: ritratto scelto in prova (fil_4649); alternative: fil_4645, fil_4608
             foto: "assets/foto/alessandro-cecconi-candidato-sindaco-como.webp",
-            fotoAlt: "Alessandro Cecconi, candidato sindaco di inséma a Como, a braccia conserte sul lungolago",
+            fotoAlt: "Alessandro Cecconi",
             testo: `Ciao, sono Alessandro Cecconi. Sono nato a Cantù nel 1994, ho passato infanzia e adolescenza tra Como e la sua provincia. La domenica andavamo spesso a passeggiare per la città murata, quando non restavo a casa a fare le torte con mia nonna Velia. Il liceo ho voluto farlo in città: ricordo ancora il primo giorno, le ore di ginnastica alla palestra Negretti, le assemblee d'istituto al Cinema Gloria, i viaggi in autobus.
 
 Poi, come tante ragazze e tanti ragazzi, me ne sono andato. E, come succede a qualcuno, sono anche tornato. Quasi per caso, a dire il vero.

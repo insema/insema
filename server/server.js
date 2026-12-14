@@ -216,6 +216,7 @@ async function importa() {
       if (x) { if (m.link) x.link = m.link; if (m.titolo) x.titolo = m.titolo; }
       else c.stampa.comunicati.push({ id: crypto.randomBytes(6).toString("hex"), data: m.data, titolo: m.titolo, link: m.link || "", pubblicato: m.pubblica !== false });
     }
+    for (const t of imp.togliAlt || []) for (const m of c.timeline) for (const f of m.foto || []) if (f.alt === t) f.alt = "";
     for (const k of imp.kit || []) {
       if (!c.stampa.kit.some((y) => y.link === k.link)) c.stampa.kit.push({ id: crypto.randomBytes(6).toString("hex"), titolo: k.titolo, link: k.link });
     }

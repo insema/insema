@@ -126,6 +126,15 @@ window.CONTENUTI = {
   "stampa": {
     "articoli": [
       {
+        "id": "e9162677f0ec",
+        "data": "2026-12-14",
+        "testata": "ComoZero",
+        "titolo": "Elezioni a Como, Alessandro (l'altro) è l'underdog? «Vogliamo vincere da soli. Rapinese? Opposizione permanente». Poi dardi a destra e sinistra",
+        "link": "https://comozero.it/politica/elezioni-a-como-alessandro-laltro-e-lunderdog-vogliamo-vincere-da-soli-rapinese-opposizione-permanente-poi-dardi-a-destra-e-sinistra/",
+        "tipo": "articolo",
+        "riga": ""
+      },
+      {
         "id": "ux1e2hrsnvan",
         "data": "2026-12-04",
         "testata": "La Provincia di Como",

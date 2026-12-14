@@ -44,23 +44,23 @@ window.CONTENUTI = {
       "foto": [
         {
           "src": "assets/foto/2026-12-03-chioschetto/fil_4720.webp",
-          "alt": "Tante persone davanti al chioschetto illuminato dalle luci di Natale, la sera del 3 dicembre"
+          "alt": ""
         },
         {
           "src": "assets/foto/2026-12-03-chioschetto/fil_4757.webp",
-          "alt": "Un volantino rosa di inséma su un tavolino con la tovaglia a quadri"
+          "alt": ""
         },
         {
           "src": "assets/foto/2026-12-03-chioschetto/fil_4770.webp",
-          "alt": "Un gruppo di persone chiacchiera sotto le lucine colorate del chioschetto"
+          "alt": ""
         },
         {
           "src": "assets/foto/2026-12-03-chioschetto/fil_4773.webp",
-          "alt": "Persone in cerchio che parlano davanti al bancone del chioschetto"
+          "alt": ""
         },
         {
           "src": "assets/foto/2026-12-03-chioschetto/fil_4802.webp",
-          "alt": "Una mano tiene il volantino di inséma, accanto a un bicchiere di vino"
+          "alt": ""
         }
       ]
     },
@@ -74,7 +74,7 @@ window.CONTENUTI = {
       "foto": [
         {
           "src": "assets/foto/2026-12-04-conferenza-stampa/fil_5114.webp",
-          "alt": "Alessandro Cecconi parla seduto davanti al pubblico allo Spazio Aru, con le mani aperte"
+          "alt": ""
         },
         {
           "src": "assets/foto/2026-12-04-conferenza-stampa/team-f87583323c0b.webp",
@@ -98,7 +98,7 @@ window.CONTENUTI = {
         },
         {
           "src": "assets/foto/2026-12-04-conferenza-stampa/fil_5104.webp",
-          "alt": "Il pubblico di spalle ascolta Alessandro durante la presentazione"
+          "alt": ""
         },
         {
           "src": "assets/foto/2026-12-04-conferenza-stampa/team-250603abee7c.webp",

@@ -3,6 +3,10 @@ GRAFICHE & LOGO/
 CONTESTO-INSEMA.md
 data/
 node_modules/
+pixi*
+CLAUDE.md
+.pixi
+*.nosync
 
 materiali-originali/
 backup-contenuti/

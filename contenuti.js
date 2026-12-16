@@ -1,10 +1,8 @@
 /* =====================================================================
    inséma · CONTENUTI delle pagine Eventi e Stampa
    ---------------------------------------------------------------------
-   Copia dei contenuti inseriti nell'admin (versione di prova su Railway),
-   presa il 14 dicembre 2026. Sul sito pubblico (GitHub Pages) non c'è
-   l'admin: per aggiornare queste pagine si rifà la copia da
-   https://insema-production.up.railway.app/contenuti.js
+   Scritto dal tasto «Pubblica su insemacomo.it» dell'admin il 16/12/2026, 22:06:02.
+   Non modificatelo a mano: si cambia dall'admin e si ripubblica.
    ===================================================================== */
 window.CONTENUTI = {
   "timeline": [
@@ -17,19 +15,19 @@ window.CONTENUTI = {
       "credito": "Filippo Taddei",
       "foto": [
         {
-          "src": "assets/foto/2026-12-09-bilancio/team-52e27d743ab5.webp",
+          "src": "assets/uploads/2026-12-11-52e27d743ab5.jpg",
           "alt": ""
         },
         {
-          "src": "assets/foto/2026-12-09-bilancio/team-f3ade1dc5f06.webp",
+          "src": "assets/uploads/2026-12-11-f3ade1dc5f06.jpg",
           "alt": ""
         },
         {
-          "src": "assets/foto/2026-12-09-bilancio/team-3de17cc9aa7a.webp",
+          "src": "assets/uploads/2026-12-11-3de17cc9aa7a.jpg",
           "alt": ""
         },
         {
-          "src": "assets/foto/2026-12-09-bilancio/team-fc6359031113.webp",
+          "src": "assets/uploads/2026-12-11-fc6359031113.jpg",
           "alt": ""
         }
       ]
@@ -73,12 +71,12 @@ window.CONTENUTI = {
       "credito": "Filippo Taddei",
       "foto": [
         {
-          "src": "assets/foto/2026-12-04-conferenza-stampa/fil_5114.webp",
-          "alt": ""
-        },
-        {
           "src": "assets/foto/2026-12-04-conferenza-stampa/team-f87583323c0b.webp",
           "alt": "Il comunicato stampa ufficiale"
+        },
+        {
+          "src": "assets/foto/2026-12-04-conferenza-stampa/fil_5114.webp",
+          "alt": ""
         },
         {
           "src": "assets/foto/2026-12-04-conferenza-stampa/team-a82678fd6c35.webp",
@@ -125,15 +123,6 @@ window.CONTENUTI = {
   ],
   "stampa": {
     "articoli": [
-      {
-        "id": "e9162677f0ec",
-        "data": "2026-12-14",
-        "testata": "ComoZero",
-        "titolo": "Elezioni a Como, Alessandro (l'altro) è l'underdog? «Vogliamo vincere da soli. Rapinese? Opposizione permanente». Poi dardi a destra e sinistra",
-        "link": "https://comozero.it/politica/elezioni-a-como-alessandro-laltro-e-lunderdog-vogliamo-vincere-da-soli-rapinese-opposizione-permanente-poi-dardi-a-destra-e-sinistra/",
-        "tipo": "articolo",
-        "riga": ""
-      },
       {
         "id": "ux1e2hrsnvan",
         "data": "2026-12-04",
@@ -250,6 +239,15 @@ window.CONTENUTI = {
         "link": "https://www.quicomo.it/attualita/elezioni-como-2027-lista-civica-insema-alessandro-cecconi-candidato-sindaco.html",
         "tipo": "articolo",
         "riga": "L'annuncio della presentazione e di un programma da scrivere con i cittadini."
+      },
+      {
+        "id": "29ec430f717c",
+        "data": "2026-12-14",
+        "testata": "ComoZero",
+        "titolo": "Elezioni a Como, Alessandro (l'altro) è l'underdog? «Vogliamo vincere da soli. Rapinese? Opposizione permanente». Poi dardi a destra e sinistra",
+        "link": "https://comozero.it/politica/elezioni-a-como-alessandro-laltro-e-lunderdog-vogliamo-vincere-da-soli-rapinese-opposizione-permanente-poi-dardi-a-destra-e-sinistra/",
+        "tipo": "articolo",
+        "riga": ""
       }
     ],
     "comunicati": [

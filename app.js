@@ -106,10 +106,10 @@
     const n = Math.min(FO.attuali, FO.obiettivo);
     const filled = shuffle(named.slice(0, n));
     while (filled.length < n) filled.push("");
-    let html = filled.map((nm, k) => `<span class="dot on c${k % 5}" title="${nm}">${nm ? initials(nm) : "✓"}</span>`).join("");
+    let html = filled.map((nm, k) => `<span class="dot on c${k % 5}" title="${nm}"><span>${nm ? initials(nm) : "✓"}</span></span>`).join("");
     for (let k = n; k < FO.obiettivo; k++) {
       html += k === n
-        ? `<a class="dot you" href="aiutaci.html#modulo" title="${FO.postoLibero}">tu</a>`
+        ? `<a class="dot you" href="aiutaci.html#modulo" title="${FO.postoLibero}"><span>tu</span></a>`
         : `<span class="dot"></span>`;
     }
     return `<div class="wall" aria-label="${FO.attuali} ${FO.contatore} ${FO.obiettivo}">${html}</div>`;

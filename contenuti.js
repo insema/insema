@@ -1,13 +1,13 @@
 /* =====================================================================
    inséma · CONTENUTI delle pagine Eventi e Stampa
    ---------------------------------------------------------------------
-   Scritto dal tasto «Pubblica su insemacomo.it» dell'admin il 19/12/2026, 11:55:58.
+   Scritto dal tasto «Pubblica su insemacomo.it» dell'admin il 19/12/2026, 11:57:25.
    Non modificatelo a mano: si cambia dall'admin e si ripubblica.
    ===================================================================== */
 window.CONTENUTI = {
   "timeline": [
     {
-      "id": "u3aeh20ykndd",
+      "id": "21gpzbgwxzs6",
       "data": "2026-12-17",
       "titolo": "Conversazione sul bilancio comunale #2",
       "luogo": "Spazio Selva – Via Milano 56",
@@ -15,11 +15,11 @@ window.CONTENUTI = {
       "credito": "inséma",
       "foto": [
         {
-          "src": "assets/uploads/2026-12-19-2a81c8dc865b.jpg",
+          "src": "assets/uploads/2026-12-19-c1a57da366de.jpg",
           "alt": ""
         },
         {
-          "src": "assets/uploads/2026-12-19-5760f3c38a9e.jpg",
+          "src": "assets/uploads/2026-12-19-5dcf4aa3b9b0.jpg",
           "alt": ""
         }
       ]

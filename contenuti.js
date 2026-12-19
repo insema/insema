@@ -1,7 +1,7 @@
 /* =====================================================================
    inséma · CONTENUTI delle pagine Eventi e Stampa
    ---------------------------------------------------------------------
-   Scritto dal tasto «Pubblica su insemacomo.it» dell'admin il 19/12/2026, 12:01:32.
+   Scritto dal tasto «Pubblica su insemacomo.it» dell'admin il 19/12/2026, 12:03:22.
    Non modificatelo a mano: si cambia dall'admin e si ripubblica.
    ===================================================================== */
 window.CONTENUTI = {
@@ -118,7 +118,7 @@ window.CONTENUTI = {
       "luogo": "Il Chioschetto Torre Gattoni,  Viale Cattaneo Angolo, V. Alessandro Volta, 22100 Como CO",
       "descrizione": "Lunedì 21 dicembre, dalle 19, vi aspettiamo al Chioschetto di Torre Gattoni per brindare insieme con un bicchiere di vin brulè caldo.\n\nDue mesi fa siamo partiti con un'idea semplice: costruire il futuro di Como con chi la vive ogni giorno. Da allora abbiamo incontrato tante e tanti di voi, al mercato, nei quartieri, nei nostri primi eventi e riunioni. Ora vogliamo ritrovarci senza agenda e senza microfoni, solo per conoscerci meglio e scambiarci gli auguri.\n\nPassate anche solo per un saluto e portate chi volete.",
       "link": "",
-      "immagine": "assets/uploads/2026-12-19-4cef190ea976.jpg"
+      "immagine": ""
     }
   ],
   "stampa": {

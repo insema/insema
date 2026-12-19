@@ -1,29 +1,11 @@
 /* =====================================================================
    inséma · CONTENUTI delle pagine Eventi e Stampa
    ---------------------------------------------------------------------
-   Scritto dal tasto «Pubblica su insemacomo.it» dell'admin il 19/12/2026, 11:57:25.
+   Scritto dal tasto «Pubblica su insemacomo.it» dell'admin il 19/12/2026, 12:01:32.
    Non modificatelo a mano: si cambia dall'admin e si ripubblica.
    ===================================================================== */
 window.CONTENUTI = {
   "timeline": [
-    {
-      "id": "21gpzbgwxzs6",
-      "data": "2026-12-17",
-      "titolo": "Conversazione sul bilancio comunale #2",
-      "luogo": "Spazio Selva – Via Milano 56",
-      "racconto": "Giovedì 17 dicembre ci siamo ritrovati allo Spazio Selva, in via Milano 56, per un nuovo appuntamento di inséma.\n\nInsieme a un'esperta di bilancio comunale abbiamo imparato a leggere il bilancio del Comune, perché costruire le idee per la città sia un percorso il più possibile accessibile e partecipato.\n\nGrazie a tutte e tutti per essere venuti. Ci vediamo al prossimo incontro!",
-      "credito": "inséma",
-      "foto": [
-        {
-          "src": "assets/uploads/2026-12-19-c1a57da366de.jpg",
-          "alt": ""
-        },
-        {
-          "src": "assets/uploads/2026-12-19-5dcf4aa3b9b0.jpg",
-          "alt": ""
-        }
-      ]
-    },
     {
       "id": "3ntttll0z67x",
       "data": "2026-12-09",
@@ -129,14 +111,14 @@ window.CONTENUTI = {
   ],
   "eventi": [
     {
-      "id": "nx4nzqna9ljg",
-      "data": "2026-12-17",
-      "ora": "20:45",
-      "titolo": "Conversazione sul bilancio comunale",
-      "luogo": "Spazio Selva – Via Milano 56",
-      "descrizione": "Ciao a tutte e tutti!\n\nVi invitiamo ad un nuovo appuntamento di inséma:\n\nGiovedì 17 Dicembre, ore 20:45\nSpazio Selva – Via Milano 56, Como\n\nIn dialogo con un'esperta di bilancio comunale capiremo come leggerlo, per rendere il processo di costruzione delle idee il più accessibile e partecipativo possibile.\n\nL’incontro sarà dedicato in particolar modo agli abitanti di Como Borghi, con l’obiettivo di raccogliere le esigenze del quartiere e le proposte per il suo futuro.\n\nVi aspettiamo!",
+      "id": "2ywuxk2xv7kb",
+      "data": "2026-12-21",
+      "ora": "19:00",
+      "titolo": "Natale inséma",
+      "luogo": "Il Chioschetto Torre Gattoni,  Viale Cattaneo Angolo, V. Alessandro Volta, 22100 Como CO",
+      "descrizione": "Lunedì 21 dicembre, dalle 19, vi aspettiamo al Chioschetto di Torre Gattoni per brindare insieme con un bicchiere di vin brulè caldo.\n\nDue mesi fa siamo partiti con un'idea semplice: costruire il futuro di Como con chi la vive ogni giorno. Da allora abbiamo incontrato tante e tanti di voi, al mercato, nei quartieri, nei nostri primi eventi e riunioni. Ora vogliamo ritrovarci senza agenda e senza microfoni, solo per conoscerci meglio e scambiarci gli auguri.\n\nPassate anche solo per un saluto e portate chi volete.",
       "link": "",
-      "immagine": ""
+      "immagine": "assets/uploads/2026-12-19-4cef190ea976.jpg"
     }
   ],
   "stampa": {

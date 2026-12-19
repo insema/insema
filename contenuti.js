@@ -1,11 +1,29 @@
 /* =====================================================================
    inséma · CONTENUTI delle pagine Eventi e Stampa
    ---------------------------------------------------------------------
-   Scritto dal tasto «Pubblica su insemacomo.it» dell'admin il 19/12/2026, 12:03:22.
+   Scritto dal tasto «Pubblica su insemacomo.it» dell'admin il 19/12/2026, 12:22:11.
    Non modificatelo a mano: si cambia dall'admin e si ripubblica.
    ===================================================================== */
 window.CONTENUTI = {
   "timeline": [
+    {
+      "id": "g1tpgn9hk3fr",
+      "data": "2026-12-17",
+      "titolo": "Conversazione sul bilancio comunale #2",
+      "luogo": "Spazio Selva, via Milano 56",
+      "racconto": "Giovedì 17 dicembre ci siamo ritrovati allo Spazio Selva, in via Milano 56, per un nuovo appuntamento di inséma.\n\nInsieme a un'esperta di bilancio comunale abbiamo imparato a leggere il bilancio del Comune, perché costruire le idee per la città sia un percorso il più possibile accessibile e partecipato.\n\nL'incontro era dedicato soprattutto alle abitanti e agli abitanti di Como Borghi. Abbiamo raccolto le esigenze del quartiere e le proposte per il suo futuro, che entreranno nel lavoro sul programma.\n\nGrazie a tutte e tutti per essere venuti. Ci vediamo al prossimo incontro!",
+      "credito": "inséma",
+      "foto": [
+        {
+          "src": "assets/uploads/2026-12-19-bd805cb298e9.jpg",
+          "alt": ""
+        },
+        {
+          "src": "assets/uploads/2026-12-19-6b1c4123524e.jpg",
+          "alt": ""
+        }
+      ]
+    },
     {
       "id": "3ntttll0z67x",
       "data": "2026-12-09",

@@ -156,8 +156,8 @@ window.TESTI = {
       // del cognome (come promette l'informativa privacy) e alzate «attuali».
       // (i promotori di «Chi siamo» sono già contati)
       nomi: [
-        "Luca Morici",
-        "Martino Oricchio",
+        "Luca M.",
+        "Martino O.",
         "Stefano M.",
         "Alessandra B.",
         "Filippo T.",
@@ -311,7 +311,9 @@ window.TESTI = {
       // e scrivete il percorso, es. foto: "img/persone/ilaria.jpg"
       lista: [
         {
-          nome: "Alessandro Cecconi", foto: "", frase: "",
+          // nel ponte dei 100 nome e iniziale del cognome, come per tutti;
+          // il nome completo per Google lo prende da bio.sopratitolo qui sotto
+          nome: "Alessandro C.", foto: "", frase: "",
           // BIOGRAFIA: per dare una pagina a un'altra persona, copiate questo
           // blocco «bio», create una pagina come alessandro.html con il suo id
           // (data-persona="…") e aggiungete il link in «squadra».
@@ -354,11 +356,11 @@ Se avete domande o curiosità, scrivetemi: trovate i contatti qui sotto.`,
             indietro: { testo: "← Chi siamo", link: "chi-siamo.html" },
           },
         },
-        { nome: "Camilla Pizzi", foto: "", frase: "" },
-        { nome: "Chiara Guggiari", foto: "", frase: "" },
-        { nome: "Claudia Bertolini", foto: "", frase: "" },
-        { nome: "Ilaria Grignoli", foto: "", frase: "" },
-        { nome: "Michele Mandaglio", foto: "", frase: "" },
+        { nome: "Camilla P.", foto: "", frase: "" },
+        { nome: "Chiara G.", foto: "", frase: "" },
+        { nome: "Claudia B.", foto: "", frase: "" },
+        { nome: "Ilaria G.", foto: "", frase: "" },
+        { nome: "Michele M.", foto: "", frase: "" },
       ],
       tu: { nome: "Tu?", frase: "Il tuo posto da protagonista.", link: "aiutaci.html" },
     },

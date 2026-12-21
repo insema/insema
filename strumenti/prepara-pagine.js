@@ -109,7 +109,8 @@ const setMeta = (html, re, nuovo) => (re.test(html) ? html.replace(re, nuovo) : 
     const persona = (sorgente.match(/data-persona="([^"]*)"/) || [])[1];
     const P = persona && T.chiSiamo.persone.lista.find((x) => x.id === persona && x.bio);
     if (P) {
-      const ld = { "@context": "https://schema.org", "@type": "Person", name: P.nome, url: urlDi(f),
+      // nome completo dalla bio: «nome» nel ponte dei 100 ha solo l'iniziale del cognome
+      const ld = { "@context": "https://schema.org", "@type": "Person", name: P.bio.sopratitolo || P.nome, url: urlDi(f),
         description: P.bio.descrizione, homeLocation: { "@type": "City", name: "Como" },
         memberOf: { "@type": "Organization", name: T.sito.nome, url: SITO } };
       if (P.bio.foto) ld.image = SITO + P.bio.foto;

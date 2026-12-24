@@ -335,12 +335,37 @@ noscript { display: block; padding: 40px; text-align: center; }
 .wall-head .h2 { margin-bottom: 8px; }
 .wall-count { font-weight: 900; font-size: 1.4rem; color: var(--navy); }
 .wall-count strong { font-family: var(--f-title); font-weight: var(--w-title); font-size: 3.4rem; color: var(--magenta); }
-.wall { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 10px; }
+/* Il ponte: righe da 20 cerchi (10 su telefono) distribuiti con space-between, senza spazio fisso tra
+   un cerchio e l'altro. Quando un nome si apre, gli spazi della sua riga si stringono e i cerchi vicini
+   scivolano di lato per fargli posto. Gli «a-capo» (da app.js) chiudono ogni riga al cerchio giusto.
+   --n = cerchi per riga · --g = spazio tra i cerchi · --d = diametro, in % della larghezza del ponte
+   (mezzo pixel in meno per gli arrotondamenti). Lo spazio tra le righe è un margine sotto i cerchi,
+   non row-gap: gli a-capo sono righe vuote e row-gap lo raddoppierebbe. */
+.wall { --n: 20; --g: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: calc(-1 * var(--g)); }
+.a-capo { flex: 0 0 100%; height: 0; }
+.a-capo-10 { display: none; }
 /* Cerchio quadrato con il padding di ::before e testo centrato in assoluto: non dipende da aspect-ratio,
    che in alcune versioni di Safari lasciava le iniziali in alto, tagliate dal bordo. */
-.dot { position: relative; display: block; min-width: 0; border-radius: 50%; border: 2px dashed var(--sky); font-family: var(--f-title); font-size: .8rem; line-height: 1; white-space: nowrap; overflow: hidden; text-decoration: none; }
+.dot { --d: calc((100% - (var(--n) - 1) * var(--g)) / var(--n) - .5px); flex: 0 0 auto; width: var(--d); margin: 0 0 var(--g); position: relative; display: block; min-width: 0; border-radius: 999px; border: 2px dashed var(--sky); font-family: var(--f-title); font-size: .8rem; line-height: 1; white-space: nowrap; overflow: hidden; text-decoration: none; }
 .dot::before { content: ""; display: block; padding-top: 100%; }
 .dot > span { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; }
+/* Cerchi con un nome (bottoni): con il mouse sopra, con Tab o toccati (classe «aperto», da app.js)
+   diventano un'etichetta con il nome. L'altezza viene dal padding, in % della larghezza del ponte
+   come --d, così resta quella del cerchio mentre la larghezza cresce fino a --l.
+   --a: 0 = cerchio, 1 = etichetta · --t = larghezza del nome (misurata da app.js) · --m = margine
+   ai lati del nome · --l = larghezza dell'etichetta: mai più dello spazio libero nella riga
+   (lo spazio dei suoi altri cerchi tolto), così nessun cerchio va a capo. */
+.dot-n { --a: 0; --m: .9em; --l: min(max(var(--d), var(--t, 0em) + 2 * var(--m)), 100% - (var(--n) - 1) * var(--d) - 1px); -webkit-appearance: none; appearance: none; height: 0; padding: var(--d) 0 0; width: calc(var(--d) + var(--a) * (var(--l) - var(--d))); -webkit-tap-highlight-color: transparent; }
+.dot-n::before { content: none; }
+.dot-n.aperto { --a: 1; }
+.dot-n:focus-visible { --a: 1; } /* regola a parte: i Safari vecchi la saltano senza perdere le altre */
+@media (hover: hover) { .dot-n:hover { --a: 1; } }
+.dot-n .dot-ini { opacity: calc(1 - var(--a)); transition: opacity .2s ease-out; }
+.dot-n .dot-nome { opacity: var(--a); transition: opacity .2s ease-out; }
+.dot-n:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .dot-n { transition: width .45s cubic-bezier(.2, .8, .2, 1); }
+}
 .dot.on { border: 0; }
 .dot.on.c0 { background: var(--magenta); color: var(--cream); }
 .dot.on.c1 { background: var(--navy); color: var(--blush); }
@@ -365,8 +390,10 @@ noscript { display: block; padding: 40px; text-align: center; }
 
 .mobile-bar { display: none; }
 @media (max-width: 820px) {
-  .wall { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px; }
+  .wall { --n: 10; --g: 7px; }
+  .a-capo-10 { display: block; }
   .dot { font-size: .6rem; letter-spacing: -.02em; }
+  .dot-n { --m: .5em; } /* sui telefoni stretti anche i nomi lunghi devono stare nella riga */
   .deal { grid-template-columns: 1fr; }
   .counter { max-width: none; }
   .hero-side .counter { order: -1; }

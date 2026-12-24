@@ -187,7 +187,7 @@ window.TESTI = {
     obiettivo: 1000,
 
     // >>> AGGIORNATE QUESTO NUMERO A MANO <<<
-    attuali: 73,
+    attuali: 86,
 
     sopratitolo: "Tappa 2 del piano",
     titolo: "1.000 esploratori",

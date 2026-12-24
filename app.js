@@ -106,12 +106,19 @@
     const n = Math.min(FO.attuali, FO.obiettivo);
     const filled = shuffle(named.slice(0, n));
     while (filled.length < n) filled.push("");
-    let html = filled.map((nm, k) => `<span class="dot on c${k % 5}" title="${nm}"><span>${nm ? initials(nm) : "✓"}</span></span>`).join("");
+    // con un nome: un bottone con le iniziali e il nome intero, che si apre (vedi «ponte dei 100» più sotto)
+    const cerchi = filled.map((nm, k) => nm
+      ? `<button type="button" class="dot on dot-n c${k % 5}"><span class="dot-ini" aria-hidden="true">${initials(nm)}</span><span class="dot-nome">${nm}</span></button>`
+      : `<span class="dot on c${k % 5}"><span>✓</span></span>`);
     for (let k = n; k < FO.obiettivo; k++) {
-      html += k === n
+      cerchi.push(k === n
         ? `<a class="dot you" href="aiutaci.html#modulo" title="${FO.postoLibero}"><span>tu</span></a>`
-        : `<span class="dot"></span>`;
+        : `<span class="dot"></span>`);
     }
+    // a capo fisso ogni 20 cerchi (ogni 10 su telefono, con «a-capo-10»): quando un nome si apre,
+    // si stringono solo gli spazi della sua riga e i cerchi non passano alla riga dopo
+    const html = cerchi.map((c, k) => c + ((k + 1) % 10 || k + 1 === cerchi.length ? ""
+      : `<i class="a-capo${(k + 1) % 20 ? " a-capo-10" : ""}" aria-hidden="true"></i>`)).join("");
     return `<div class="wall" aria-label="${FO.attuali} ${FO.contatore} ${FO.obiettivo}">${html}</div>`;
   };
   const deal = () => {
@@ -926,6 +933,30 @@
     let x0 = null;
     lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40 && cur.length > 1) go(dx < 0 ? 1 : -1); });
+  }
+
+  /* ponte dei 100: il cerchio si allarga e mostra il nome
+     (col mouse passandoci sopra, da tastiera con Tab, sul telefono toccandolo) */
+  const nomi = document.querySelectorAll(".dot-n");
+  if (nomi.length) {
+    // larghezza del testo di ogni nome in em (--t): il CSS ci aggiunge il margine e apre l'etichetta fin lì
+    const misura = () => nomi.forEach((b) => {
+      const t = b.querySelector(".dot-nome"), r = document.createRange();
+      r.selectNodeContents(t);
+      const em = r.getBoundingClientRect().width / parseFloat(getComputedStyle(t).fontSize);
+      if (em) b.style.setProperty("--t", `${em.toFixed(2)}em`);
+    });
+    misura();
+    if (document.fonts) document.fonts.ready.then(misura); // di nuovo quando arriva il font dei titoli
+    let tipo = "";
+    document.addEventListener("pointerdown", (e) => { tipo = e.pointerType; });
+    const chiudi = (tranne) => nomi.forEach((b) => { if (b !== tranne) b.classList.remove("aperto"); });
+    nomi.forEach((b) => b.addEventListener("click", () => {
+      if (tipo === "mouse") return; // col mouse basta passarci sopra
+      chiudi(b);
+      b.classList.toggle("aperto");
+    }));
+    document.addEventListener("click", (e) => { if (!e.target.closest(".dot-n")) chiudi(); });
   }
 
   /* menu mobile */
